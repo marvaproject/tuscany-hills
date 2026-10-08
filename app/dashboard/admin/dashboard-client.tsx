@@ -191,33 +191,39 @@ export function DashboardClient({ stats }: DashboardClientProps) {
             </p>
           </div>
           <div className='pt-2 my-auto'>
-            <ChartContainer config={marketingChartConfig} className='aspect-auto h-[220px] w-full'>
-              <BarChart
-                layout='vertical'
-                data={stats.marketingPerformance}
-                margin={{ top: 5, right: 20, left: 10, bottom: 0 }}
+            <div className='max-h-[260px] overflow-y-auto pr-1'>
+              <ChartContainer
+                config={marketingChartConfig}
+                className='w-full'
+                style={{ height: `${Math.max(200, stats.marketingPerformance.length * 32)}px` }}
               >
-                <XAxis
-                  type='number'
-                  tickLine={false}
-                  axisLine={false}
-                  fontSize={12}
-                  allowDecimals={false}
-                />
-                <YAxis
-                  type='category'
-                  dataKey='nama_marketing'
-                  tickLine={false}
-                  axisLine={false}
-                  fontSize={12}
-                  width={90}
-                />
-                <ChartTooltip content={<ChartTooltipContent />} />
-                <Bar dataKey='total_leads' fill='#3b82f6' radius={[0, 4, 4, 0]} barSize={10} />
-                <Bar dataKey='bookings' fill='#f59e0b' radius={[0, 4, 4, 0]} barSize={10} />
-                <Bar dataKey='closings' fill='#10b981' radius={[0, 4, 4, 0]} barSize={10} />
-              </BarChart>
-            </ChartContainer>
+                <BarChart
+                  layout='vertical'
+                  data={stats.marketingPerformance}
+                  margin={{ top: 5, right: 20, left: 10, bottom: 0 }}
+                >
+                  <XAxis
+                    type='number'
+                    tickLine={false}
+                    axisLine={false}
+                    fontSize={12}
+                    allowDecimals={false}
+                  />
+                  <YAxis
+                    type='category'
+                    dataKey='nama_marketing'
+                    tickLine={false}
+                    axisLine={false}
+                    fontSize={12}
+                    width={95}
+                  />
+                  <ChartTooltip content={<ChartTooltipContent />} />
+                  <Bar dataKey='total_leads' fill='#3b82f6' radius={[0, 4, 4, 0]} barSize={8} />
+                  <Bar dataKey='bookings' fill='#f59e0b' radius={[0, 4, 4, 0]} barSize={8} />
+                  <Bar dataKey='closings' fill='#10b981' radius={[0, 4, 4, 0]} barSize={8} />
+                </BarChart>
+              </ChartContainer>
+            </div>
 
             <div className='flex justify-center gap-5 mt-3 text-xs'>
               <div className='flex items-center gap-1.5'>
