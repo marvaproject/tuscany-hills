@@ -31,7 +31,26 @@ import {
 } from '@/components/ui/chart'
 import { DashboardStats } from './types'
 
-function formatRupiah(amount: number) {
+function formatCompactRupiah(amount: number) {
+  if (amount >= 1_000_000_000_000) {
+    const val = (amount / 1_000_000_000_000).toFixed(1).replace(/\.0$/, '')
+    return { value: val, unit: 'Triliun' }
+  }
+  if (amount >= 1_000_000_000) {
+    const val = (amount / 1_000_000_000).toFixed(1).replace(/\.0$/, '')
+    return { value: val, unit: 'Miliar' }
+  }
+  if (amount >= 1_000_000) {
+    const val = (amount / 1_000_000).toFixed(1).replace(/\.0$/, '')
+    return { value: val, unit: 'Juta' }
+  }
+  return {
+    value: new Intl.NumberFormat('id-ID').format(amount),
+    unit: '',
+  }
+}
+
+function formatFullRupiah(amount: number) {
   return new Intl.NumberFormat('id-ID', {
     style: 'currency',
     currency: 'IDR',
@@ -133,11 +152,17 @@ export function DashboardClient({ stats }: DashboardClientProps) {
             </span>
           </div>
           <div>
-            <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-foreground'>
-              {formatRupiah(stats.totalRevenuePotential)}
+            <div className='flex items-baseline gap-1 text-foreground'>
+              <span className='text-xs font-semibold text-muted-foreground'>Rp</span>
+              <span className='text-3xl font-extrabold tracking-tight tabular-nums'>
+                {formatCompactRupiah(stats.totalRevenuePotential).value}
+              </span>
+              <span className='text-sm font-semibold text-muted-foreground'>
+                {formatCompactRupiah(stats.totalRevenuePotential).unit}
+              </span>
             </div>
-            <p className='text-xs text-muted-foreground mt-0.5'>
-              Valuasi inventaris unit
+            <p className='text-xs text-muted-foreground mt-0.5' title={formatFullRupiah(stats.totalRevenuePotential)}>
+              {formatFullRupiah(stats.totalRevenuePotential)}
             </p>
           </div>
         </div>
