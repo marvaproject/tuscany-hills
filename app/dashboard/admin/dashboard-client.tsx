@@ -83,10 +83,10 @@ interface DashboardClientProps {
 export function DashboardClient({ stats }: DashboardClientProps) {
   return (
     <div className='space-y-6'>
-      {/* 4 KPI Summary Bar - Compact Linear / Vercel style */}
-      <div className='rounded-xl border bg-card shadow-xs grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-border overflow-hidden'>
-        {/* Metric 1 */}
-        <div className='p-4 sm:p-5 flex flex-col justify-between gap-2 hover:bg-muted/30 transition-colors'>
+      {/* 4 KPI Summary Bar - Proportional 12-col Grid (Nilai Properti col-span-4) */}
+      <div className='rounded-xl border bg-card shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 divide-y sm:divide-y-0 lg:divide-x divide-border overflow-hidden'>
+        {/* Metric 1 - Leads */}
+        <div className='p-4 sm:p-5 flex flex-col justify-between gap-2 hover:bg-muted/30 transition-colors lg:col-span-3'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Total Leads</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400'>
@@ -103,8 +103,8 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Metric 2 */}
-        <div className='p-4 sm:p-5 flex flex-col justify-between gap-2 hover:bg-muted/30 transition-colors'>
+        {/* Metric 2 - Booking */}
+        <div className='p-4 sm:p-5 flex flex-col justify-between gap-2 hover:bg-muted/30 transition-colors lg:col-span-3 sm:border-l lg:border-l-0'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Booking Aktif</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400'>
@@ -121,8 +121,8 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Metric 3 */}
-        <div className='p-4 sm:p-5 flex flex-col justify-between gap-2 hover:bg-muted/30 transition-colors'>
+        {/* Metric 3 - Inventaris Unit */}
+        <div className='p-4 sm:p-5 flex flex-col justify-between gap-2 hover:bg-muted/30 transition-colors lg:col-span-2 sm:border-t lg:border-t-0'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Inventaris Unit</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400'>
@@ -139,8 +139,8 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Metric 4 */}
-        <div className='p-4 sm:p-5 flex flex-col justify-between gap-2 hover:bg-muted/30 transition-colors'>
+        {/* Metric 4 - Estimasi Nilai Properti (ruang nominal miliaran rupiah) */}
+        <div className='p-4 sm:p-5 flex flex-col justify-between gap-2 hover:bg-muted/30 transition-colors lg:col-span-4 sm:border-t sm:border-l lg:border-t-0 lg:border-l-0'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Estimasi Nilai Properti</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-purple-50 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400'>
@@ -157,7 +157,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                 {formatCompactRupiah(stats.totalRevenuePotential).unit}
               </span>
             </div>
-            <p className='text-xs text-muted-foreground mt-0.5' title={formatFullRupiah(stats.totalRevenuePotential)}>
+            <p className='text-xs text-muted-foreground mt-0.5 truncate' title={formatFullRupiah(stats.totalRevenuePotential)}>
               {formatFullRupiah(stats.totalRevenuePotential)}
             </p>
           </div>
