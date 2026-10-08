@@ -55,10 +55,10 @@ interface DashboardClientProps {
 export function DashboardClient({ stats }: DashboardClientProps) {
   return (
     <div className='space-y-4'>
-      {/* 4 KPI Summary Cards - 12-Col System */}
-      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4'>
-        {/* Metric 1 - Total Leads (lg:col-span-3) */}
-        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-3'>
+      {/* 4 KPI Summary Cards - 3 Equal Operational Cards + 1 Wide Nominal Card (Grid 7-Col) */}
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4'>
+        {/* Metric 1 - Total Leads (lg:col-span-1) */}
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-1'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Total Leads</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400'>
@@ -75,8 +75,8 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Metric 2 - Booking Aktif (lg:col-span-3) */}
-        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-3'>
+        {/* Metric 2 - Booking Aktif (lg:col-span-1) */}
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-1'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Booking Aktif</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400'>
@@ -93,8 +93,8 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Metric 3 - Inventaris Unit (lg:col-span-2) */}
-        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-2'>
+        {/* Metric 3 - Inventaris Unit (lg:col-span-1) */}
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-1'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Inventaris Unit</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400'>
@@ -111,7 +111,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Metric 4 - Estimasi Nilai Properti (lg:col-span-4) */}
+        {/* Metric 4 - Estimasi Nilai Properti (lg:col-span-4 - Luas untuk Nominal Penuh) */}
         <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-4 sm:col-span-2'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Estimasi Nilai Properti</span>
@@ -191,38 +191,45 @@ export function DashboardClient({ stats }: DashboardClientProps) {
             </p>
           </div>
           <div className='pt-2 my-auto'>
-            <div className='max-h-[260px] overflow-y-auto pr-1'>
-              <ChartContainer
-                config={marketingChartConfig}
-                className='w-full'
-                style={{ height: `${Math.max(200, stats.marketingPerformance.length * 32)}px` }}
-              >
-                <BarChart
-                  layout='vertical'
-                  data={stats.marketingPerformance}
-                  margin={{ top: 5, right: 20, left: 10, bottom: 0 }}
+            {/* Scrollable container with top/bottom fade indicators */}
+            <div className='relative'>
+              <div className='max-h-[260px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-muted-foreground/20 hover:scrollbar-thumb-muted-foreground/40'>
+                <ChartContainer
+                  config={marketingChartConfig}
+                  className='w-full'
+                  style={{ height: `${Math.max(200, stats.marketingPerformance.length * 48)}px` }}
                 >
-                  <XAxis
-                    type='number'
-                    tickLine={false}
-                    axisLine={false}
-                    fontSize={12}
-                    allowDecimals={false}
-                  />
-                  <YAxis
-                    type='category'
-                    dataKey='nama_marketing'
-                    tickLine={false}
-                    axisLine={false}
-                    fontSize={12}
-                    width={95}
-                  />
-                  <ChartTooltip content={<ChartTooltipContent />} />
-                  <Bar dataKey='total_leads' fill='#3b82f6' radius={[0, 4, 4, 0]} barSize={8} />
-                  <Bar dataKey='bookings' fill='#f59e0b' radius={[0, 4, 4, 0]} barSize={8} />
-                  <Bar dataKey='closings' fill='#10b981' radius={[0, 4, 4, 0]} barSize={8} />
-                </BarChart>
-              </ChartContainer>
+                  <BarChart
+                    layout='vertical'
+                    data={stats.marketingPerformance}
+                    margin={{ top: 8, right: 20, left: 10, bottom: 8 }}
+                    barGap={4}
+                    barCategoryGap='20%'
+                  >
+                    <XAxis
+                      type='number'
+                      tickLine={false}
+                      axisLine={false}
+                      fontSize={12}
+                      allowDecimals={false}
+                    />
+                    <YAxis
+                      type='category'
+                      dataKey='nama_marketing'
+                      tickLine={false}
+                      axisLine={false}
+                      fontSize={12}
+                      width={95}
+                    />
+                    <ChartTooltip content={<ChartTooltipContent />} />
+                    <Bar dataKey='total_leads' fill='#3b82f6' radius={[0, 4, 4, 0]} barSize={9} />
+                    <Bar dataKey='bookings' fill='#f59e0b' radius={[0, 4, 4, 0]} barSize={9} />
+                    <Bar dataKey='closings' fill='#10b981' radius={[0, 4, 4, 0]} barSize={9} />
+                  </BarChart>
+                </ChartContainer>
+              </div>
+              {/* Subtle top & bottom shadow indicator */}
+              <div className='pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-card to-transparent' />
             </div>
 
             <div className='flex justify-center gap-5 mt-3 text-xs'>
@@ -306,22 +313,24 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                 {stats.recentBookings.map((b) => (
                   <div
                     key={b.id}
-                    className='flex items-center justify-between rounded-lg border bg-muted/20 p-2.5 text-sm hover:bg-muted/40 transition-colors'
+                    className='flex items-start justify-between rounded-lg border bg-muted/20 p-2.5 text-sm hover:bg-muted/40 transition-colors'
                   >
-                    <div className='flex items-center gap-3'>
-                      <div className='flex size-8 items-center justify-center rounded-md bg-muted font-mono font-bold text-xs'>
+                    <div className='flex items-start gap-3'>
+                      <div className='flex size-8 shrink-0 items-center justify-center rounded-md bg-muted font-mono font-bold text-xs mt-0.5'>
                         {b.nomor_unit}
                       </div>
                       <div>
-                        <p className='font-medium text-foreground text-xs sm:text-sm'>{b.nama_customer}</p>
-                        <p className='text-[11px] text-muted-foreground'>
+                        <p className='font-medium text-foreground text-xs sm:text-sm leading-tight'>{b.nama_customer}</p>
+                        <p className='text-[11px] text-muted-foreground mt-0.5'>
                           {b.code} • {formatDate(b.tanggal)}
                         </p>
                       </div>
                     </div>
-                    <Badge variant='secondary' className='bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'>
-                      {b.status}
-                    </Badge>
+                    <div className='text-right shrink-0'>
+                      <Badge variant='secondary' className='bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'>
+                        {b.status}
+                      </Badge>
+                    </div>
                   </div>
                 ))}
               </div>
