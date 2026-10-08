@@ -74,19 +74,18 @@ export default function LoginForm() {
             required
             disabled={isLoading}
           />
-          <Button
+          <button
             type='button'
-            size='icon'
-            variant='ghost'
             disabled={isLoading}
-            className='absolute inset-e-1 top-1/2 h-6 w-6 -translate-y-1/2 rounded-md text-muted-foreground active:-translate-y-1/2'
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            className='absolute inset-e-1 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-50'
             onClick={() => setShowPassword((prev) => !prev)}
           >
             {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
             <span className='sr-only'>
               {showPassword ? 'Hide password' : 'Show password'}
             </span>
-          </Button>
+          </button>
         </div>
       </div>
       {error ? (
