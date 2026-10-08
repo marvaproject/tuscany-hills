@@ -1,0 +1,79 @@
+'use client'
+
+import { useState, useTransition } from 'react'
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Booking } from '../types'
+import { cancelBooking } from '../actions'
+
+interface BookingCancelDialogProps {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  booking: Booking | null
+}
+
+export function BookingCancelDialog({
+  open,
+  onOpenChange,
+  booking,
+}: BookingCancelDialogProps) {
+  const [isPending, startTransition] = useTransition()
+  const [alasan, setAlasan] = useState('')
+
+  const handleCancel = () => {
+    if (!booking) return
+    startTransition(async () => {
+      await cancelBooking(booking.id, booking.unit_id, alasan || 'Pembatalan oleh customer')
+      onOpenChange(false)
+    })
+  }
+
+  return (
+    <AlertDialog open={open} onOpenChange={onOpenChange}>
+      <AlertDialogContent className='sm:max-w-md'>
+        <AlertDialogHeader className='text-start'>
+          <AlertDialogTitle>Batalkan Booking Unit</AlertDialogTitle>
+          <AlertDialogDescription>
+            Apakah Anda yakin ingin membatalkan booking{' '}
+            <span className='font-semibold text-foreground'>
+              {booking?.booking_code} (Unit {booking?.nomor_unit})
+            </span>
+            ? Status unit akan dikembalikan menjadi Available.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+
+        <div className='grid gap-1.5 py-2'>
+          <Label htmlFor='alasan_batal'>Alasan Pembatalan</Label>
+          <Input
+            id='alasan_batal'
+            value={alasan}
+            onChange={(e) => setAlasan(e.target.value)}
+            placeholder='Contoh: Berkas KPR ditolak bank / batal sepihak'
+          />
+        </div>
+
+        <AlertDialogFooter>
+          <AlertDialogCancel disabled={isPending}>Kembali</AlertDialogCancel>
+          <Button
+            type='button'
+            variant='destructive'
+            disabled={isPending}
+            onClick={handleCancel}
+          >
+            {isPending ? 'Memproses...' : 'Ya, Batalkan Booking'}
+          </Button>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}
