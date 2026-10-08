@@ -5,7 +5,6 @@ import {
   ColumnDef,
   flexRender,
   getCoreRowModel,
-  getFilteredRowModel,
   getPaginationRowModel,
   getSortedRowModel,
   useReactTable,
@@ -20,7 +19,6 @@ import {
   Trash2,
   Phone,
   Mail,
-  MapPin,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -79,7 +77,6 @@ export function CustomersClient({
   initialCustomers,
   marketings,
 }: CustomersClientProps) {
-  const [data] = useState<Customer[]>(initialCustomers)
   const [globalFilter, setGlobalFilter] = useState('')
   const [statusFilter, setStatusFilter] = useState('ALL')
   const [sorting, setSorting] = useState<SortingState>([])

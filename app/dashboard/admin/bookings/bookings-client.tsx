@@ -18,7 +18,6 @@ import {
   XCircle,
   Clock,
   Phone,
-  Home,
   Calendar,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'

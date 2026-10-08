@@ -5,9 +5,6 @@ import {
   CalendarCheck,
   Building2,
   DollarSign,
-  TrendingUp,
-  UserCheck,
-  CheckCircle2,
   ArrowRight,
 } from 'lucide-react'
 import Link from 'next/link'
@@ -22,7 +19,6 @@ import {
 } from 'recharts'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import {
   ChartContainer,
   ChartTooltip,
