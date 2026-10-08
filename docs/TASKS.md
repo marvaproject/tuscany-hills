@@ -6,12 +6,13 @@
 
 | Phase | ID | Title | Status |
 |---|---|---|---|
-| Foundation | TASK-001 | Init Next.js 16 project | ☐ |
-| Foundation | TASK-002 | Reconnect Neon PostgreSQL existing | ☐ |
-| Foundation | TASK-003 | Setup lib/db.ts | ☐ |
-| Foundation | TASK-004 | Setup NextAuth v5 | ☐ |
-| Foundation | TASK-005 | Setup middleware.ts | ☐ |
-| Foundation | TASK-006 | Verifikasi seed data | ☐ |
+| Foundation | TASK-001 | Init Next.js 16 project | ☑ |
+| Foundation | TASK-002 | Reconnect Neon PostgreSQL existing | ☑ |
+| Foundation | TASK-003 | Setup lib/db.ts | ☑ |
+| Foundation | TASK-004 | Setup NextAuth v5 | ☑ |
+| Foundation | TASK-005 | Setup middleware.ts | ☑ |
+| Foundation | TASK-006 | Verifikasi seed data | ☑ |
+| Foundation | TASK-006A | Halaman login publik | ☐ |
 | Admin | TASK-007 | Admin layout + sidebar | ☐ |
 | Admin | TASK-008 | Customer list page | ☐ |
 | Admin | TASK-009 | Create/Edit customer | ☐ |
@@ -323,6 +324,36 @@ UNION ALL SELECT 'booking', COUNT(*) FROM booking;
 ```
 
 **Dependencies:** TASK-002
+
+---
+
+### TASK-006A: Halaman Login Publik
+
+**Description:**
+Halaman `/login` publik (tanpa dashboard layout/sidebar) — port pola dari `docs/shadcn-admin/src/features/auth/sign-in/` (sign-in-1, bukan Clerk variant), re-wire ke NextAuth v5 `signIn('credentials')`. Tanpa halaman ini middleware mengarah ke route yang 404. Visual byte-identical dari source (lihat `docs/DESIGN.md`).
+
+**Steps:**
+1. Buat `app/login/page.tsx` (Server Component, cek session via `auth()` — jika sudah login redirect by role ke `/dashboard/[role]`).
+2. Buat Client Component form di `app/login/login-form.tsx`: port `sign-in-form.tsx` (email + password + show/hide via `password-input` pattern, error message "Email or password is incorrect"), className byte-identical.
+3. Submit → `signIn('credentials', { email, password, redirect: false })`; jika `ok` → `router.push()` by role dari session (`admin` → `/dashboard/admin`, `marketing` → `/dashboard/marketing`, `executive` → `/dashboard/executive`); jika gagal → tampilkan error, tanpa bocorkan mana yang salah (email vs password).
+4. Copy teks Indonesia untuk label/helper (label field boleh Inggris minimal seperti template: Email/Password/Sign in — samakan keputusan dengan pola auth template, bukan karangan baru).
+
+**Acceptance:**
+- `/login` render tanpa auth, tanpa sidebar/dashboard layout.
+- Login 3 seed user berhasil + redirect ke dashboard role masing-masing.
+- Kredensial salah → error "Email or password is incorrect", tetap di `/login`.
+- Sudah login buka `/login` → redirect ke dashboard sesuai role.
+
+**Verification:**
+```bash
+npm run dev &
+curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/login
+# Expected: 200
+# Browser: login admin@tuscanyhills.id → /dashboard/admin
+# Browser: kredensial salah → tetap /login + error
+```
+
+**Dependencies:** TASK-004, TASK-005
 
 ---
 

@@ -60,12 +60,12 @@ Semua keputusan desain, arsitektur, dan database sudah terdokumentasi ulang tota
 Neon yang sudah ada (bukan buat baru).
 
 **Checklist:**
-- [ ] Init Next.js 16 + TypeScript + Tailwind v4 + shadcn/ui (`npx shadcn@latest init`)
-- [ ] Reconnect ke Neon existing — verifikasi 6 tabel + seed data masih ada (TIDAK run schema.sql sebagai create)
-- [ ] Buat `lib/db.ts` (koneksi `postgres` npm package ke Neon)
-- [ ] Setup NextAuth v5 (`auth()` dari `lib/auth.ts`, bcrypt cost 12)
-- [ ] Buat `middleware.ts` (proteksi route per role, `auth()` wrapper v5)
-- [ ] Redirect login → dashboard sesuai role
+- [x] Init Next.js 16 + TypeScript + Tailwind v4 + shadcn/ui (`npx shadcn@latest init`)
+- [x] Reconnect ke Neon existing — 6 tabel + seed terverifikasi ada (TIDAK run schema.sql sebagai create)
+- [x] Buat `lib/db.ts` (koneksi `postgres` npm package ke Neon)
+- [x] Setup NextAuth v5 (`auth()` dari `lib/auth.ts`, bcrypt cost 12)
+- [x] Buat `middleware.ts` (proteksi route per role, `auth()` wrapper v5)
+- [ ] Halaman login publik (TASK-006A) + redirect login → dashboard sesuai role
 
 **Selesai jika:** Bisa login sebagai admin/marketing/executive (`password123`) dan masuk
 ke dashboard masing-masing, dengan data yang sama seperti sebelum restart.

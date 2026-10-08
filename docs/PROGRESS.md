@@ -33,11 +33,12 @@
 
 ## Phase 6: Implementation (RESTART 2026-10-08)
 - [x] Database Neon (schema 6 tabel + seed data) sudah ada dari sebelumnya — tidak perlu dibuat ulang, cukup reconnect & verifikasi
-- [ ] Init Next.js 16 project + install dependencies
-- [ ] Reconnect ke Neon existing (verifikasi 6 tabel + seed data via query, bukan run schema.sql dari nol)
-- [ ] Setup lib/db.ts (koneksi postgres ke Neon)
-- [ ] Setup NextAuth.js v5 (login + role session: role, marketingId)
-- [ ] Setup middleware.ts (route protection per role)
+- [x] Init Next.js 16 project + install dependencies
+- [x] Reconnect ke Neon existing (6 tabel + seed terverifikasi ada, bukan run schema.sql dari nol)
+- [x] Setup lib/db.ts (koneksi postgres ke Neon)
+- [x] Setup NextAuth.js v5 (login + role session: role, marketingId)
+- [x] Setup middleware.ts (route protection per role)
+- [ ] Halaman login publik (TASK-006A) — blokir Fase 2 sampai ada
 - [ ] Build Admin features — layout+sidebar, dashboard, customer, marketing, unit, booking (port dari docs/shadcn-admin/)
 - [ ] Build Marketing features (own customers, follow-up, booking) — FASE 3
 - [ ] Build Executive features (read-only monitoring) — FASE 4
