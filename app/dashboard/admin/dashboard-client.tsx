@@ -55,10 +55,10 @@ interface DashboardClientProps {
 export function DashboardClient({ stats }: DashboardClientProps) {
   return (
     <div className='space-y-4'>
-      {/* 4 KPI Summary Cards - 3 Equal Operational Cards + 1 Wide Nominal Card (Grid 7-Col) */}
-      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4'>
-        {/* Metric 1 - Total Leads (lg:col-span-1) */}
-        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-1'>
+      {/* 4 KPI Summary Cards - 4 Equal Width Cards */}
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
+        {/* Metric 1 - Total Leads */}
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Total Leads</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400'>
@@ -75,8 +75,8 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Metric 2 - Booking Aktif (lg:col-span-1) */}
-        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-1'>
+        {/* Metric 2 - Booking Aktif */}
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Booking Aktif</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400'>
@@ -93,8 +93,8 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Metric 3 - Inventaris Unit (lg:col-span-1) */}
-        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-1'>
+        {/* Metric 3 - Inventaris Unit */}
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Inventaris Unit</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400'>
@@ -111,8 +111,8 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Metric 4 - Estimasi Nilai Properti (lg:col-span-4 - Luas untuk Nominal Penuh) */}
-        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-4 sm:col-span-2'>
+        {/* Metric 4 - Estimasi Nilai Properti */}
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Estimasi Nilai Properti</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-purple-50 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400'>
@@ -120,11 +120,11 @@ export function DashboardClient({ stats }: DashboardClientProps) {
             </span>
           </div>
           <div>
-            <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-foreground leading-none'>
+            <div className='text-xl sm:text-2xl font-extrabold tracking-tight tabular-nums text-foreground leading-none truncate' title={`Rp ${stats.totalRevenuePotential.toLocaleString('id-ID')}`}>
               Rp {stats.totalRevenuePotential.toLocaleString('id-ID')}
             </div>
             <p className='text-xs text-muted-foreground mt-1.5 truncate'>
-              Valuasi seluruh kavling terdaftar
+              Valuasi seluruh kavling
             </p>
           </div>
         </div>
@@ -289,7 +289,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
         </div>
 
         {/* Aktivitas Booking Terbaru (7 cols) */}
-        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-7 flex flex-col justify-between'>
+        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-7 flex flex-col justify-start'>
           <div className='flex items-center justify-between'>
             <div>
               <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>
@@ -307,7 +307,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
               <ArrowRight className='size-3.5' />
             </Link>
           </div>
-          <div className='pt-3 my-auto'>
+          <div className='pt-3'>
             {stats.recentBookings.length > 0 ? (
               <div className='space-y-2.5'>
                 {stats.recentBookings.map((b) => (
@@ -319,7 +319,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                       <div className='flex size-8 shrink-0 items-center justify-center rounded-md bg-muted font-mono font-bold text-xs mt-0.5'>
                         {b.nomor_unit}
                       </div>
-                      <div>
+                      <div className='text-left'>
                         <p className='font-medium text-foreground text-xs sm:text-sm leading-tight'>{b.nama_customer}</p>
                         <p className='text-[11px] text-muted-foreground mt-0.5'>
                           {b.code} • {formatDate(b.tanggal)}
