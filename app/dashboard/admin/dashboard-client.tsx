@@ -56,87 +56,79 @@ interface DashboardClientProps {
 export function DashboardClient({ stats }: DashboardClientProps) {
   return (
     <div className='space-y-6'>
-      {/* 4 KPI Summary Cards - Top-Down Fixed Baseline (Opsi 1) */}
-      <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-        {/* Metric 1 - Total Leads */}
-        <Card className='border shadow-xs hover:border-border/80 transition-all'>
-          <CardHeader className='flex flex-row items-center justify-between pb-2 pt-4 px-5 space-y-0'>
-            <span className='text-xs font-medium text-muted-foreground'>Total Leads</span>
-            <span className='flex size-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400'>
-              <Users className='size-4' />
+      {/* 4 KPI Summary Cards - 10-Col Balanced Ratio (3 Equal Compact + 1 Wide Nominal Card) */}
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-10 gap-3.5'>
+        {/* Metric 1 - Total Leads (lg:col-span-2) */}
+        <div className='rounded-xl border bg-card p-4 shadow-2xs hover:border-border/80 transition-colors flex flex-col justify-between gap-3 lg:col-span-2'>
+          <div className='flex items-center justify-between text-xs text-muted-foreground'>
+            <span className='font-medium'>Total Leads</span>
+            <span className='flex size-6 items-center justify-center rounded-md bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400'>
+              <Users className='size-3.5' />
             </span>
-          </CardHeader>
-          <CardContent className='px-5 pb-5 pt-0'>
-            <div className='flex items-baseline h-10'>
-              <span className='text-3xl font-extrabold tracking-tight tabular-nums text-foreground leading-none'>
-                {stats.totalLeads}
-              </span>
+          </div>
+          <div>
+            <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-foreground leading-none'>
+              {stats.totalLeads}
             </div>
-            <p className='text-xs text-muted-foreground mt-2 truncate'>
+            <p className='text-xs text-muted-foreground mt-1.5 truncate'>
               Prospek aktif di pipeline
             </p>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
-        {/* Metric 2 - Booking Aktif */}
-        <Card className='border shadow-xs hover:border-border/80 transition-all'>
-          <CardHeader className='flex flex-row items-center justify-between pb-2 pt-4 px-5 space-y-0'>
-            <span className='text-xs font-medium text-muted-foreground'>Booking Aktif</span>
-            <span className='flex size-7 items-center justify-center rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400'>
-              <CalendarCheck className='size-4' />
+        {/* Metric 2 - Booking Aktif (lg:col-span-2) */}
+        <div className='rounded-xl border bg-card p-4 shadow-2xs hover:border-border/80 transition-colors flex flex-col justify-between gap-3 lg:col-span-2'>
+          <div className='flex items-center justify-between text-xs text-muted-foreground'>
+            <span className='font-medium'>Booking Aktif</span>
+            <span className='flex size-6 items-center justify-center rounded-md bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400'>
+              <CalendarCheck className='size-3.5' />
             </span>
-          </CardHeader>
-          <CardContent className='px-5 pb-5 pt-0'>
-            <div className='flex items-baseline h-10'>
-              <span className='text-3xl font-extrabold tracking-tight tabular-nums text-amber-600 dark:text-amber-400 leading-none'>
-                {stats.activeBookings}
-              </span>
+          </div>
+          <div>
+            <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-amber-600 dark:text-amber-400 leading-none'>
+              {stats.activeBookings}
             </div>
-            <p className='text-xs text-muted-foreground mt-2 truncate'>
+            <p className='text-xs text-muted-foreground mt-1.5 truncate'>
               Menunggu berkas & akad
             </p>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
-        {/* Metric 3 - Inventaris Unit */}
-        <Card className='border shadow-xs hover:border-border/80 transition-all'>
-          <CardHeader className='flex flex-row items-center justify-between pb-2 pt-4 px-5 space-y-0'>
-            <span className='text-xs font-medium text-muted-foreground'>Inventaris Unit</span>
-            <span className='flex size-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400'>
-              <Building2 className='size-4' />
+        {/* Metric 3 - Inventaris Unit (lg:col-span-2) */}
+        <div className='rounded-xl border bg-card p-4 shadow-2xs hover:border-border/80 transition-colors flex flex-col justify-between gap-3 lg:col-span-2'>
+          <div className='flex items-center justify-between text-xs text-muted-foreground'>
+            <span className='font-medium'>Inventaris Unit</span>
+            <span className='flex size-6 items-center justify-center rounded-md bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400'>
+              <Building2 className='size-3.5' />
             </span>
-          </CardHeader>
-          <CardContent className='px-5 pb-5 pt-0'>
-            <div className='flex items-baseline h-10'>
-              <span className='text-3xl font-extrabold tracking-tight tabular-nums text-foreground leading-none'>
-                {stats.totalUnits}
-              </span>
+          </div>
+          <div>
+            <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-foreground leading-none'>
+              {stats.totalUnits}
             </div>
-            <p className='text-xs text-muted-foreground mt-2 truncate'>
+            <p className='text-xs text-muted-foreground mt-1.5 truncate'>
               Total kavling terdaftar
             </p>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
-        {/* Metric 4 - Estimasi Nilai Properti (Nominal Utuh Tanpa Singkatan) */}
-        <Card className='border shadow-xs hover:border-border/80 transition-all'>
-          <CardHeader className='flex flex-row items-center justify-between pb-2 pt-4 px-5 space-y-0'>
-            <span className='text-xs font-medium text-muted-foreground'>Estimasi Nilai Properti</span>
-            <span className='flex size-7 items-center justify-center rounded-lg bg-purple-50 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400'>
-              <DollarSign className='size-4' />
+        {/* Metric 4 - Estimasi Nilai Properti (lg:col-span-4 - 2x Lebar, Muat Nominal Panjang) */}
+        <div className='rounded-xl border bg-card p-4 shadow-2xs hover:border-border/80 transition-colors flex flex-col justify-between gap-3 lg:col-span-4 sm:col-span-2'>
+          <div className='flex items-center justify-between text-xs text-muted-foreground'>
+            <span className='font-medium'>Estimasi Nilai Properti</span>
+            <span className='flex size-6 items-center justify-center rounded-md bg-purple-50 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400'>
+              <DollarSign className='size-3.5' />
             </span>
-          </CardHeader>
-          <CardContent className='px-5 pb-5 pt-0'>
-            <div className='flex items-baseline h-10'>
-              <span className='text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-foreground leading-none'>
-                Rp {stats.totalRevenuePotential.toLocaleString('id-ID')}
-              </span>
+          </div>
+          <div>
+            <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-foreground leading-none'>
+              Rp {stats.totalRevenuePotential.toLocaleString('id-ID')}
             </div>
-            <p className='text-xs text-muted-foreground mt-2 truncate'>
-              Valuasi seluruh kavling
+            <p className='text-xs text-muted-foreground mt-1.5 truncate'>
+              Valuasi seluruh kavling terdaftar
             </p>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
 
       {/* 2 Charts Section */}
