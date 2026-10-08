@@ -17,7 +17,6 @@ import {
   YAxis,
   Cell,
 } from 'recharts'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import {
   ChartContainer,
@@ -56,10 +55,10 @@ interface DashboardClientProps {
 export function DashboardClient({ stats }: DashboardClientProps) {
   return (
     <div className='space-y-4'>
-      {/* 4 KPI Summary Cards - 10-Col Balanced Bento Grid */}
-      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-10 gap-4'>
-        {/* Metric 1 - Total Leads (lg:col-span-2) */}
-        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-2'>
+      {/* 4 KPI Summary Cards - 12-Col System */}
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4'>
+        {/* Metric 1 - Total Leads (lg:col-span-3) */}
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-3'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Total Leads</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400'>
@@ -76,8 +75,8 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Metric 2 - Booking Aktif (lg:col-span-2) */}
-        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-2'>
+        {/* Metric 2 - Booking Aktif (lg:col-span-3) */}
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-3'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Booking Aktif</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400'>
@@ -112,7 +111,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Metric 4 - Estimasi Nilai Properti (lg:col-span-4 - Clean, No Hover Anomaly) */}
+        {/* Metric 4 - Estimasi Nilai Properti (lg:col-span-4) */}
         <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-4 sm:col-span-2'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Estimasi Nilai Properti</span>
@@ -131,18 +130,20 @@ export function DashboardClient({ stats }: DashboardClientProps) {
         </div>
       </div>
 
-      {/* 2 Charts Section */}
-      <div className='grid gap-4 lg:grid-cols-7'>
-        {/* Unit Status Donut Chart */}
-        <Card className='border shadow-xs lg:col-span-3'>
-          <CardHeader>
-            <CardTitle className='text-base'>Distribusi Ketersediaan Unit</CardTitle>
-            <CardDescription>
+      {/* 2 Charts Section - 12-Col System */}
+      <div className='grid gap-4 lg:grid-cols-12'>
+        {/* Unit Status Donut Chart (5 cols) */}
+        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-5 flex flex-col justify-between'>
+          <div>
+            <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>
+              Distribusi Ketersediaan Unit
+            </h3>
+            <p className='text-xs text-muted-foreground mt-1.5'>
               Status okupansi unit properti Tuscany Hills saat ini
-            </CardDescription>
-          </CardHeader>
-          <CardContent className='flex flex-col items-center justify-center'>
-            <ChartContainer config={unitChartConfig} className='mx-auto aspect-square max-h-[240px] w-full'>
+            </p>
+          </div>
+          <div className='flex flex-col items-center justify-center my-auto pt-2'>
+            <ChartContainer config={unitChartConfig} className='mx-auto aspect-square max-h-[220px] w-full'>
               <PieChart>
                 <ChartTooltip
                   cursor={false}
@@ -164,7 +165,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
               </PieChart>
             </ChartContainer>
 
-            <div className='flex flex-wrap justify-center gap-4 mt-2 text-xs'>
+            <div className='flex flex-wrap justify-center gap-4 mt-3 text-xs'>
               {stats.unitAvailability.map((u) => (
                 <div key={u.status} className='flex items-center gap-1.5'>
                   <span
@@ -176,39 +177,45 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                 </div>
               ))}
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
-        {/* Marketing Performance Bar Chart */}
-        <Card className='border shadow-xs lg:col-span-4'>
-          <CardHeader>
-            <CardTitle className='text-base'>Performa Sales Marketing</CardTitle>
-            <CardDescription>
+        {/* Marketing Performance Horizontal Bar Chart (7 cols) */}
+        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-7 flex flex-col justify-between'>
+          <div>
+            <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>
+              Performa Sales Marketing
+            </h3>
+            <p className='text-xs text-muted-foreground mt-1.5'>
               Perbandingan total leads, booking aktif, dan closing akad per marketing
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ChartContainer config={marketingChartConfig} className='aspect-auto h-[240px] w-full'>
+            </p>
+          </div>
+          <div className='pt-2 my-auto'>
+            <ChartContainer config={marketingChartConfig} className='aspect-auto h-[220px] w-full'>
               <BarChart
+                layout='vertical'
                 data={stats.marketingPerformance}
-                margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+                margin={{ top: 5, right: 20, left: 10, bottom: 0 }}
               >
                 <XAxis
-                  dataKey='nama_marketing'
-                  tickLine={false}
-                  axisLine={false}
-                  fontSize={12}
-                />
-                <YAxis
+                  type='number'
                   tickLine={false}
                   axisLine={false}
                   fontSize={12}
                   allowDecimals={false}
                 />
+                <YAxis
+                  type='category'
+                  dataKey='nama_marketing'
+                  tickLine={false}
+                  axisLine={false}
+                  fontSize={12}
+                  width={90}
+                />
                 <ChartTooltip content={<ChartTooltipContent />} />
-                <Bar dataKey='total_leads' fill='#3b82f6' radius={[4, 4, 0, 0]} />
-                <Bar dataKey='bookings' fill='#f59e0b' radius={[4, 4, 0, 0]} />
-                <Bar dataKey='closings' fill='#10b981' radius={[4, 4, 0, 0]} />
+                <Bar dataKey='total_leads' fill='#3b82f6' radius={[0, 4, 4, 0]} barSize={10} />
+                <Bar dataKey='bookings' fill='#f59e0b' radius={[0, 4, 4, 0]} barSize={10} />
+                <Bar dataKey='closings' fill='#10b981' radius={[0, 4, 4, 0]} barSize={10} />
               </BarChart>
             </ChartContainer>
 
@@ -226,21 +233,23 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                 <span className='text-muted-foreground'>Closing Akad</span>
               </div>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
 
-      {/* Bottom Grid: Funnel Status + Recent Bookings */}
-      <div className='grid gap-4 lg:grid-cols-7'>
-        {/* Status Pipeline Customer */}
-        <Card className='border shadow-xs lg:col-span-3'>
-          <CardHeader>
-            <CardTitle className='text-base'>Tahapan Funnel Leads</CardTitle>
-            <CardDescription>
+      {/* Bottom Grid: Funnel Status + Recent Bookings - 12-Col System */}
+      <div className='grid gap-4 lg:grid-cols-12'>
+        {/* Status Pipeline Customer (5 cols) */}
+        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-5 flex flex-col justify-between'>
+          <div>
+            <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>
+              Tahapan Funnel Leads
+            </h3>
+            <p className='text-xs text-muted-foreground mt-1.5'>
               Distribusi progres customer menuju konversi
-            </CardDescription>
-          </CardHeader>
-          <CardContent className='space-y-3'>
+            </p>
+          </div>
+          <div className='space-y-3.5 pt-4 my-auto'>
             {stats.leadsByStatus.map((item) => {
               const percent = stats.totalLeads > 0 ? (item.count / stats.totalLeads) * 100 : 0
               return (
@@ -263,17 +272,19 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                 </div>
               )
             })}
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
-        {/* Aktivitas Booking Terbaru */}
-        <Card className='border shadow-xs lg:col-span-4'>
-          <CardHeader className='flex flex-row items-center justify-between'>
+        {/* Aktivitas Booking Terbaru (7 cols) */}
+        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-7 flex flex-col justify-between'>
+          <div className='flex items-center justify-between'>
             <div>
-              <CardTitle className='text-base'>Booking Terkini</CardTitle>
-              <CardDescription>
+              <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>
+                Booking Terkini
+              </h3>
+              <p className='text-xs text-muted-foreground mt-1.5'>
                 Daftar transaksi booking unit properti terbaru
-              </CardDescription>
+              </p>
             </div>
             <Link
               href='/dashboard/admin/bookings'
@@ -282,22 +293,22 @@ export function DashboardClient({ stats }: DashboardClientProps) {
               Lihat Semua
               <ArrowRight className='size-3.5' />
             </Link>
-          </CardHeader>
-          <CardContent>
+          </div>
+          <div className='pt-3 my-auto'>
             {stats.recentBookings.length > 0 ? (
-              <div className='space-y-3'>
+              <div className='space-y-2.5'>
                 {stats.recentBookings.map((b) => (
                   <div
                     key={b.id}
-                    className='flex items-center justify-between rounded-lg border p-3 text-sm'
+                    className='flex items-center justify-between rounded-lg border bg-muted/20 p-2.5 text-sm hover:bg-muted/40 transition-colors'
                   >
                     <div className='flex items-center gap-3'>
-                      <div className='flex size-9 items-center justify-center rounded-md bg-muted font-mono font-semibold text-xs'>
+                      <div className='flex size-8 items-center justify-center rounded-md bg-muted font-mono font-bold text-xs'>
                         {b.nomor_unit}
                       </div>
                       <div>
-                        <p className='font-medium text-foreground'>{b.nama_customer}</p>
-                        <p className='text-xs text-muted-foreground'>
+                        <p className='font-medium text-foreground text-xs sm:text-sm'>{b.nama_customer}</p>
+                        <p className='text-[11px] text-muted-foreground'>
                           {b.code} • {formatDate(b.tanggal)}
                         </p>
                       </div>
@@ -313,8 +324,8 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                 Belum ada aktivitas booking tercatat.
               </p>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
     </div>
   )
