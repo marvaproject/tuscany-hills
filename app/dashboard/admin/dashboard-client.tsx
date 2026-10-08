@@ -59,7 +59,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
       {/* 4 KPI Summary Cards - 10-Col Balanced Bento Grid */}
       <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-10 gap-4'>
         {/* Metric 1 - Total Leads (lg:col-span-2) */}
-        <div className='rounded-xl border border-border bg-card p-4 shadow-2xs hover:border-border/80 transition-colors flex flex-col justify-between gap-3 lg:col-span-2'>
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-2'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Total Leads</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400'>
@@ -77,7 +77,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
         </div>
 
         {/* Metric 2 - Booking Aktif (lg:col-span-2) */}
-        <div className='rounded-xl border border-border bg-card p-4 shadow-2xs hover:border-border/80 transition-colors flex flex-col justify-between gap-3 lg:col-span-2'>
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-2'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Booking Aktif</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400'>
@@ -95,7 +95,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
         </div>
 
         {/* Metric 3 - Inventaris Unit (lg:col-span-2) */}
-        <div className='rounded-xl border border-border bg-card p-4 shadow-2xs hover:border-border/80 transition-colors flex flex-col justify-between gap-3 lg:col-span-2'>
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-2'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Inventaris Unit</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400'>
@@ -112,11 +112,11 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Metric 4 - Estimasi Nilai Properti (lg:col-span-4 - Hero Valuation Accent) */}
-        <div className='rounded-xl border border-border bg-linear-to-br from-card via-card to-purple-500/5 p-4 shadow-2xs hover:border-purple-500/30 transition-colors flex flex-col justify-between gap-3 lg:col-span-4 sm:col-span-2'>
+        {/* Metric 4 - Estimasi Nilai Properti (lg:col-span-4 - Clean, No Hover Anomaly) */}
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-4 sm:col-span-2'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
-            <span className='font-medium text-foreground'>Estimasi Nilai Properti</span>
-            <span className='flex size-6 items-center justify-center rounded-md bg-purple-50 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400 ring-1 ring-purple-500/10'>
+            <span className='font-medium'>Estimasi Nilai Properti</span>
+            <span className='flex size-6 items-center justify-center rounded-md bg-purple-50 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400'>
               <DollarSign className='size-3.5' />
             </span>
           </div>
