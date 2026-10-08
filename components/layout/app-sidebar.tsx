@@ -44,11 +44,11 @@ export function AppSidebar({ user }: AppSidebarProps) {
             >
               <div className='flex size-8 shrink-0 items-center justify-center rounded-lg bg-background p-1 border shadow-xs'>
                 <Image
-                  src='/assets/logo.png'
+                  src='/assets/logo_black.png'
                   alt='Tuscany Hills'
                   width={28}
                   height={28}
-                  className='h-auto w-full object-contain'
+                  className='h-auto w-full object-contain dark:invert'
                 />
               </div>
               <div className='grid flex-1 text-start text-sm leading-tight group-data-[collapsible=icon]:hidden'>
