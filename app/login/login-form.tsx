@@ -36,8 +36,7 @@ export default function LoginForm() {
     if (res?.ok) {
       const session = await getSession()
       const target = dashboardByRole(session?.user?.role)
-      router.push(target)
-      router.refresh()
+      window.location.href = target
       return
     }
 
@@ -93,7 +92,7 @@ export default function LoginForm() {
           {error}
         </p>
       ) : null}
-      <Button className='mt-2' disabled={isLoading}>
+      <Button type='submit' className='mt-2' disabled={isLoading}>
         {isLoading ? <Loader2 className='animate-spin' /> : <LogIn />}
         Sign in
       </Button>

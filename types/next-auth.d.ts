@@ -3,6 +3,7 @@ declare module 'next-auth' {
     user: {
       id: string;
       email: string;
+      name?: string | null;
       role: string;
       marketingId: number | null;
     };
