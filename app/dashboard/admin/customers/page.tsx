@@ -3,6 +3,8 @@ import { Main } from '@/components/layout/main'
 import { getCustomers, getMarketings } from './queries'
 import { CustomersClient } from './customers-client'
 
+export const instant = false
+
 export default async function CustomersPage() {
   const [customers, marketings] = await Promise.all([
     getCustomers(),

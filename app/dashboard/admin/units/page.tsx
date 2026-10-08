@@ -3,6 +3,8 @@ import { Main } from '@/components/layout/main'
 import { getPropertyUnits } from './queries'
 import { UnitsClient } from './units-client'
 
+export const instant = false
+
 export default async function UnitsPage() {
   const units = await getPropertyUnits()
 

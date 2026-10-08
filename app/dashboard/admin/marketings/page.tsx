@@ -3,6 +3,8 @@ import { Main } from '@/components/layout/main'
 import { getMarketingsWithStats } from './queries'
 import { MarketingsClient } from './marketings-client'
 
+export const instant = false
+
 export default async function MarketingsPage() {
   const marketings = await getMarketingsWithStats()
 
