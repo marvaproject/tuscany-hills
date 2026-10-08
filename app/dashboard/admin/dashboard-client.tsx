@@ -18,6 +18,7 @@ import {
   Cell,
 } from 'recharts'
 import { Badge } from '@/components/ui/badge'
+import { NumberCounter } from '@/components/ui/number-counter'
 import {
   ChartContainer,
   ChartTooltip,
@@ -56,7 +57,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
   return (
     <div className='space-y-4'>
       {/* 4 KPI Summary Cards - Ratio 3:3:3:5 (14-Col System) */}
-      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-14 gap-4'>
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-14 gap-4 animate-bento-row-1'>
         {/* Metric 1 - Total Leads (col-span-3) */}
         <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-3'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
@@ -67,7 +68,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
           <div>
             <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-foreground leading-none'>
-              {stats.totalLeads}
+              <NumberCounter value={stats.totalLeads} />
             </div>
             <p className='text-xs text-muted-foreground mt-1.5 truncate'>
               Prospek aktif di pipeline
@@ -85,7 +86,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
           <div>
             <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-amber-600 dark:text-amber-400 leading-none'>
-              {stats.activeBookings}
+              <NumberCounter value={stats.activeBookings} />
             </div>
             <p className='text-xs text-muted-foreground mt-1.5 truncate'>
               Menunggu berkas & akad
@@ -103,7 +104,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
           <div>
             <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-foreground leading-none'>
-              {stats.totalUnits}
+              <NumberCounter value={stats.totalUnits} />
             </div>
             <p className='text-xs text-muted-foreground mt-1.5 truncate'>
               Total kavling terdaftar
@@ -121,7 +122,11 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
           <div>
             <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-foreground leading-none'>
-              Rp {stats.totalRevenuePotential.toLocaleString('id-ID')}
+              <NumberCounter
+                value={stats.totalRevenuePotential}
+                prefix='Rp '
+                formatFn={(n) => n.toLocaleString('id-ID')}
+              />
             </div>
             <p className='text-xs text-muted-foreground mt-1.5 truncate'>
               Valuasi seluruh kavling terdaftar
@@ -131,7 +136,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
       </div>
 
       {/* 2 Charts Section - 12-Col System */}
-      <div className='grid gap-4 lg:grid-cols-12'>
+      <div className='grid gap-4 lg:grid-cols-12 animate-bento-row-2'>
         {/* Unit Status Donut Chart (5 cols) */}
         <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-5 flex flex-col justify-between'>
           <div>
@@ -157,6 +162,10 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                   outerRadius={80}
                   strokeWidth={4}
                   stroke='var(--color-card)'
+                  isAnimationActive={true}
+                  animationBegin={60}
+                  animationDuration={450}
+                  animationEasing='ease-out'
                 >
                   {stats.unitAvailability.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={entry.fill} />
@@ -222,9 +231,36 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                       width={95}
                     />
                     <ChartTooltip content={<ChartTooltipContent />} />
-                    <Bar dataKey='total_leads' fill='#3b82f6' radius={[0, 4, 4, 0]} barSize={9} />
-                    <Bar dataKey='bookings' fill='#f59e0b' radius={[0, 4, 4, 0]} barSize={9} />
-                    <Bar dataKey='closings' fill='#10b981' radius={[0, 4, 4, 0]} barSize={9} />
+                    <Bar
+                      dataKey='total_leads'
+                      fill='#3b82f6'
+                      radius={[0, 4, 4, 0]}
+                      barSize={9}
+                      isAnimationActive={true}
+                      animationBegin={80}
+                      animationDuration={400}
+                      animationEasing='ease-out'
+                    />
+                    <Bar
+                      dataKey='bookings'
+                      fill='#f59e0b'
+                      radius={[0, 4, 4, 0]}
+                      barSize={9}
+                      isAnimationActive={true}
+                      animationBegin={120}
+                      animationDuration={400}
+                      animationEasing='ease-out'
+                    />
+                    <Bar
+                      dataKey='closings'
+                      fill='#10b981'
+                      radius={[0, 4, 4, 0]}
+                      barSize={9}
+                      isAnimationActive={true}
+                      animationBegin={160}
+                      animationDuration={400}
+                      animationEasing='ease-out'
+                    />
                   </BarChart>
                 </ChartContainer>
               </div>
@@ -251,7 +287,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
       </div>
 
       {/* Bottom Grid: Funnel Status + Recent Bookings - 12-Col System */}
-      <div className='grid gap-4 lg:grid-cols-12'>
+      <div className='grid gap-4 lg:grid-cols-12 animate-bento-row-3'>
         {/* Status Pipeline Customer (5 cols) */}
         <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-5 flex flex-col justify-between'>
           <div>
