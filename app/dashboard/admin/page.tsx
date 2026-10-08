@@ -1,27 +1,29 @@
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
+import { getDashboardStats } from './queries'
+import { DashboardClient } from './dashboard-client'
 
-export default function AdminDashboardPage() {
+export const instant = false
+
+export default async function AdminDashboardPage() {
+  const stats = await getDashboardStats()
+
   return (
     <>
       <Header fixed>
         <div className='flex items-center gap-2'>
-          <h2 className='text-sm font-semibold tracking-tight'>Dashboard</h2>
+          <h2 className='text-sm font-semibold tracking-tight'>Dashboard Overview</h2>
         </div>
       </Header>
       <Main>
         <div className='space-y-4'>
           <div>
-            <h1 className='text-2xl font-bold tracking-tight'>Dashboard Overview</h1>
-            <p className='text-muted-foreground text-sm'>
-              Selamat datang di Dashboard Admin Tuscany Hills.
-            </p>
-          </div>
-          <div className='rounded-xl border bg-card p-6 shadow-xs'>
+            <h1 className='text-2xl font-bold tracking-tight'>Ringkasan Eksekutif</h1>
             <p className='text-sm text-muted-foreground'>
-              Layout shell & sidebar berhasil dimuat. Siap lanjut ke implementasi tab per fitur.
+              Pantau performa penjualan, ketersediaan unit properti, dan metrik operasional secara real-time.
             </p>
           </div>
+          <DashboardClient stats={stats} />
         </div>
       </Main>
     </>
