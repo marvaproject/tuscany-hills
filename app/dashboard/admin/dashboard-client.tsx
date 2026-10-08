@@ -312,12 +312,13 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                 Daftar transaksi booking unit properti terbaru
               </CardDescription>
             </div>
-            <Button variant='ghost' size='sm' render={<Link href='/dashboard/admin/bookings' />}>
-              <span className='flex items-center gap-1 text-xs'>
-                Lihat Semua
-                <ArrowRight className='size-3.5' />
-              </span>
-            </Button>
+            <Link
+              href='/dashboard/admin/bookings'
+              className='inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors'
+            >
+              Lihat Semua
+              <ArrowRight className='size-3.5' />
+            </Link>
           </CardHeader>
           <CardContent>
             {stats.recentBookings.length > 0 ? (
