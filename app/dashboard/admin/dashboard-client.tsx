@@ -76,7 +76,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
           <div>
             <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-foreground leading-none'>
-              <NumberCounter value={stats.totalLeads} duration={380} />
+              <NumberCounter value={stats.totalLeads} duration={500} />
             </div>
             <p className='text-xs text-muted-foreground mt-1.5 truncate'>
               Prospek aktif di pipeline
@@ -94,7 +94,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
           <div>
             <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-amber-600 dark:text-amber-400 leading-none'>
-              <NumberCounter value={stats.activeBookings} duration={380} />
+              <NumberCounter value={stats.activeBookings} duration={500} />
             </div>
             <p className='text-xs text-muted-foreground mt-1.5 truncate'>
               Menunggu berkas & akad
@@ -112,7 +112,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
           <div>
             <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-foreground leading-none'>
-              <NumberCounter value={stats.totalUnits} duration={380} />
+              <NumberCounter value={stats.totalUnits} duration={500} />
             </div>
             <p className='text-xs text-muted-foreground mt-1.5 truncate'>
               Total kavling terdaftar
@@ -134,7 +134,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                 value={stats.totalRevenuePotential}
                 prefix='Rp '
                 formatFn={(n) => n.toLocaleString('id-ID')}
-                duration={380}
+                duration={500}
               />
             </div>
             <p className='text-xs text-muted-foreground mt-1.5 truncate'>
@@ -173,7 +173,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                   stroke='var(--color-card)'
                   isAnimationActive={true}
                   animationBegin={0}
-                  animationDuration={380}
+                  animationDuration={500}
                   animationEasing='ease-out'
                 >
                   {stats.unitAvailability.map((entry, index) => (
@@ -247,7 +247,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                       barSize={9}
                       isAnimationActive={true}
                       animationBegin={0}
-                      animationDuration={380}
+                      animationDuration={500}
                       animationEasing='ease-out'
                     />
                     <Bar
@@ -257,7 +257,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                       barSize={9}
                       isAnimationActive={true}
                       animationBegin={0}
-                      animationDuration={380}
+                      animationDuration={500}
                       animationEasing='ease-out'
                     />
                     <Bar
@@ -267,7 +267,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                       barSize={9}
                       isAnimationActive={true}
                       animationBegin={0}
-                      animationDuration={380}
+                      animationDuration={500}
                       animationEasing='ease-out'
                     />
                   </BarChart>
@@ -324,7 +324,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                       style={{
                         width: mounted ? `${percent}%` : '0%',
                         backgroundColor: item.fill,
-                        transition: 'width 380ms cubic-bezier(0.23, 1, 0.32, 1)',
+                        transition: 'width 500ms cubic-bezier(0.23, 1, 0.32, 1)',
                       }}
                     />
                   </div>

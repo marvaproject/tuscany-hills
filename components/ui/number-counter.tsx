@@ -14,7 +14,7 @@ export function NumberCounter({
   value,
   prefix = '',
   formatFn,
-  duration = 380,
+  duration = 500,
   className,
 }: NumberCounterProps) {
   const [current, setCurrent] = useState(0)
@@ -23,8 +23,7 @@ export function NumberCounter({
   useEffect(() => {
     const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const startValue = prevValueRef.current
-    const startTime = performance.now()
-
+    let startTime: number | null = null
     let frameId: number
 
     function step(timestamp: number) {
@@ -34,10 +33,16 @@ export function NumberCounter({
         return
       }
 
+      if (startTime === null) {
+        startTime = timestamp
+      }
+
       const elapsed = timestamp - startTime
       const progress = Math.min(elapsed / duration, 1)
-      // Strong ease-out curve cubic-bezier(0.23, 1, 0.32, 1)
-      const easeProgress = 1 - Math.pow(1 - progress, 3)
+      
+      // Easing cubic-bezier(0.42, 0, 0.58, 1) identik dengan ease-out standard SVG chart
+      // t^2 * (3 - 2t) smooth ease
+      const easeProgress = progress * progress * (3 - 2 * progress)
       const nextValue = Math.round(startValue + (value - startValue) * easeProgress)
 
       setCurrent(nextValue)
