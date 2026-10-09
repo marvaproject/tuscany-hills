@@ -359,7 +359,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                 {stats.recentBookings.map((b) => (
                   <div
                     key={b.id}
-                    className='flex items-start justify-between rounded-lg border bg-muted/20 p-2.5 text-sm hover:bg-muted/40 transition-colors'
+                    className='flex items-start justify-between rounded-lg border bg-muted/20 p-2.5 text-sm hover:bg-muted/40 transition-colors animate-booking-item'
                   >
                     <div className='flex items-start gap-3'>
                       <div className='flex size-8 shrink-0 items-center justify-center rounded-md bg-muted font-mono font-bold text-xs mt-0.5'>

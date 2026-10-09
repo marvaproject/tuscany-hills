@@ -17,29 +17,26 @@ export function NumberCounter({
   duration = 380,
   className,
 }: NumberCounterProps) {
-  const [current, setCurrent] = useState(() => {
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return value
-    }
-    return 0
-  })
-
+  const [current, setCurrent] = useState(0)
   const prevValueRef = useRef(0)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return
-    }
-
+    const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const startValue = prevValueRef.current
     const startTime = performance.now()
 
     let frameId: number
 
     function step(timestamp: number) {
+      if (isReduced) {
+        setCurrent(value)
+        prevValueRef.current = value
+        return
+      }
+
       const elapsed = timestamp - startTime
       const progress = Math.min(elapsed / duration, 1)
-      // Strong ease-out curve cubic-bezier(0.23, 1, 0.32, 1) approximation
+      // Strong ease-out curve cubic-bezier(0.23, 1, 0.32, 1)
       const easeProgress = 1 - Math.pow(1 - progress, 3)
       const nextValue = Math.round(startValue + (value - startValue) * easeProgress)
 
@@ -48,6 +45,7 @@ export function NumberCounter({
       if (progress < 1) {
         frameId = requestAnimationFrame(step)
       } else {
+        setCurrent(value)
         prevValueRef.current = value
       }
     }
