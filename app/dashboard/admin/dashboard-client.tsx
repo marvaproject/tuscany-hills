@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import {
   Users,
   CalendarCheck,
@@ -54,12 +55,19 @@ interface DashboardClientProps {
 }
 
 export function DashboardClient({ stats }: DashboardClientProps) {
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    // Trigger progress animation on mount
+    const id = requestAnimationFrame(() => setMounted(true))
+    return () => cancelAnimationFrame(id)
+  }, [])
   return (
     <div className='space-y-4'>
       {/* 4 KPI Summary Cards - Ratio 3:3:3:5 (14-Col System) */}
-      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-14 gap-4 animate-bento-row-1'>
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-14 gap-4'>
         {/* Metric 1 - Total Leads (col-span-3) */}
-        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-3'>
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-3 animate-bento-card'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Total Leads</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400'>
@@ -68,7 +76,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
           <div>
             <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-foreground leading-none'>
-              <NumberCounter value={stats.totalLeads} />
+              <NumberCounter value={stats.totalLeads} duration={380} />
             </div>
             <p className='text-xs text-muted-foreground mt-1.5 truncate'>
               Prospek aktif di pipeline
@@ -77,7 +85,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
         </div>
 
         {/* Metric 2 - Booking Aktif (col-span-3) */}
-        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-3'>
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-3 animate-bento-card'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Booking Aktif</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400'>
@@ -86,7 +94,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
           <div>
             <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-amber-600 dark:text-amber-400 leading-none'>
-              <NumberCounter value={stats.activeBookings} />
+              <NumberCounter value={stats.activeBookings} duration={380} />
             </div>
             <p className='text-xs text-muted-foreground mt-1.5 truncate'>
               Menunggu berkas & akad
@@ -95,7 +103,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
         </div>
 
         {/* Metric 3 - Inventaris Unit (col-span-3) */}
-        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-3'>
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-3 animate-bento-card'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Inventaris Unit</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400'>
@@ -104,7 +112,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
           <div>
             <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-foreground leading-none'>
-              <NumberCounter value={stats.totalUnits} />
+              <NumberCounter value={stats.totalUnits} duration={380} />
             </div>
             <p className='text-xs text-muted-foreground mt-1.5 truncate'>
               Total kavling terdaftar
@@ -113,7 +121,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
         </div>
 
         {/* Metric 4 - Estimasi Nilai Properti (col-span-5) */}
-        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-5 sm:col-span-2'>
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-5 sm:col-span-2 animate-bento-card'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Estimasi Nilai Properti</span>
             <span className='flex size-6 items-center justify-center rounded-md bg-purple-50 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400'>
@@ -126,6 +134,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                 value={stats.totalRevenuePotential}
                 prefix='Rp '
                 formatFn={(n) => n.toLocaleString('id-ID')}
+                duration={380}
               />
             </div>
             <p className='text-xs text-muted-foreground mt-1.5 truncate'>
@@ -136,9 +145,9 @@ export function DashboardClient({ stats }: DashboardClientProps) {
       </div>
 
       {/* 2 Charts Section - 12-Col System */}
-      <div className='grid gap-4 lg:grid-cols-12 animate-bento-row-2'>
+      <div className='grid gap-4 lg:grid-cols-12'>
         {/* Unit Status Donut Chart (5 cols) */}
-        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-5 flex flex-col justify-between'>
+        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-5 flex flex-col justify-between animate-bento-card'>
           <div>
             <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>
               Distribusi Ketersediaan Unit
@@ -163,8 +172,8 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                   strokeWidth={4}
                   stroke='var(--color-card)'
                   isAnimationActive={true}
-                  animationBegin={60}
-                  animationDuration={450}
+                  animationBegin={0}
+                  animationDuration={380}
                   animationEasing='ease-out'
                 >
                   {stats.unitAvailability.map((entry, index) => (
@@ -190,7 +199,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
         </div>
 
         {/* Marketing Performance Horizontal Bar Chart (7 cols) */}
-        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-7 flex flex-col justify-between'>
+        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-7 flex flex-col justify-between animate-bento-card'>
           <div>
             <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>
               Performa Sales Marketing
@@ -237,8 +246,8 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                       radius={[0, 4, 4, 0]}
                       barSize={9}
                       isAnimationActive={true}
-                      animationBegin={80}
-                      animationDuration={400}
+                      animationBegin={0}
+                      animationDuration={380}
                       animationEasing='ease-out'
                     />
                     <Bar
@@ -247,8 +256,8 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                       radius={[0, 4, 4, 0]}
                       barSize={9}
                       isAnimationActive={true}
-                      animationBegin={120}
-                      animationDuration={400}
+                      animationBegin={0}
+                      animationDuration={380}
                       animationEasing='ease-out'
                     />
                     <Bar
@@ -257,8 +266,8 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                       radius={[0, 4, 4, 0]}
                       barSize={9}
                       isAnimationActive={true}
-                      animationBegin={160}
-                      animationDuration={400}
+                      animationBegin={0}
+                      animationDuration={380}
                       animationEasing='ease-out'
                     />
                   </BarChart>
@@ -287,9 +296,9 @@ export function DashboardClient({ stats }: DashboardClientProps) {
       </div>
 
       {/* Bottom Grid: Funnel Status + Recent Bookings - 12-Col System */}
-      <div className='grid gap-4 lg:grid-cols-12 animate-bento-row-3'>
+      <div className='grid gap-4 lg:grid-cols-12'>
         {/* Status Pipeline Customer (5 cols) */}
-        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-5 flex flex-col justify-between'>
+        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-5 flex flex-col justify-between animate-bento-card'>
           <div>
             <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>
               Tahapan Funnel Leads
@@ -311,10 +320,11 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                   </div>
                   <div className='h-2 w-full rounded-full bg-muted overflow-hidden'>
                     <div
-                      className='h-full rounded-full transition-all'
+                      className='h-full rounded-full'
                       style={{
-                        width: `${percent}%`,
+                        width: mounted ? `${percent}%` : '0%',
                         backgroundColor: item.fill,
+                        transition: 'width 380ms cubic-bezier(0.23, 1, 0.32, 1)',
                       }}
                     />
                   </div>
@@ -325,7 +335,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
         </div>
 
         {/* Aktivitas Booking Terbaru (7 cols) */}
-        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-7 flex flex-col justify-start'>
+        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-7 flex flex-col justify-start animate-bento-card'>
           <div className='flex items-center justify-between'>
             <div>
               <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>
