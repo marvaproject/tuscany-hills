@@ -187,8 +187,17 @@
   animation: bentoFadeUp 500ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
+.animate-bento-card-row-2 {
+  animation-delay: 500ms; /* Wait for row 1 KPI cards to finish */
+}
+
+.animate-bento-card-row-3 {
+  animation-delay: 1000ms; /* Wait for row 2 charts to finish */
+}
+
 .animate-booking-item {
   animation: bookingItemSlideIn 400ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation-delay: 1050ms; /* Start after row 3 card finishes and slight wait */
 }
 
 @media (prefers-reduced-motion: reduce) {
