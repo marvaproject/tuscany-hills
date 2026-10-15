@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react'
 import {
   ColumnDef,
-  flexRender,
   getCoreRowModel,
   getPaginationRowModel,
   getSortedRowModel,
@@ -13,7 +12,6 @@ import {
 import {
   MoreHorizontal,
   Plus,
-  Search,
   UserCheck,
   Pencil,
   Trash2,
@@ -21,16 +19,7 @@ import {
   Mail,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,6 +27,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuGroup,
 } from '@/components/ui/dropdown-menu'
 import {
   Select,
@@ -47,25 +37,22 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Customer, MarketingOption } from './types'
+import { getCustomerBadgeClasses } from '@/lib/colors'
 import { CustomerDialog } from './components/customer-dialog'
 import { CustomerDeleteDialog } from './components/customer-delete-dialog'
 import { CustomerAssignDialog } from './components/customer-assign-dialog'
+import {
+  DataTableColumnHeader,
+  DATA_TABLE_HEADER_TEXT_CLASS,
+} from '@/components/ui/data-table-column-header'
+import { DataTable } from '@/components/ui/data-table'
 
 function getStatusBadge(status: string) {
-  switch (status) {
-    case 'New':
-      return <Badge variant='secondary' className='bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300'>New</Badge>
-    case 'Interested':
-      return <Badge variant='secondary' className='bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'>Interested</Badge>
-    case 'Follow Up':
-      return <Badge variant='secondary' className='bg-purple-50 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300'>Follow Up</Badge>
-    case 'Booking':
-      return <Badge variant='secondary' className='bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'>Booking</Badge>
-    case 'Closed':
-      return <Badge variant='outline' className='text-muted-foreground'>Closed</Badge>
-    default:
-      return <Badge variant='outline'>{status}</Badge>
+  const classes = getCustomerBadgeClasses(status)
+  if (classes) {
+    return <Badge variant='secondary' className={classes}>{status}</Badge>
   }
+  return <Badge variant='outline'>{status}</Badge>
 }
 
 interface CustomersClientProps {
@@ -107,9 +94,12 @@ export function CustomersClient({
 
   const columns = useMemo<ColumnDef<Customer>[]>(
     () => [
+
       {
         accessorKey: 'customer_code',
-        header: 'Kode',
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title='Kode' />
+        ),
         cell: ({ row }) => (
           <span className='font-mono text-xs font-semibold text-muted-foreground'>
             {row.original.customer_code}
@@ -118,7 +108,9 @@ export function CustomersClient({
       },
       {
         accessorKey: 'nama_customer',
-        header: 'Customer',
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title='Customer' />
+        ),
         cell: ({ row }) => {
           const c = row.original
           return (
@@ -142,27 +134,37 @@ export function CustomersClient({
       },
       {
         accessorKey: 'sumber_lead',
-        header: 'Sumber',
+        header: () => (
+          <span className={DATA_TABLE_HEADER_TEXT_CLASS}>Sumber</span>
+        ),
         cell: ({ row }) => (
-          <span className='text-xs text-muted-foreground'>
+          <span className='text-sm text-muted-foreground'>
             {row.original.sumber_lead || '-'}
           </span>
         ),
       },
       {
         accessorKey: 'status_customer',
-        header: 'Status',
-        cell: ({ row }) => getStatusBadge(row.original.status_customer),
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title='Status' />
+        ),
+        cell: ({ row }) => (
+          <div className='flex justify-start'>
+            {getStatusBadge(row.original.status_customer)}
+          </div>
+        ),
       },
       {
         accessorKey: 'nama_marketing',
-        header: 'Marketing PIC',
+        header: () => (
+          <span className={DATA_TABLE_HEADER_TEXT_CLASS}>Marketing PIC</span>
+        ),
         cell: ({ row }) => {
           const pic = row.original.nama_marketing
           return pic ? (
-            <span className='text-sm font-medium text-foreground'>{pic}</span>
+            <span className='text-sm text-foreground'>{pic}</span>
           ) : (
-            <span className='text-xs italic text-muted-foreground'>
+            <span className='text-sm italic text-muted-foreground'>
               Belum ditugaskan
             </span>
           )
@@ -185,6 +187,7 @@ export function CustomersClient({
                   }
                 />
                 <DropdownMenuContent align='end' className='w-44'>
+                  <DropdownMenuGroup>
                   <DropdownMenuLabel>Aksi</DropdownMenuLabel>
                   <DropdownMenuItem
                     onClick={() => {
@@ -215,6 +218,7 @@ export function CustomersClient({
                     <Trash2 className='size-4' />
                     Hapus
                   </DropdownMenuItem>
+                  </DropdownMenuGroup>
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
@@ -239,97 +243,46 @@ export function CustomersClient({
 
   return (
     <div className='space-y-4'>
-      {/* Top action & filters */}
-      <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
-        <div className='flex flex-1 flex-wrap items-center gap-2'>
-          <div className='relative w-full sm:w-64'>
-            <Search className='absolute inset-s-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground' />
-            <Input
-              placeholder='Cari customer, kode, telp...'
-              value={globalFilter}
-              onChange={(e) => setGlobalFilter(e.target.value)}
-              className='ps-8'
-            />
-          </div>
-
-          <div className='w-full sm:w-44'>
-            <Select
-              value={statusFilter}
-              onValueChange={(val) => setStatusFilter(val ?? 'ALL')}
+      <DataTable
+        table={table}
+        columns={columns}
+        searchValue={globalFilter}
+        onSearchChange={setGlobalFilter}
+        searchPlaceholder='Cari customer, kode, telp...'
+        emptyMessage='Tidak ada data customer yang sesuai.'
+        toolbarEnd={
+          <>
+            <div className='w-full sm:w-44'>
+              <Select
+                value={statusFilter}
+                onValueChange={(val) => setStatusFilter(val ?? 'ALL')}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder='Semua Status' />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value='ALL'>Semua Status</SelectItem>
+                  <SelectItem value='New'>New</SelectItem>
+                  <SelectItem value='Interested'>Interested</SelectItem>
+                  <SelectItem value='Follow Up'>Follow Up</SelectItem>
+                  <SelectItem value='Booking'>Booking</SelectItem>
+                  <SelectItem value='Closed'>Closed</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <Button
+              onClick={() => {
+                setActiveCustomer(null)
+                setIsFormOpen(true)
+              }}
+              className='w-full sm:w-auto'
             >
-              <SelectTrigger>
-                <SelectValue placeholder='Semua Status' />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value='ALL'>Semua Status</SelectItem>
-                <SelectItem value='New'>New</SelectItem>
-                <SelectItem value='Interested'>Interested</SelectItem>
-                <SelectItem value='Follow Up'>Follow Up</SelectItem>
-                <SelectItem value='Booking'>Booking</SelectItem>
-                <SelectItem value='Closed'>Closed</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-
-        <Button
-          onClick={() => {
-            setActiveCustomer(null)
-            setIsFormOpen(true)
-          }}
-          className='w-full sm:w-auto'
-        >
-          <Plus className='size-4' />
-          Tambah Customer
-        </Button>
-      </div>
-
-      {/* Table Container */}
-      <div className='rounded-xl border bg-card shadow-xs overflow-hidden'>
-        <Table>
-          <TableHeader>
-            {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
-                  </TableHead>
-                ))}
-              </TableRow>
-            ))}
-          </TableHeader>
-          <TableBody>
-            {table.getRowModel().rows.length > 0 ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id}>
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext()
-                      )}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : (
-              <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  className='h-32 text-center text-muted-foreground'
-                >
-                  Tidak ada data customer yang sesuai.
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </div>
+              <Plus className='size-4' />
+              Tambah Customer
+            </Button>
+          </>
+        }
+      />
 
       {/* Modals */}
       <CustomerDialog

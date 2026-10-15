@@ -12,13 +12,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { EntitySelect } from '@/components/ui/entity-select'
 import { CustomerOption, UnitOption } from '../types'
 import { createBooking } from '../actions'
 
@@ -74,35 +68,30 @@ export function BookingDialog({
           <div className='grid gap-4 py-4 text-sm'>
             <div className='grid gap-1.5'>
               <Label htmlFor='customer_id'>Pilih Customer</Label>
-              <Select name='customer_id' required>
-                <SelectTrigger id='customer_id'>
-                  <SelectValue placeholder='Pilih Customer' />
-                </SelectTrigger>
-                <SelectContent>
-                  {customers.map((c) => (
-                    <SelectItem key={c.id} value={String(c.id)}>
-                      {c.nama_customer} ({c.nomor_telepon})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <EntitySelect
+                id='customer_id'
+                name='customer_id'
+                required
+                placeholder='Pilih Customer'
+                items={customers}
+                getValue={(c) => String(c.id)}
+                getLabel={(c) => `${c.nama_customer} (${c.nomor_telepon})`}
+              />
             </div>
 
             <div className='grid gap-1.5'>
               <Label htmlFor='unit_id'>Pilih Unit Property (Available)</Label>
-              <Select name='unit_id' required>
-                <SelectTrigger id='unit_id'>
-                  <SelectValue placeholder='Pilih Unit' />
-                </SelectTrigger>
-                <SelectContent>
-                  {availableUnits.map((u) => (
-                    <SelectItem key={u.id} value={String(u.id)}>
-                      Unit {u.nomor_unit} - {u.tipe_unit} (Rp{' '}
-                      {u.harga_unit.toLocaleString('id-ID')})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <EntitySelect
+                id='unit_id'
+                name='unit_id'
+                required
+                placeholder='Pilih Unit'
+                items={availableUnits}
+                getValue={(u) => String(u.id)}
+                getLabel={(u) =>
+                  `Unit ${u.nomor_unit} - ${u.tipe_unit} (Rp ${u.harga_unit.toLocaleString('id-ID')})`
+                }
+              />
               {availableUnits.length === 0 && (
                 <p className='text-xs text-rose-500'>
                   Tidak ada unit berstatus available saat ini.

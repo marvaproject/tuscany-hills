@@ -1,0 +1,77 @@
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - generic [ref=f6e5]:
+      - list [ref=f6e7]:
+        - listitem [ref=f6e8]:
+          - link "Tuscany Hills Tuscany Hills Admin Dashboard" [ref=f6e9] [cursor=pointer]:
+            - /url: /marketing
+            - img "Tuscany Hills" [ref=f6e11]
+            - generic [ref=f6e12]:
+              - generic [ref=f6e13]: Tuscany Hills
+              - generic [ref=f6e14]: Admin Dashboard
+      - generic [ref=f6e16]:
+        - generic [ref=f6e17]: Menu Utama
+        - list [ref=f6e18]:
+          - listitem [ref=f6e19]:
+            - link "Dashboard" [ref=f6e20] [cursor=pointer]:
+              - /url: /marketing
+          - listitem [ref=f6e27]:
+            - link "Customer" [ref=f6e28] [cursor=pointer]:
+              - /url: /marketing/customers
+          - listitem [ref=f6e35]:
+            - link "Follow-up" [ref=f6e36] [cursor=pointer]:
+              - /url: /marketing/follow-ups
+          - listitem [ref=f6e42]:
+            - link "Booking" [ref=f6e43] [cursor=pointer]:
+              - /url: /marketing/bookings
+      - list [ref=f6e49]:
+        - listitem [ref=f6e50]:
+          - button "M Marketing roby@tuscanyhills.id" [ref=f6e51] [cursor=pointer]:
+            - generic [ref=f6e52]: M
+            - generic [ref=f6e54]:
+              - generic [ref=f6e55]: Marketing
+              - generic [ref=f6e56]: roby@tuscanyhills.id
+      - button "Toggle Sidebar" [ref=f6e60]
+    - main [ref=f6e61]:
+      - generic [ref=f6e63]:
+        - button "Toggle Sidebar" [ref=f6e64] [cursor=pointer]
+        - separator [ref=f6e66]
+        - heading "Follow-up" [level=2] [ref=f6e68]
+      - main [ref=f6e69]:
+        - generic [ref=f6e70]:
+          - generic [ref=f6e71]:
+            - heading "Follow-up" [level=1] [ref=f6e72]
+            - paragraph [ref=f6e73]: Form tambah follow-up untuk customer yang dipilih
+          - generic [ref=f6e75]:
+            - generic [ref=f6e76]:
+              - generic [ref=f6e77]:
+                - generic [ref=f6e78]: Customer
+                - combobox "Customer" [ref=f6e79]:
+                  - option "Pilih customer" [selected]
+                  - option "CUS0001 - Andi Wijaya"
+                  - option "CUS0004 - Yuli Astuti"
+              - generic [ref=f6e80]:
+                - generic [ref=f6e81]: Metode Follow-up
+                - textbox "Metode Follow-up" [ref=f6e82]:
+                  - /placeholder: "Contoh: WhatsApp, Telepon, Kunjungan"
+              - generic [ref=f6e83]:
+                - generic [ref=f6e84]: Tanggal
+                - textbox "Tanggal" [ref=f6e85]
+              - generic [ref=f6e86]:
+                - generic [ref=f6e87]: Status Minat
+                - combobox "Status Minat" [ref=f6e88]:
+                  - option "Pilih status" [selected]
+                  - option "Sangat Minat"
+                  - option "Minat"
+                  - option "Kurang Minat"
+                  - option "Tidak Minat"
+            - generic [ref=f6e89]:
+              - generic [ref=f6e90]: Catatan
+              - textbox "Catatan" [ref=f6e91]:
+                - /placeholder: Catatan follow-up...
+            - generic [ref=f6e92]:
+              - button "Batal / Reset" [ref=f6e93] [cursor=pointer]
+              - button "Simpan Follow-up" [ref=f6e94] [cursor=pointer]
+              - generic [ref=f6e95]: "Marketing ID: 1"
+  - button "Open Next.js Dev Tools" [ref=f6e101] [cursor=pointer]
+  - alert [ref=f6e105]

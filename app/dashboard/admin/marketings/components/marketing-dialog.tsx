@@ -37,7 +37,6 @@ export function MarketingDialog({
       nama_marketing: form.get('nama_marketing') as string,
       nomor_telepon: form.get('nomor_telepon') as string,
       email: form.get('email') as string,
-      assignment_order: Number(form.get('assignment_order')) || 1,
     }
 
     startTransition(async () => {
@@ -83,6 +82,13 @@ export function MarketingDialog({
                 <Input
                   id='nomor_telepon'
                   name='nomor_telepon'
+                  type='tel'
+                  inputMode='numeric'
+                  pattern='[0-9]*'
+                  onInput={(e: React.FormEvent<HTMLInputElement>) => {
+                    const target = e.target as HTMLInputElement;
+                    target.value = target.value.replace(/\D/g, '');
+                  }}
                   defaultValue={marketing?.nomor_telepon || ''}
                   required
                   placeholder='0812xxxxxxx'
@@ -102,20 +108,6 @@ export function MarketingDialog({
               </div>
             </div>
 
-            <div className='grid gap-1.5'>
-              <Label htmlFor='assignment_order'>Urutan Rotasi Lead</Label>
-              <Input
-                id='assignment_order'
-                name='assignment_order'
-                type='number'
-                min='1'
-                defaultValue={marketing?.assignment_order || 1}
-                required
-              />
-              <p className='text-xs text-muted-foreground'>
-                Urutan penugasan round-robin otomatis saat leads baru masuk.
-              </p>
-            </div>
           </div>
 
           <DialogFooter>

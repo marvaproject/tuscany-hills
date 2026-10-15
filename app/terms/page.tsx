@@ -19,7 +19,7 @@ export default function TermsPage() {
         <CardContent className="space-y-4 text-sm text-muted-foreground leading-relaxed">
           <p>
             Sistem dashboard internal Tuscany Hills digunakan khusus oleh staf
-            dan manajemen resmi (Admin, Marketing, Executive).
+            dan manajemen resmi (Admin, Marketing).
           </p>
           <p>
             Setiap pengguna bertanggung jawab menjaga kerahasiaan kredensial akun

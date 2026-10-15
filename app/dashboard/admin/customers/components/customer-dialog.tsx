@@ -1,6 +1,6 @@
 'use client'
 
-import { useTransition } from 'react'
+import { useState, useTransition } from 'react'
 import {
   Dialog,
   DialogContent,
@@ -19,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { EntitySelect } from '@/components/ui/entity-select'
 import { Customer, MarketingOption } from '../types'
 import { createCustomer, updateCustomer } from '../actions'
 
@@ -39,10 +40,14 @@ export function CustomerDialog({
 
   const isEdit = !!customer
 
+  const [selectedMarketingId, setSelectedMarketingId] = useState<string>(
+    customer?.marketing_id ? String(customer?.marketing_id) : 'unassigned'
+  )
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const form = new FormData(e.currentTarget)
-    const marketingVal = form.get('marketing_id') as string
+    const marketingVal = selectedMarketingId === 'unassigned' ? null : Number(selectedMarketingId)
 
     const payload = {
       nama_customer: form.get('nama_customer') as string,
@@ -95,6 +100,13 @@ export function CustomerDialog({
                 <Input
                   id='nomor_telepon'
                   name='nomor_telepon'
+                  type='tel'
+                  inputMode='numeric'
+                  pattern='[0-9]*'
+                  onInput={(e: React.FormEvent<HTMLInputElement>) => {
+                    const target = e.target as HTMLInputElement;
+                    target.value = target.value.replace(/\D/g, '');
+                  }}
                   defaultValue={customer?.nomor_telepon || ''}
                   required
                   placeholder='0812xxxxxxx'
@@ -155,22 +167,16 @@ export function CustomerDialog({
 
             <div className='grid gap-1.5'>
               <Label htmlFor='marketing_id'>Assign Marketing</Label>
-              <Select
-                name='marketing_id'
-                defaultValue={customer?.marketing_id ? String(customer.marketing_id) : 'unassigned'}
-              >
-                <SelectTrigger id='marketing_id'>
-                  <SelectValue placeholder='Pilih Marketing' />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value='unassigned'>Belum Ditugaskan</SelectItem>
-                  {marketings.map((m) => (
-                    <SelectItem key={m.id} value={String(m.id)}>
-                      {m.nama_marketing}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <EntitySelect
+                id='marketing_id'
+                placeholder='Pilih Marketing'
+                value={selectedMarketingId}
+                onValueChange={(val) => setSelectedMarketingId(val ?? 'unassigned')}
+                items={marketings}
+                getValue={(m) => String(m.id)}
+                getLabel={(m) => m.nama_marketing}
+                extraOptions={[{ value: 'unassigned', label: 'Belum Ditugaskan' }]}
+              />
             </div>
 
             <div className='grid gap-1.5'>

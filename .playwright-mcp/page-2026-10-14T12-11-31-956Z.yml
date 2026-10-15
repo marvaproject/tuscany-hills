@@ -1,0 +1,67 @@
+- generic [active] [ref=f10e1]:
+  - generic [ref=f10e2]:
+    - generic [ref=f10e5]:
+      - list [ref=f10e7]:
+        - listitem [ref=f10e8]:
+          - link "Tuscany Hills Tuscany Hills Admin Dashboard" [ref=f10e9] [cursor=pointer]:
+            - /url: /marketing
+            - img "Tuscany Hills" [ref=f10e11]
+            - generic [ref=f10e12]:
+              - generic [ref=f10e13]: Tuscany Hills
+              - generic [ref=f10e14]: Admin Dashboard
+      - generic [ref=f10e16]:
+        - generic [ref=f10e17]: Menu Utama
+        - list [ref=f10e18]:
+          - listitem [ref=f10e19]:
+            - link "Dashboard" [ref=f10e20] [cursor=pointer]:
+              - /url: /marketing
+          - listitem [ref=f10e27]:
+            - link "Customer" [ref=f10e28] [cursor=pointer]:
+              - /url: /marketing/customers
+          - listitem [ref=f10e35]:
+            - link "Follow-up" [ref=f10e36] [cursor=pointer]:
+              - /url: /marketing/follow-ups
+          - listitem [ref=f10e42]:
+            - link "Booking" [ref=f10e43] [cursor=pointer]:
+              - /url: /marketing/bookings
+      - list [ref=f10e49]:
+        - listitem [ref=f10e50]:
+          - button "M Marketing roby@tuscanyhills.id" [ref=f10e51] [cursor=pointer]:
+            - generic [ref=f10e52]: M
+            - generic [ref=f10e54]:
+              - generic [ref=f10e55]: Marketing
+              - generic [ref=f10e56]: roby@tuscanyhills.id
+      - button "Toggle Sidebar" [ref=f10e60]
+    - main [ref=f10e61]:
+      - generic [ref=f10e63]:
+        - button "Toggle Sidebar" [ref=f10e64] [cursor=pointer]
+        - separator [ref=f10e66]
+        - heading "Booking" [level=2] [ref=f10e68]
+      - main [ref=f10e69]:
+        - generic [ref=f10e70]:
+          - generic [ref=f10e71]:
+            - heading "Buat Booking" [level=1] [ref=f10e72]
+            - paragraph [ref=f10e73]: Form pembuatan booking untuk customer marketing. Pilih customer, pilih unit property yang tersedia, lalu tentukan tanggal booking. Status unit otomatis berubah menjadi Reserved.
+          - generic [ref=f10e75]:
+            - generic [ref=f10e76]:
+              - generic [ref=f10e77]: Pilih Customer
+              - combobox "Pilih Customer" [ref=f10e78] [cursor=pointer]:
+                - img [aria-hidden]: ▼
+              - textbox [aria-hidden] [ref=f10e80]
+            - generic [ref=f10e81]:
+              - generic [ref=f10e82]: Pilih Unit Property (Available)
+              - combobox "Pilih Unit Property (Available)" [ref=f10e83] [cursor=pointer]:
+                - generic [ref=f10e84]: Pilih Unit
+                - img [aria-hidden]: ▼
+              - textbox [aria-hidden] [ref=f10e85]
+            - generic [ref=f10e86]:
+              - generic [ref=f10e87]: Tanggal Booking
+              - textbox "Tanggal Booking" [ref=f10e88]
+            - generic [ref=f10e89]:
+              - generic [ref=f10e90]: "Status: booked"
+              - generic [ref=f10e91]: Status default
+            - generic [ref=f10e92]:
+              - button "Batal" [ref=f10e93] [cursor=pointer]
+              - button "Simpan Booking" [ref=f10e94] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=f10e100] [cursor=pointer]
+  - alert [ref=f10e104]

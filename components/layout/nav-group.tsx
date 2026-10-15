@@ -187,8 +187,8 @@ function SidebarMenuCollapsedDropdown({
 
 function checkIsActive(href: string, item: NavItem | { url: string }) {
   if (!item.url) return false
-  if (item.url === '/dashboard/admin') {
-    return href === '/dashboard/admin'
+  if (item.url === '/admin' || item.url === '/marketing' || item.url === '/dashboard/admin' || item.url === '/dashboard/marketing') {
+    return href === item.url
   }
   return href.startsWith(item.url)
 }

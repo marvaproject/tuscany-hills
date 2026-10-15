@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react'
 import {
   ColumnDef,
-  flexRender,
   getCoreRowModel,
   getPaginationRowModel,
   getSortedRowModel,
@@ -13,7 +12,6 @@ import {
 import {
   MoreHorizontal,
   Plus,
-  Search,
   Pencil,
   Trash2,
   Phone,
@@ -23,16 +21,12 @@ import {
   BookmarkCheck,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
+  DataTableColumnHeader,
+  DATA_TABLE_HEADER_TEXT_CLASS,
+} from '@/components/ui/data-table-column-header'
+import { DataTable } from '@/components/ui/data-table'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -40,6 +34,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuGroup,
 } from '@/components/ui/dropdown-menu'
 import { Marketing } from './types'
 import { MarketingDialog } from './components/marketing-dialog'
@@ -72,17 +67,10 @@ export function MarketingsClient({ initialMarketings }: MarketingsClientProps) {
   const columns = useMemo<ColumnDef<Marketing>[]>(
     () => [
       {
-        accessorKey: 'assignment_order',
-        header: 'Urutan',
-        cell: ({ row }) => (
-          <Badge variant='outline' className='font-mono text-xs'>
-            #{row.original.assignment_order}
-          </Badge>
-        ),
-      },
-      {
         accessorKey: 'marketing_code',
-        header: 'Kode',
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title='Kode' />
+        ),
         cell: ({ row }) => (
           <span className='font-mono text-xs font-semibold text-muted-foreground'>
             {row.original.marketing_code}
@@ -91,7 +79,9 @@ export function MarketingsClient({ initialMarketings }: MarketingsClientProps) {
       },
       {
         accessorKey: 'nama_marketing',
-        header: 'Nama Marketing',
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title='Nama Marketing' />
+        ),
         cell: ({ row }) => {
           const m = row.original
           return (
@@ -113,17 +103,21 @@ export function MarketingsClient({ initialMarketings }: MarketingsClientProps) {
       },
       {
         accessorKey: 'total_leads',
-        header: 'Total Leads',
+        header: () => (
+          <span className={DATA_TABLE_HEADER_TEXT_CLASS}>Total Leads</span>
+        ),
         cell: ({ row }) => (
           <div className='flex items-center gap-1.5'>
             <User className='size-3.5 text-muted-foreground' />
-            <span className='text-sm font-semibold'>{row.original.total_leads}</span>
+            <span className='text-sm font-semibold text-foreground'>{row.original.total_leads}</span>
           </div>
         ),
       },
       {
         accessorKey: 'total_booking',
-        header: 'Booking',
+        header: () => (
+          <span className={DATA_TABLE_HEADER_TEXT_CLASS}>Booking</span>
+        ),
         cell: ({ row }) => (
           <div className='flex items-center gap-1.5'>
             <BookmarkCheck className='size-3.5 text-emerald-600' />
@@ -135,7 +129,9 @@ export function MarketingsClient({ initialMarketings }: MarketingsClientProps) {
       },
       {
         accessorKey: 'total_closed',
-        header: 'Closing',
+        header: () => (
+          <span className={DATA_TABLE_HEADER_TEXT_CLASS}>Closing</span>
+        ),
         cell: ({ row }) => (
           <div className='flex items-center gap-1.5'>
             <CheckCircle2 className='size-3.5 text-blue-600' />
@@ -162,6 +158,7 @@ export function MarketingsClient({ initialMarketings }: MarketingsClientProps) {
                   }
                 />
                 <DropdownMenuContent align='end' className='w-40'>
+                  <DropdownMenuGroup>
                   <DropdownMenuLabel>Aksi</DropdownMenuLabel>
                   <DropdownMenuItem
                     onClick={() => {
@@ -183,6 +180,7 @@ export function MarketingsClient({ initialMarketings }: MarketingsClientProps) {
                     <Trash2 className='size-4' />
                     Hapus
                   </DropdownMenuItem>
+                  </DropdownMenuGroup>
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
@@ -207,76 +205,26 @@ export function MarketingsClient({ initialMarketings }: MarketingsClientProps) {
 
   return (
     <div className='space-y-4'>
-      {/* Top action & search */}
-      <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
-        <div className='relative w-full sm:w-72'>
-          <Search className='absolute inset-s-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground' />
-          <Input
-            placeholder='Cari marketing, email, telp...'
-            value={globalFilter}
-            onChange={(e) => setGlobalFilter(e.target.value)}
-            className='ps-8'
-          />
-        </div>
-
-        <Button
-          onClick={() => {
-            setActiveMarketing(null)
-            setIsFormOpen(true)
-          }}
-          className='w-full sm:w-auto'
-        >
-          <Plus className='size-4' />
-          Tambah Marketing
-        </Button>
-      </div>
-
-      {/* Table Container */}
-      <div className='rounded-xl border bg-card shadow-xs overflow-hidden'>
-        <Table>
-          <TableHeader>
-            {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
-                  </TableHead>
-                ))}
-              </TableRow>
-            ))}
-          </TableHeader>
-          <TableBody>
-            {table.getRowModel().rows.length > 0 ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id}>
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext()
-                      )}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : (
-              <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  className='h-32 text-center text-muted-foreground'
-                >
-                  Tidak ada data marketing.
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </div>
+      <DataTable
+        table={table}
+        columns={columns}
+        searchValue={globalFilter}
+        onSearchChange={setGlobalFilter}
+        searchPlaceholder='Cari marketing, email, telp...'
+        emptyMessage='Tidak ada data marketing.'
+        toolbarEnd={
+          <Button
+            onClick={() => {
+              setActiveMarketing(null)
+              setIsFormOpen(true)
+            }}
+            className='w-full sm:w-auto'
+          >
+            <Plus className='size-4' />
+            Tambah Marketing
+          </Button>
+        }
+      />
 
       {/* Modals */}
       <MarketingDialog

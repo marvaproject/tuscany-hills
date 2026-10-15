@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react'
 import {
   ColumnDef,
-  flexRender,
   getCoreRowModel,
   getPaginationRowModel,
   getSortedRowModel,
@@ -13,7 +12,6 @@ import {
 import {
   MoreHorizontal,
   Plus,
-  Search,
   Pencil,
   Trash2,
   CheckCircle2,
@@ -21,16 +19,7 @@ import {
   Ban,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,6 +27,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuGroup,
 } from '@/components/ui/dropdown-menu'
 import {
   Select,
@@ -47,8 +37,14 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { PropertyUnit } from './types'
+import { getUnitBadgeClasses } from '@/lib/colors'
 import { UnitDialog } from './components/unit-dialog'
 import { UnitDeleteDialog } from './components/unit-delete-dialog'
+import {
+  DataTableColumnHeader,
+  DATA_TABLE_HEADER_TEXT_CLASS,
+} from '@/components/ui/data-table-column-header'
+import { DataTable } from '@/components/ui/data-table'
 
 function formatRupiah(amount: number) {
   return new Intl.NumberFormat('id-ID', {
@@ -59,40 +55,28 @@ function formatRupiah(amount: number) {
 }
 
 function getStatusBadge(status: string) {
-  switch (status.toLowerCase()) {
-    case 'available':
-      return (
-        <Badge
-          variant='secondary'
-          className='gap-1 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
-        >
-          <CheckCircle2 className='size-3' />
-          Available
-        </Badge>
-      )
-    case 'reserved':
-      return (
-        <Badge
-          variant='secondary'
-          className='gap-1 bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
-        >
-          <Clock className='size-3' />
-          Reserved
-        </Badge>
-      )
-    case 'sold':
-      return (
-        <Badge
-          variant='secondary'
-          className='gap-1 bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300'
-        >
-          <Ban className='size-3' />
-          Sold
-        </Badge>
-      )
-    default:
-      return <Badge variant='outline'>{status}</Badge>
+  const key = status.toLowerCase()
+  const classes = getUnitBadgeClasses(status)
+  const labelMap: Record<string, string> = {
+    available: 'Available',
+    reserved: 'Reserved',
+    sold: 'Sold',
   }
+  const iconMap: Record<string, typeof CheckCircle2> = {
+    available: CheckCircle2,
+    reserved: Clock,
+    sold: Ban,
+  }
+  if (classes && labelMap[key]) {
+    const Icon = iconMap[key]
+    return (
+      <Badge variant='secondary' className={`gap-1 ${classes}`}>
+        <Icon className='size-3' />
+        {labelMap[key]}
+      </Badge>
+    )
+  }
+  return <Badge variant='outline'>{status}</Badge>
 }
 
 interface UnitsClientProps {
@@ -130,9 +114,12 @@ export function UnitsClient({ initialUnits }: UnitsClientProps) {
 
   const columns = useMemo<ColumnDef<PropertyUnit>[]>(
     () => [
+
       {
         accessorKey: 'unit_code',
-        header: 'Kode',
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title='Kode' />
+        ),
         cell: ({ row }) => (
           <span className='font-mono text-xs font-semibold text-muted-foreground'>
             {row.original.unit_code}
@@ -141,14 +128,16 @@ export function UnitsClient({ initialUnits }: UnitsClientProps) {
       },
       {
         accessorKey: 'nomor_unit',
-        header: 'No. Unit',
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title='No. Unit' />
+        ),
         cell: ({ row }) => (
           <div className='flex items-center gap-2'>
-            <div className='flex size-7 items-center justify-center rounded-md bg-muted text-foreground font-semibold text-xs'>
+            <div className='flex h-7 min-w-[2.5rem] items-center justify-center rounded-md bg-muted px-2 text-foreground font-semibold text-xs'>
               {row.original.nomor_unit}
             </div>
             <div className='flex flex-col'>
-              <span className='text-xs font-medium text-muted-foreground'>
+              <span className='text-sm text-muted-foreground'>
                 {row.original.tipe_unit}
               </span>
             </div>
@@ -157,16 +146,20 @@ export function UnitsClient({ initialUnits }: UnitsClientProps) {
       },
       {
         accessorKey: 'luas_tanah',
-        header: 'LT / LB',
+        header: () => (
+          <span className={DATA_TABLE_HEADER_TEXT_CLASS}>LT / LB</span>
+        ),
         cell: ({ row }) => (
-          <span className='text-xs font-medium'>
+          <span className='text-sm text-foreground'>
             {row.original.luas_tanah} m² / {row.original.luas_bangunan} m²
           </span>
         ),
       },
       {
         accessorKey: 'harga_unit',
-        header: 'Harga',
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title='Harga' />
+        ),
         cell: ({ row }) => (
           <span className='text-sm font-semibold text-foreground'>
             {formatRupiah(row.original.harga_unit)}
@@ -175,14 +168,22 @@ export function UnitsClient({ initialUnits }: UnitsClientProps) {
       },
       {
         accessorKey: 'status_unit',
-        header: 'Status',
-        cell: ({ row }) => getStatusBadge(row.original.status_unit),
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title='Status' />
+        ),
+        cell: ({ row }) => (
+          <div className='flex justify-start'>
+            {getStatusBadge(row.original.status_unit)}
+          </div>
+        ),
       },
       {
         accessorKey: 'deskripsi',
-        header: 'Keterangan',
+        header: () => (
+          <span className={DATA_TABLE_HEADER_TEXT_CLASS}>Keterangan</span>
+        ),
         cell: ({ row }) => (
-          <span className='text-xs text-muted-foreground line-clamp-1 max-w-44'>
+          <span className='text-sm text-muted-foreground line-clamp-1 max-w-44'>
             {row.original.deskripsi || '-'}
           </span>
         ),
@@ -204,6 +205,7 @@ export function UnitsClient({ initialUnits }: UnitsClientProps) {
                   }
                 />
                 <DropdownMenuContent align='end' className='w-40'>
+                  <DropdownMenuGroup>
                   <DropdownMenuLabel>Aksi</DropdownMenuLabel>
                   <DropdownMenuItem
                     onClick={() => {
@@ -225,6 +227,7 @@ export function UnitsClient({ initialUnits }: UnitsClientProps) {
                     <Trash2 className='size-4' />
                     Hapus
                   </DropdownMenuItem>
+                  </DropdownMenuGroup>
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
@@ -280,95 +283,44 @@ export function UnitsClient({ initialUnits }: UnitsClientProps) {
         </div>
       </div>
 
-      {/* Top action & filters */}
-      <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
-        <div className='flex flex-1 flex-wrap items-center gap-2'>
-          <div className='relative w-full sm:w-64'>
-            <Search className='absolute inset-s-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground' />
-            <Input
-              placeholder='Cari nomor unit, tipe...'
-              value={globalFilter}
-              onChange={(e) => setGlobalFilter(e.target.value)}
-              className='ps-8'
-            />
-          </div>
-
-          <div className='w-full sm:w-44'>
-            <Select
-              value={statusFilter}
-              onValueChange={(val) => setStatusFilter(val ?? 'ALL')}
+      <DataTable
+        table={table}
+        columns={columns}
+        searchValue={globalFilter}
+        onSearchChange={setGlobalFilter}
+        searchPlaceholder='Cari nomor unit, tipe...'
+        emptyMessage='Tidak ada data unit yang sesuai.'
+        toolbarEnd={
+          <>
+            <div className='w-full sm:w-44'>
+              <Select
+                value={statusFilter}
+                onValueChange={(val) => setStatusFilter(val ?? 'ALL')}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder='Semua Status' />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value='ALL'>Semua Status</SelectItem>
+                  <SelectItem value='available'>Available</SelectItem>
+                  <SelectItem value='reserved'>Reserved</SelectItem>
+                  <SelectItem value='sold'>Sold</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <Button
+              onClick={() => {
+                setActiveUnit(null)
+                setIsFormOpen(true)
+              }}
+              className='w-full sm:w-auto'
             >
-              <SelectTrigger>
-                <SelectValue placeholder='Semua Status' />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value='ALL'>Semua Status</SelectItem>
-                <SelectItem value='available'>Available</SelectItem>
-                <SelectItem value='reserved'>Reserved</SelectItem>
-                <SelectItem value='sold'>Sold</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-
-        <Button
-          onClick={() => {
-            setActiveUnit(null)
-            setIsFormOpen(true)
-          }}
-          className='w-full sm:w-auto'
-        >
-          <Plus className='size-4' />
-          Tambah Unit
-        </Button>
-      </div>
-
-      {/* Table Container */}
-      <div className='rounded-xl border bg-card shadow-xs overflow-hidden'>
-        <Table>
-          <TableHeader>
-            {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
-                  </TableHead>
-                ))}
-              </TableRow>
-            ))}
-          </TableHeader>
-          <TableBody>
-            {table.getRowModel().rows.length > 0 ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id}>
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext()
-                      )}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : (
-              <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  className='h-32 text-center text-muted-foreground'
-                >
-                  Tidak ada data unit yang sesuai.
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </div>
+              <Plus className='size-4' />
+              Tambah Unit
+            </Button>
+          </>
+        }
+      />
 
       {/* Modals */}
       <UnitDialog

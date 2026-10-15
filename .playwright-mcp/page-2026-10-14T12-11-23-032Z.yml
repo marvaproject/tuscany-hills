@@ -1,0 +1,248 @@
+- generic [active] [ref=f8e1]:
+  - generic [ref=f8e2]:
+    - generic [ref=f8e5]:
+      - list [ref=f8e7]:
+        - listitem [ref=f8e8]:
+          - link "Tuscany Hills Tuscany Hills Admin Dashboard" [ref=f8e9] [cursor=pointer]:
+            - /url: /marketing
+            - img "Tuscany Hills" [ref=f8e11]
+            - generic [ref=f8e12]:
+              - generic [ref=f8e13]: Tuscany Hills
+              - generic [ref=f8e14]: Admin Dashboard
+      - generic [ref=f8e16]:
+        - generic [ref=f8e17]: Menu Utama
+        - list [ref=f8e18]:
+          - listitem [ref=f8e19]:
+            - link "Dashboard" [ref=f8e20] [cursor=pointer]:
+              - /url: /marketing
+          - listitem [ref=f8e27]:
+            - link "Customer" [ref=f8e28] [cursor=pointer]:
+              - /url: /marketing/customers
+          - listitem [ref=f8e35]:
+            - link "Follow-up" [ref=f8e36] [cursor=pointer]:
+              - /url: /marketing/follow-ups
+          - listitem [ref=f8e42]:
+            - link "Booking" [ref=f8e43] [cursor=pointer]:
+              - /url: /marketing/bookings
+      - list [ref=f8e49]:
+        - listitem [ref=f8e50]:
+          - button "M Marketing roby@tuscanyhills.id" [ref=f8e51] [cursor=pointer]:
+            - generic [ref=f8e52]: M
+            - generic [ref=f8e54]:
+              - generic [ref=f8e55]: Marketing
+              - generic [ref=f8e56]: roby@tuscanyhills.id
+      - button "Toggle Sidebar" [ref=f8e60]
+    - main [ref=f8e61]:
+      - generic [ref=f8e63]:
+        - button "Toggle Sidebar" [ref=f8e64] [cursor=pointer]
+        - separator [ref=f8e66]
+        - heading "Marketing" [level=2] [ref=f8e68]
+      - main [ref=f8e69]:
+        - generic [ref=f8e71]:
+          - generic [ref=f8e72]:
+            - heading "Marketing Dashboard" [level=2] [ref=f8e73]
+            - paragraph [ref=f8e74]: Ringkasan performa marketing dan ranking tim.
+          - generic [ref=f8e75]:
+            - generic [ref=f8e76]:
+              - paragraph [ref=f8e77]: Leads
+              - paragraph [ref=f8e78]: "2"
+            - generic [ref=f8e79]:
+              - paragraph [ref=f8e80]: Closings
+              - paragraph [ref=f8e81]: "1"
+            - generic [ref=f8e82]:
+              - paragraph [ref=f8e83]: Aktif
+              - paragraph [ref=f8e84]: "1"
+            - generic [ref=f8e85]:
+              - paragraph [ref=f8e86]:
+                - text: Akad %
+                - button "?" [ref=f8e87] [cursor=pointer]
+              - paragraph [ref=f8e88]: 50.00%
+          - generic [ref=f8e89]:
+            - generic [ref=f8e90]:
+              - heading "Customer per Status" [level=3] [ref=f8e91]
+              - paragraph [ref=f8e92]: Ringkasan status customer milik sendiri
+            - generic [ref=f8e93]:
+              - generic [ref=f8e94]:
+                - generic [ref=f8e95]: Booking
+                - paragraph [ref=f8e96]: "1"
+              - generic [ref=f8e97]:
+                - generic [ref=f8e98]: Closed
+                - paragraph [ref=f8e99]: "1"
+          - generic [ref=f8e100]:
+            - generic [ref=f8e101]:
+              - generic [ref=f8e102]:
+                - heading "Follow-up Tertunda" [level=3] [ref=f8e103]
+                - paragraph [ref=f8e104]: Customer tanpa follow-up 7 hari terakhir
+              - link "Lihat Semua" [ref=f8e105] [cursor=pointer]:
+                - /url: /marketing/customers
+            - table [ref=f8e108]:
+              - rowgroup [ref=f8e109]:
+                - row [ref=f8e110]:
+                  - columnheader "Kode" [ref=f8e111]
+                  - columnheader "Nama" [ref=f8e112]
+                  - columnheader "Telepon" [ref=f8e113]
+                  - columnheader "Status" [ref=f8e114]
+                  - columnheader "Follow-up Terakhir" [ref=f8e115]
+              - rowgroup [ref=f8e116]:
+                - row [ref=f8e117]:
+                  - cell "Tidak ada follow-up tertunda." [ref=f8e118]
+          - generic [ref=f8e119]:
+            - generic [ref=f8e120]:
+              - heading "5 Follow-up Terakhir" [level=3] [ref=f8e121]
+              - paragraph [ref=f8e122]: Riwayat follow-up milik sendiri
+            - table [ref=f8e125]:
+              - rowgroup [ref=f8e126]:
+                - row [ref=f8e127]:
+                  - columnheader "Tanggal" [ref=f8e128]
+                  - columnheader "Customer" [ref=f8e129]
+                  - columnheader "Metode" [ref=f8e130]
+                  - columnheader "Status Minat" [ref=f8e131]
+              - rowgroup [ref=f8e132]:
+                - row [ref=f8e133]:
+                  - cell "12 Sep 2026" [ref=f8e134]
+                  - cell "Andi Wijaya" [ref=f8e135]
+                  - cell "Meeting" [ref=f8e136]
+                  - cell "Considering" [ref=f8e137]
+                - row [ref=f8e139]:
+                  - cell "5 Sep 2026" [ref=f8e140]
+                  - cell "Andi Wijaya" [ref=f8e141]
+                  - cell "WhatsApp" [ref=f8e142]
+                  - cell "Interested" [ref=f8e143]
+          - generic [ref=f8e145]:
+            - generic [ref=f8e146]:
+              - generic [ref=f8e147]:
+                - heading "Active Booking Milik Sendiri" [level=3] [ref=f8e148]
+                - paragraph [ref=f8e149]: Booking aktif saat ini
+              - link "Lihat Semua" [ref=f8e150] [cursor=pointer]:
+                - /url: /marketing/bookings
+            - table [ref=f8e153]:
+              - rowgroup [ref=f8e154]:
+                - row [ref=f8e155]:
+                  - columnheader "Kode" [ref=f8e156]
+                  - columnheader "Customer" [ref=f8e157]
+                  - columnheader "Unit" [ref=f8e158]
+                  - columnheader "Tanggal" [ref=f8e159]
+                  - columnheader "Status" [ref=f8e160]
+              - rowgroup [ref=f8e161]:
+                - row [ref=f8e162]:
+                  - cell "BKG0004" [ref=f8e163]
+                  - cell "Yuli Astuti" [ref=f8e164]
+                  - cell "A-03" [ref=f8e165]
+                  - cell "8 Okt 2026" [ref=f8e166]
+                  - cell "Active" [ref=f8e167]
+          - table [ref=f8e172]:
+            - rowgroup [ref=f8e173]:
+              - row [ref=f8e174]:
+                - columnheader "No." [ref=f8e175]
+                - columnheader "Nama" [ref=f8e176]
+                - columnheader "Leads" [ref=f8e177]
+                - columnheader "Closings" [ref=f8e178]
+                - columnheader "Akad %" [ref=f8e179]
+            - rowgroup [ref=f8e180]:
+              - row [ref=f8e181]:
+                - cell "1" [ref=f8e182]
+                - cell "Dian Pratiwi" [ref=f8e183]
+                - cell "2" [ref=f8e184]
+                - cell "2" [ref=f8e185]
+                - cell [ref=f8e186]:
+                  - button "100.00%" [ref=f8e187] [cursor=pointer]
+              - row [ref=f8e189]:
+                - cell "2" [ref=f8e190]
+                - cell "Roby Kusuma" [ref=f8e191]
+                - cell "2" [ref=f8e192]
+                - cell "1" [ref=f8e193]
+                - cell [ref=f8e194]:
+                  - button "50.00%" [ref=f8e195] [cursor=pointer]
+              - row [ref=f8e197]:
+                - cell "3" [ref=f8e198]
+                - cell "Fajar Nugroho" [ref=f8e199]
+                - cell "1" [ref=f8e200]
+                - cell "0" [ref=f8e201]
+                - cell [ref=f8e202]:
+                  - button "0.00%" [ref=f8e203] [cursor=pointer]
+              - row [ref=f8e205]:
+                - cell "4" [ref=f8e206]
+                - cell "Budi Santoso" [ref=f8e207]
+                - cell "0" [ref=f8e208]
+                - cell "0" [ref=f8e209]
+                - cell [ref=f8e210]:
+                  - button "0.00%" [ref=f8e211] [cursor=pointer]
+              - row [ref=f8e213]:
+                - cell "5" [ref=f8e214]
+                - cell "Siti Aminah" [ref=f8e215]
+                - cell "0" [ref=f8e216]
+                - cell "0" [ref=f8e217]
+                - cell [ref=f8e218]:
+                  - button "0.00%" [ref=f8e219] [cursor=pointer]
+              - row [ref=f8e221]:
+                - cell "6" [ref=f8e222]
+                - cell "Rian Hidayat" [ref=f8e223]
+                - cell "0" [ref=f8e224]
+                - cell "0" [ref=f8e225]
+                - cell [ref=f8e226]:
+                  - button "0.00%" [ref=f8e227] [cursor=pointer]
+              - row [ref=f8e229]:
+                - cell "7" [ref=f8e230]
+                - cell "Dewi Lestari" [ref=f8e231]
+                - cell "0" [ref=f8e232]
+                - cell "0" [ref=f8e233]
+                - cell [ref=f8e234]:
+                  - button "0.00%" [ref=f8e235] [cursor=pointer]
+              - row [ref=f8e237]:
+                - cell "8" [ref=f8e238]
+                - cell "Agus Setiawan" [ref=f8e239]
+                - cell "1" [ref=f8e240]
+                - cell "0" [ref=f8e241]
+                - cell [ref=f8e242]:
+                  - button "0.00%" [ref=f8e243] [cursor=pointer]
+              - row [ref=f8e245]:
+                - cell "9" [ref=f8e246]
+                - cell "Maya Putri" [ref=f8e247]
+                - cell "0" [ref=f8e248]
+                - cell "0" [ref=f8e249]
+                - cell [ref=f8e250]:
+                  - button "0.00%" [ref=f8e251] [cursor=pointer]
+              - row [ref=f8e253]:
+                - cell "10" [ref=f8e254]
+                - cell "Eko Prasetyo" [ref=f8e255]
+                - cell "0" [ref=f8e256]
+                - cell "0" [ref=f8e257]
+                - cell [ref=f8e258]:
+                  - button "0.00%" [ref=f8e259] [cursor=pointer]
+              - row [ref=f8e261]:
+                - cell "11" [ref=f8e262]
+                - cell "Nina Marlina" [ref=f8e263]
+                - cell "0" [ref=f8e264]
+                - cell "0" [ref=f8e265]
+                - cell [ref=f8e266]:
+                  - button "0.00%" [ref=f8e267] [cursor=pointer]
+              - row [ref=f8e269]:
+                - cell "12" [ref=f8e270]
+                - cell "Hendra Gunawan" [ref=f8e271]
+                - cell "0" [ref=f8e272]
+                - cell "0" [ref=f8e273]
+                - cell [ref=f8e274]:
+                  - button "0.00%" [ref=f8e275] [cursor=pointer]
+              - row [ref=f8e277]:
+                - cell "13" [ref=f8e278]
+                - cell "Ratna Sari" [ref=f8e279]
+                - cell "0" [ref=f8e280]
+                - cell "0" [ref=f8e281]
+                - cell [ref=f8e282]:
+                  - button "0.00%" [ref=f8e283] [cursor=pointer]
+              - row [ref=f8e285]:
+                - cell "14" [ref=f8e286]
+                - cell "dff" [ref=f8e287]
+                - cell "0" [ref=f8e288]
+                - cell "0" [ref=f8e289]
+                - cell [ref=f8e290]:
+                  - button "0.00%" [ref=f8e291] [cursor=pointer]
+              - row [ref=f8e293]:
+                - cell "15" [ref=f8e294]
+                - cell "sada" [ref=f8e295]
+                - cell "0" [ref=f8e296]
+                - cell "0" [ref=f8e297]
+                - cell [ref=f8e298]:
+                  - button "0.00%" [ref=f8e299] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=f8e306] [cursor=pointer]
+  - alert [ref=f8e310]

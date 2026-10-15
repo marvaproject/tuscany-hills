@@ -4,6 +4,7 @@ import {
   UserCheck,
   Home,
   BookmarkCheck,
+  History,
 } from 'lucide-react'
 import { type SidebarData } from '../types'
 
@@ -19,28 +20,33 @@ export const adminSidebarData: SidebarData = {
       items: [
         {
           title: 'Dashboard',
-          url: '/dashboard/admin',
+          url: '/admin',
           icon: LayoutDashboard,
         },
         {
           title: 'Customer',
-          url: '/dashboard/admin/customers',
+          url: '/admin/customers',
           icon: Users,
         },
         {
           title: 'Marketing',
-          url: '/dashboard/admin/marketings',
+          url: '/admin/marketings',
           icon: UserCheck,
         },
         {
           title: 'Unit Property',
-          url: '/dashboard/admin/units',
+          url: '/admin/units',
           icon: Home,
         },
         {
           title: 'Booking',
-          url: '/dashboard/admin/bookings',
+          url: '/admin/bookings',
           icon: BookmarkCheck,
+        },
+        {
+          title: 'History Follow-up',
+          url: '/admin/history',
+          icon: History,
         },
       ],
     },

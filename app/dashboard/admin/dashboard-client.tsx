@@ -9,15 +9,7 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import Link from 'next/link'
-import {
-  Pie,
-  PieChart,
-  Bar,
-  BarChart,
-  XAxis,
-  YAxis,
-  Cell,
-} from 'recharts'
+import { Pie, PieChart, Cell } from 'recharts'
 import { Badge } from '@/components/ui/badge'
 import { NumberCounter } from '@/components/ui/number-counter'
 import {
@@ -26,7 +18,12 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from '@/components/ui/chart'
+
 import { DashboardStats } from './types'
+import {
+  unitStatusColors,
+  getBookingBadgeClasses,
+} from '@/lib/colors'
 
 function formatDate(dateStr: string) {
   if (!dateStr) return '-'
@@ -39,15 +36,9 @@ function formatDate(dateStr: string) {
 
 const unitChartConfig = {
   count: { label: 'Unit' },
-  available: { label: 'Available', color: '#10b981' },
-  reserved: { label: 'Reserved', color: '#f59e0b' },
-  sold: { label: 'Sold', color: '#f43f5e' },
-} satisfies ChartConfig
-
-const marketingChartConfig = {
-  total_leads: { label: 'Total Leads', color: '#3b82f6' },
-  bookings: { label: 'Bookings', color: '#f59e0b' },
-  closings: { label: 'Closings', color: '#10b981' },
+  available: { label: 'Available', color: unitStatusColors.available },
+  reserved: { label: 'Reserved', color: unitStatusColors.reserved },
+  sold: { label: 'Sold', color: unitStatusColors.sold },
 } satisfies ChartConfig
 
 interface DashboardClientProps {
@@ -142,6 +133,29 @@ export function DashboardClient({ stats }: DashboardClientProps) {
             </p>
           </div>
         </div>
+
+        {/* Metric 5 - Revenue Terealisasi (col-span-14, full width) */}
+        <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-14 animate-bento-card'>
+          <div className='flex items-center justify-between text-xs text-muted-foreground'>
+            <span className='font-medium'>Revenue Terealisasi</span>
+            <span className='flex size-6 items-center justify-center rounded-md bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400'>
+              <DollarSign className='size-3.5' />
+            </span>
+          </div>
+          <div>
+            <div className='text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-emerald-600 dark:text-emerald-400 leading-none'>
+              <NumberCounter
+                value={stats.totalRevenue}
+                prefix='Rp '
+                formatFn={(n) => n.toLocaleString('id-ID')}
+                duration={500}
+              />
+            </div>
+            <p className='text-xs text-muted-foreground mt-1.5 truncate'>
+              Total dari booking berstatus Completed
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* 2 Charts Section - 12-Col System */}
@@ -153,7 +167,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
               Distribusi Ketersediaan Unit
             </h3>
             <p className='text-xs text-muted-foreground mt-1.5'>
-              Status okupansi unit properti Tuscany Hills saat ini
+              Status okupansi seluruh kavling. Hover donut untuk detail per status
             </p>
           </div>
           <div className='flex flex-col items-center justify-center my-auto pt-2'>
@@ -183,113 +197,92 @@ export function DashboardClient({ stats }: DashboardClientProps) {
               </PieChart>
             </ChartContainer>
 
-            <div className='flex flex-wrap justify-center gap-4 mt-3 text-xs'>
+            <div className='flex items-center gap-6 mt-3 text-xs'>
               {stats.unitAvailability.map((u) => (
                 <div key={u.status} className='flex items-center gap-1.5'>
                   <span
                     className='size-2.5 rounded-full'
-                    style={{ backgroundColor: u.fill }}
+                    style={{ 
+                      backgroundColor: u.count === 0 ? '#9ca3af' : u.fill,
+                      opacity: u.count === 0 ? 0.3 : 1
+                    }}
                   />
                   <span className='font-medium text-foreground'>{u.status}</span>
-                  <span className='text-muted-foreground'>({u.count})</span>
+                  <span className='text-muted-foreground/80'>({u.count})</span>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Marketing Performance Horizontal Bar Chart (7 cols) */}
+        {/* Marketing Performance Ranking Table (7 cols) */}
         <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-7 flex flex-col justify-between animate-bento-card animate-bento-card-row-2'>
           <div>
             <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>
               Performa Sales Marketing
             </h3>
             <p className='text-xs text-muted-foreground mt-1.5'>
-              Perbandingan total leads, booking aktif, dan closing akad per marketing
+              Ranking closing per marketing. Kolom Aktif adalah leads yang belum closing
             </p>
           </div>
           <div className='pt-2 my-auto'>
-            {/* Scrollable container with top/bottom fade indicators */}
             <div className='relative'>
               <div className='max-h-[260px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-muted-foreground/20 hover:scrollbar-thumb-muted-foreground/40'>
-                <ChartContainer
-                  config={marketingChartConfig}
-                  className='w-full'
-                  style={{ height: `${Math.max(200, stats.marketingPerformance.length * 48)}px` }}
-                >
-                  <BarChart
-                    layout='vertical'
-                    data={stats.marketingPerformance}
-                    margin={{ top: 8, right: 20, left: 10, bottom: 8 }}
-                    barGap={4}
-                    barCategoryGap='20%'
-                  >
-                    <XAxis
-                      type='number'
-                      tickLine={false}
-                      axisLine={false}
-                      fontSize={12}
-                      allowDecimals={false}
-                    />
-                    <YAxis
-                      type='category'
-                      dataKey='nama_marketing'
-                      tickLine={false}
-                      axisLine={false}
-                      fontSize={12}
-                      width={95}
-                    />
-                    <ChartTooltip content={<ChartTooltipContent />} />
-                    <Bar
-                      dataKey='total_leads'
-                      fill='#3b82f6'
-                      radius={[0, 4, 4, 0]}
-                      barSize={9}
-                      isAnimationActive={true}
-                      animationBegin={0}
-                      animationDuration={500}
-                      animationEasing='ease-out'
-                    />
-                    <Bar
-                      dataKey='bookings'
-                      fill='#f59e0b'
-                      radius={[0, 4, 4, 0]}
-                      barSize={9}
-                      isAnimationActive={true}
-                      animationBegin={0}
-                      animationDuration={500}
-                      animationEasing='ease-out'
-                    />
-                    <Bar
-                      dataKey='closings'
-                      fill='#10b981'
-                      radius={[0, 4, 4, 0]}
-                      barSize={9}
-                      isAnimationActive={true}
-                      animationBegin={0}
-                      animationDuration={500}
-                      animationEasing='ease-out'
-                    />
-                  </BarChart>
-                </ChartContainer>
+                {stats.marketingPerformance.length > 0 ? (
+                  <table className='w-full text-xs'>
+                    <thead className='sticky top-0 z-10'>
+                      <tr className='text-left text-muted-foreground border-b'>
+                        <th className='py-2 pr-2 font-medium w-8 bg-card'>No.</th>
+                        <th className='py-2 pr-2 font-medium bg-card'>Marketing</th>
+                        <th className='py-2 pr-2 font-medium text-right bg-card'>Leads</th>
+                        <th className='py-2 pr-2 font-medium text-right bg-card'>Follow-up</th>
+                        <th className='py-2 pr-2 font-medium text-right bg-card'>Aktif</th>
+                        <th className='py-2 pr-2 font-medium text-right bg-card'>Closing</th>
+                        <th className='py-2 font-medium text-right bg-card'>Akad %</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[...stats.marketingPerformance]
+                        .map((m) => ({
+                          ...m,
+                          aktif: Math.max(0, m.total_leads - m.closings),
+                          akadPct:
+                            m.total_leads > 0
+                              ? Math.round((m.closings / m.total_leads) * 100)
+                              : 0,
+                        }))
+                        .sort(
+                          (a, b) =>
+                            b.closings - a.closings ||
+                            b.akadPct - a.akadPct ||
+                            a.nama_marketing.localeCompare(b.nama_marketing)
+                        )
+                        .map((row, idx) => (
+                          <tr
+                            key={row.nama_marketing}
+                            className={`marketing-table-row group ${idx === 0 ? 'border-b' : 'border-b last:border-0'} transition-colors duration-150 hover:bg-muted/20`}
+                            style={{ '--row-index': idx } as React.CSSProperties}
+                          >
+                            <td className='py-2 pr-2 text-muted-foreground tabular-nums'>{idx + 1}</td>
+                            <td className='py-2 pr-2 font-medium text-foreground'>
+                              {row.nama_marketing}
+                            </td>
+                            <td className='py-2 pr-2 text-right tabular-nums text-foreground'>{row.total_leads}</td>
+                            <td className='py-2 pr-2 text-right tabular-nums text-muted-foreground'>{row.total_follow_up}</td>
+                            <td className='py-2 pr-2 text-right tabular-nums text-muted-foreground'>{row.aktif}</td>
+                            <td className='py-2 pr-2 text-right tabular-nums font-semibold text-emerald-600 dark:text-emerald-400'>{row.closings}</td>
+                            <td className='py-2 text-right tabular-nums text-foreground'>{row.akadPct}%</td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                ) : (
+                  <p className='text-center py-8 text-sm text-muted-foreground'>
+                    Belum ada data performa marketing.
+                  </p>
+                )}
               </div>
-              {/* Subtle top & bottom shadow indicator */}
               <div className='pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-card to-transparent' />
-            </div>
-
-            <div className='flex justify-center gap-5 mt-3 text-xs'>
-              <div className='flex items-center gap-1.5'>
-                <span className='size-2.5 rounded-sm bg-blue-500' />
-                <span className='text-muted-foreground'>Total Leads</span>
-              </div>
-              <div className='flex items-center gap-1.5'>
-                <span className='size-2.5 rounded-sm bg-amber-500' />
-                <span className='text-muted-foreground'>Booking</span>
-              </div>
-              <div className='flex items-center gap-1.5'>
-                <span className='size-2.5 rounded-sm bg-emerald-500' />
-                <span className='text-muted-foreground'>Closing Akad</span>
-              </div>
             </div>
           </div>
         </div>
@@ -304,7 +297,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
               Tahapan Funnel Leads
             </h3>
             <p className='text-xs text-muted-foreground mt-1.5'>
-              Distribusi progres customer menuju konversi
+              Distribusi progres customer menuju konversi. Hover bar untuk lihat jumlah &amp; persentase
             </p>
           </div>
           <div className='space-y-3.5 pt-4 my-auto'>
@@ -342,7 +335,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                 Booking Terkini
               </h3>
               <p className='text-xs text-muted-foreground mt-1.5'>
-                Daftar transaksi booking unit properti terbaru
+                4 transaksi booking paling baru. Aktif, selesai &amp; dibatalkan
               </p>
             </div>
             <Link
@@ -374,7 +367,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
                       </div>
                     </div>
                     <div className='text-right shrink-0'>
-                      <Badge variant='secondary' className='bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'>
+                      <Badge variant='secondary' className={getBookingBadgeClasses(b.status)}>
                         {b.status}
                       </Badge>
                     </div>

@@ -1,0 +1,96 @@
+- generic [active] [ref=f9e1]:
+  - generic [ref=f9e2]:
+    - generic [ref=f9e5]:
+      - list [ref=f9e7]:
+        - listitem [ref=f9e8]:
+          - link "Tuscany Hills Tuscany Hills Admin Dashboard" [ref=f9e9] [cursor=pointer]:
+            - /url: /marketing
+            - img "Tuscany Hills" [ref=f9e11]
+            - generic [ref=f9e12]:
+              - generic [ref=f9e13]: Tuscany Hills
+              - generic [ref=f9e14]: Admin Dashboard
+      - generic [ref=f9e16]:
+        - generic [ref=f9e17]: Menu Utama
+        - list [ref=f9e18]:
+          - listitem [ref=f9e19]:
+            - link "Dashboard" [ref=f9e20] [cursor=pointer]:
+              - /url: /marketing
+          - listitem [ref=f9e27]:
+            - link "Customer" [ref=f9e28] [cursor=pointer]:
+              - /url: /marketing/customers
+          - listitem [ref=f9e35]:
+            - link "Follow-up" [ref=f9e36] [cursor=pointer]:
+              - /url: /marketing/follow-ups
+          - listitem [ref=f9e42]:
+            - link "Booking" [ref=f9e43] [cursor=pointer]:
+              - /url: /marketing/bookings
+      - list [ref=f9e49]:
+        - listitem [ref=f9e50]:
+          - button "M Marketing roby@tuscanyhills.id" [ref=f9e51] [cursor=pointer]:
+            - generic [ref=f9e52]: M
+            - generic [ref=f9e54]:
+              - generic [ref=f9e55]: Marketing
+              - generic [ref=f9e56]: roby@tuscanyhills.id
+      - button "Toggle Sidebar" [ref=f9e60]
+    - main [ref=f9e61]:
+      - generic [ref=f9e63]:
+        - button "Toggle Sidebar" [ref=f9e64] [cursor=pointer]
+        - separator [ref=f9e66]
+        - heading "Customer Marketing" [level=2] [ref=f9e68]
+      - main [ref=f9e69]:
+        - generic [ref=f9e70]:
+          - generic [ref=f9e71]:
+            - heading "Daftar Customer" [level=1] [ref=f9e72]
+            - paragraph [ref=f9e73]: Kelola data prospek marketing, status penanganan, dan follow-up.
+          - generic [ref=f9e74]:
+            - generic [ref=f9e75]:
+              - heading "Customer Milik Saya" [level=3] [ref=f9e76]
+              - textbox "Cari nama, kode, telepon..." [ref=f9e77]
+            - table [ref=f9e79]:
+              - rowgroup [ref=f9e80]:
+                - row [ref=f9e81]:
+                  - columnheader [ref=f9e82]:
+                    - button "Kode" [ref=f9e83] [cursor=pointer]
+                  - columnheader [ref=f9e87]:
+                    - button "Customer" [ref=f9e88] [cursor=pointer]
+                  - columnheader "Telepon" [ref=f9e92]
+                  - columnheader [ref=f9e93]:
+                    - button "Status" [ref=f9e94] [cursor=pointer]
+                  - columnheader "Sumber" [ref=f9e98]
+                  - columnheader "Lead Masuk" [ref=f9e99]
+                  - columnheader "Follow-up Terakhir" [ref=f9e100]
+                  - columnheader "Total Follow-up" [ref=f9e101]
+                  - columnheader "Marketing PIC" [ref=f9e102]
+                  - columnheader [ref=f9e103]
+              - rowgroup [ref=f9e104]:
+                - row [ref=f9e105]:
+                  - cell "CUS0001" [ref=f9e106]
+                  - cell "Andi Wijaya" [ref=f9e107]
+                  - cell "085100001111" [ref=f9e108]
+                  - cell "Closed" [ref=f9e109]
+                  - cell "Instagram" [ref=f9e111]
+                  - cell "1 Sep 2026" [ref=f9e112]
+                  - cell "12 Sep 2026" [ref=f9e113]
+                  - cell "2" [ref=f9e114]
+                  - cell "Roby Kusuma" [ref=f9e115]
+                  - cell [ref=f9e116]:
+                    - button [ref=f9e118] [cursor=pointer]
+                - row [ref=f9e119]:
+                  - cell "CUS0004" [ref=f9e120]
+                  - cell "Yuli Astuti" [ref=f9e121]
+                  - cell "085100004444" [ref=f9e122]
+                  - cell "Booking" [ref=f9e123]
+                  - cell "Instagram" [ref=f9e125]
+                  - cell "25 Sep 2026" [ref=f9e126]
+                  - cell "-" [ref=f9e127]
+                  - cell "0" [ref=f9e128]
+                  - cell "Roby Kusuma" [ref=f9e129]
+                  - cell [ref=f9e130]:
+                    - button [ref=f9e132] [cursor=pointer]
+            - generic [ref=f9e133]:
+              - paragraph [ref=f9e134]: Halaman 1 dari 1 · 2 baris
+              - generic [ref=f9e135]:
+                - button "Sebelumnya" [disabled]
+                - button "Selanjutnya" [disabled]
+  - button "Open Next.js Dev Tools" [ref=f9e141] [cursor=pointer]
+  - alert [ref=f9e145]

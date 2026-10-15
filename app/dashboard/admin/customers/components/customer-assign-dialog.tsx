@@ -10,13 +10,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { EntitySelect } from '@/components/ui/entity-select'
 import { Customer, MarketingOption } from '../types'
 import { assignMarketing } from '../actions'
 
@@ -63,22 +57,15 @@ export function CustomerAssignDialog({
         </DialogHeader>
 
         <div className='py-4'>
-          <Select
+          <EntitySelect
+            placeholder='Pilih Marketing'
             value={selectedMarketingId}
             onValueChange={(val) => setSelectedMarketingId(val ?? 'unassigned')}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder='Pilih Marketing' />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value='unassigned'>Belum Ditugaskan</SelectItem>
-              {marketings.map((m) => (
-                <SelectItem key={m.id} value={String(m.id)}>
-                  {m.nama_marketing}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+            items={marketings}
+            getValue={(m) => String(m.id)}
+            getLabel={(m) => m.nama_marketing}
+            extraOptions={[{ value: 'unassigned', label: 'Belum Ditugaskan' }]}
+          />
         </div>
 
         <DialogFooter>

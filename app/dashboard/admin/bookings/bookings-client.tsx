@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react'
 import {
   ColumnDef,
-  flexRender,
   getCoreRowModel,
   getPaginationRowModel,
   getSortedRowModel,
@@ -13,7 +12,6 @@ import {
 import {
   MoreHorizontal,
   Plus,
-  Search,
   CheckCircle2,
   XCircle,
   Clock,
@@ -21,16 +19,7 @@ import {
   Calendar,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,6 +27,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuGroup,
 } from '@/components/ui/dropdown-menu'
 import {
   Select,
@@ -47,9 +37,15 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Booking, CustomerOption, UnitOption } from './types'
+import { getBookingBadgeClasses } from '@/lib/colors'
 import { BookingDialog } from './components/booking-dialog'
 import { BookingCancelDialog } from './components/booking-cancel-dialog'
 import { BookingCompleteDialog } from './components/booking-complete-dialog'
+import {
+  DataTableColumnHeader,
+  DATA_TABLE_HEADER_TEXT_CLASS,
+} from '@/components/ui/data-table-column-header'
+import { DataTable } from '@/components/ui/data-table'
 
 function formatRupiah(amount: number) {
   return new Intl.NumberFormat('id-ID', {
@@ -70,40 +66,28 @@ function formatDate(dateStr: string) {
 }
 
 function getStatusBadge(status: string) {
-  switch (status.toLowerCase()) {
-    case 'active':
-      return (
-        <Badge
-          variant='secondary'
-          className='gap-1 bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
-        >
-          <Clock className='size-3' />
-          Active
-        </Badge>
-      )
-    case 'completed':
-      return (
-        <Badge
-          variant='secondary'
-          className='gap-1 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
-        >
-          <CheckCircle2 className='size-3' />
-          Completed (Akad)
-        </Badge>
-      )
-    case 'cancelled':
-      return (
-        <Badge
-          variant='secondary'
-          className='gap-1 bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300'
-        >
-          <XCircle className='size-3' />
-          Batal
-        </Badge>
-      )
-    default:
-      return <Badge variant='outline'>{status}</Badge>
+  const key = status.toLowerCase()
+  const labelMap: Record<string, string> = {
+    active: 'Active',
+    completed: 'Completed',
+    cancelled: 'Batal',
   }
+  const iconMap: Record<string, typeof Clock> = {
+    active: Clock,
+    completed: CheckCircle2,
+    cancelled: XCircle,
+  }
+  const classes = getBookingBadgeClasses(status)
+  if (classes && labelMap[key]) {
+    const Icon = iconMap[key]
+    return (
+      <Badge variant='secondary' className={`gap-1 ${classes}`}>
+        <Icon className='size-3' />
+        {labelMap[key]}
+      </Badge>
+    )
+  }
+  return <Badge variant='outline'>{status}</Badge>
 }
 
 interface BookingsClientProps {
@@ -148,9 +132,12 @@ export function BookingsClient({
 
   const columns = useMemo<ColumnDef<Booking>[]>(
     () => [
+
       {
         accessorKey: 'booking_code',
-        header: 'Kode',
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title='Kode' />
+        ),
         cell: ({ row }) => (
           <span className='font-mono text-xs font-semibold text-muted-foreground'>
             {row.original.booking_code}
@@ -159,7 +146,9 @@ export function BookingsClient({
       },
       {
         accessorKey: 'nama_customer',
-        header: 'Customer',
+        header: () => (
+          <span className={DATA_TABLE_HEADER_TEXT_CLASS}>Customer</span>
+        ),
         cell: ({ row }) => {
           const b = row.original
           return (
@@ -175,7 +164,9 @@ export function BookingsClient({
       },
       {
         accessorKey: 'nomor_unit',
-        header: 'Unit Property',
+        header: () => (
+          <span className={DATA_TABLE_HEADER_TEXT_CLASS}>Unit Property</span>
+        ),
         cell: ({ row }) => {
           const b = row.original
           return (
@@ -193,7 +184,9 @@ export function BookingsClient({
       },
       {
         accessorKey: 'tanggal_booking',
-        header: 'Tgl Booking',
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title='Tgl Booking' />
+        ),
         cell: ({ row }) => (
           <div className='flex items-center gap-1 text-xs text-muted-foreground'>
             <Calendar className='size-3' />
@@ -203,17 +196,25 @@ export function BookingsClient({
       },
       {
         accessorKey: 'nama_marketing',
-        header: 'Sales PIC',
+        header: () => (
+          <span className={DATA_TABLE_HEADER_TEXT_CLASS}>Sales PIC</span>
+        ),
         cell: ({ row }) => (
-          <span className='text-xs font-medium'>
+          <span className='text-sm text-foreground'>
             {row.original.nama_marketing || '-'}
           </span>
         ),
       },
       {
         accessorKey: 'status_booking',
-        header: 'Status',
-        cell: ({ row }) => getStatusBadge(row.original.status_booking),
+        header: ({ column }) => (
+          <DataTableColumnHeader column={column} title='Status' />
+        ),
+        cell: ({ row }) => (
+          <div className='flex justify-start'>
+            {getStatusBadge(row.original.status_booking)}
+          </div>
+        ),
       },
       {
         id: 'actions',
@@ -234,6 +235,7 @@ export function BookingsClient({
                   }
                 />
                 <DropdownMenuContent align='end' className='w-44'>
+                  <DropdownMenuGroup>
                   <DropdownMenuLabel>Aksi Booking</DropdownMenuLabel>
                   {isActive ? (
                     <>
@@ -263,6 +265,7 @@ export function BookingsClient({
                       Transaksi sudah final
                     </DropdownMenuItem>
                   )}
+                  </DropdownMenuGroup>
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
@@ -287,95 +290,44 @@ export function BookingsClient({
 
   return (
     <div className='space-y-4'>
-      {/* Top action & filters */}
-      <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
-        <div className='flex flex-1 flex-wrap items-center gap-2'>
-          <div className='relative w-full sm:w-64'>
-            <Search className='absolute inset-s-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground' />
-            <Input
-              placeholder='Cari kode, nama, unit...'
-              value={globalFilter}
-              onChange={(e) => setGlobalFilter(e.target.value)}
-              className='ps-8'
-            />
-          </div>
-
-          <div className='w-full sm:w-44'>
-            <Select
-              value={statusFilter}
-              onValueChange={(val) => setStatusFilter(val ?? 'ALL')}
+      <DataTable
+        table={table}
+        columns={columns}
+        searchValue={globalFilter}
+        onSearchChange={setGlobalFilter}
+        searchPlaceholder='Cari kode, nama, unit...'
+        emptyMessage='Tidak ada data booking.'
+        toolbarEnd={
+          <>
+            <div className='w-full sm:w-44'>
+              <Select
+                value={statusFilter}
+                onValueChange={(val) => setStatusFilter(val ?? 'ALL')}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder='Semua Status' />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value='ALL'>Semua Status</SelectItem>
+                  <SelectItem value='Active'>Active</SelectItem>
+                  <SelectItem value='Completed'>Completed</SelectItem>
+                  <SelectItem value='Cancelled'>Cancelled</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <Button
+              onClick={() => {
+                setActiveBooking(null)
+                setIsFormOpen(true)
+              }}
+              className='w-full sm:w-auto'
             >
-              <SelectTrigger>
-                <SelectValue placeholder='Semua Status' />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value='ALL'>Semua Status</SelectItem>
-                <SelectItem value='Active'>Active</SelectItem>
-                <SelectItem value='Completed'>Completed</SelectItem>
-                <SelectItem value='Cancelled'>Cancelled</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-
-        <Button
-          onClick={() => {
-            setActiveBooking(null)
-            setIsFormOpen(true)
-          }}
-          className='w-full sm:w-auto'
-        >
-          <Plus className='size-4' />
-          Buat Booking
-        </Button>
-      </div>
-
-      {/* Table Container */}
-      <div className='rounded-xl border bg-card shadow-xs overflow-hidden'>
-        <Table>
-          <TableHeader>
-            {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
-                  </TableHead>
-                ))}
-              </TableRow>
-            ))}
-          </TableHeader>
-          <TableBody>
-            {table.getRowModel().rows.length > 0 ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id}>
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext()
-                      )}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : (
-              <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  className='h-32 text-center text-muted-foreground'
-                >
-                  Tidak ada data booking.
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </div>
+              <Plus className='size-4' />
+              Buat Booking
+            </Button>
+          </>
+        }
+      />
 
       {/* Modals */}
       <BookingDialog

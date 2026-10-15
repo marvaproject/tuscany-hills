@@ -1,11 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronsUpDown, LogOut } from 'lucide-react'
+import { ChevronsUpDown, KeyRound, LogOut } from 'lucide-react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -18,6 +19,7 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar'
 import { SignOutDialog } from './sign-out-dialog'
+import { ChangePasswordDialog } from './change-password-dialog'
 import { type User } from './types'
 
 type NavUserProps = {
@@ -27,6 +29,7 @@ type NavUserProps = {
 export function NavUser({ user }: NavUserProps) {
   const { isMobile } = useSidebar()
   const [openSignOut, setOpenSignOut] = useState(false)
+  const [openChangePassword, setOpenChangePassword] = useState(false)
 
   const initials = user.name
     ? user.name
@@ -70,7 +73,8 @@ export function NavUser({ user }: NavUserProps) {
               align='end'
               sideOffset={4}
             >
-              <DropdownMenuLabel className='p-0 font-normal'>
+              <DropdownMenuGroup>
+                <DropdownMenuLabel className='p-0 font-normal'>
                 <div className='flex items-center gap-2 px-1 py-1.5 text-start text-sm'>
                   <Avatar className='h-8 w-8 rounded-lg'>
                     <AvatarImage src={user.avatar} alt={user.name} />
@@ -87,6 +91,10 @@ export function NavUser({ user }: NavUserProps) {
                 </div>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => setOpenChangePassword(true)}>
+                <KeyRound />
+                Ganti Password
+              </DropdownMenuItem>
               <DropdownMenuItem
                 variant='destructive'
                 onClick={() => setOpenSignOut(true)}
@@ -94,12 +102,17 @@ export function NavUser({ user }: NavUserProps) {
                 <LogOut />
                 Sign out
               </DropdownMenuItem>
+              </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
         </SidebarMenuItem>
       </SidebarMenu>
 
       <SignOutDialog open={openSignOut} onOpenChange={setOpenSignOut} />
+      <ChangePasswordDialog
+        open={openChangePassword}
+        onOpenChange={setOpenChangePassword}
+      />
     </>
   )
 }

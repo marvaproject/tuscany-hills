@@ -9,7 +9,6 @@ export async function getMarketingsWithStats(): Promise<Marketing[]> {
       m.nama_marketing,
       m.nomor_telepon,
       m.email,
-      m.assignment_order,
       COUNT(c.id)::int AS total_leads,
       COUNT(CASE WHEN c.status_customer = 'Booking' THEN 1 END)::int AS total_booking,
       COUNT(CASE WHEN c.status_customer = 'Closed' THEN 1 END)::int AS total_closed,
@@ -18,7 +17,7 @@ export async function getMarketingsWithStats(): Promise<Marketing[]> {
     FROM marketing m
     LEFT JOIN customer c ON c.marketing_id = m.id
     GROUP BY m.id
-    ORDER BY m.assignment_order ASC, m.id ASC;
+    ORDER BY m.id ASC;
   `
   return rows as unknown as Marketing[]
 }

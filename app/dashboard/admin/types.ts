@@ -3,6 +3,7 @@ export type DashboardStats = {
   activeBookings: number
   totalUnits: number
   totalRevenuePotential: number
+  totalRevenue: number
   unitAvailability: {
     status: string
     count: number
@@ -16,6 +17,7 @@ export type DashboardStats = {
   marketingPerformance: {
     nama_marketing: string
     total_leads: number
+    total_follow_up: number
     bookings: number
     closings: number
   }[]

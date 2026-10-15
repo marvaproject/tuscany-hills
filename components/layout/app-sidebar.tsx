@@ -14,6 +14,7 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar'
 import { adminSidebarData } from './data/admin-sidebar-data'
+import { marketingSidebarData } from './data/marketing-sidebar-data'
 import { NavGroup } from './nav-group'
 import { NavUser } from './nav-user'
 import { type User, type NavGroup as NavGroupType } from './types'
@@ -24,7 +25,8 @@ type AppSidebarProps = {
 
 export function AppSidebar({ user }: AppSidebarProps) {
   const { setOpenMobile } = useSidebar()
-  const currentUser: User = user ?? adminSidebarData.user
+  const sidebarData = user?.role === 'marketing' ? marketingSidebarData : adminSidebarData
+  const currentUser: User = user ?? sidebarData.user
 
   return (
     <Sidebar collapsible='icon' variant='inset'>
@@ -36,7 +38,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
               className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
               render={
                 <Link
-                  href='/dashboard/admin'
+                  href={sidebarData.navGroups[0]?.items[0]?.url ?? '/admin'}
                   onClick={() => setOpenMobile(false)}
                   className='flex items-center gap-3 px-2'
                 />
@@ -63,7 +65,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
       </SidebarHeader>
 
       <SidebarContent>
-        {adminSidebarData.navGroups.map((group: NavGroupType) => (
+        {sidebarData.navGroups.map((group: NavGroupType) => (
           <NavGroup key={group.title} {...group} />
         ))}
       </SidebarContent>

@@ -9,7 +9,6 @@ import { Label } from '@/components/ui/label'
 
 function dashboardByRole(role?: string | null) {
   if (role === 'admin') return '/dashboard/admin'
-  if (role === 'executive') return '/dashboard/executive'
   return '/dashboard/marketing'
 }
 

@@ -1,0 +1,66 @@
+- generic:
+  - generic [active]:
+    - generic [ref=f4e3]:
+      - generic [ref=f4e4]:
+        - navigation [ref=f4e6]:
+          - button [disabled] [ref=f4e7]:
+            - img "previous" [ref=f4e8]
+          - generic [ref=f4e10]:
+            - generic [ref=f4e11]: 1/
+            - generic [ref=f4e12]: "1"
+          - button [disabled] [ref=f4e13]:
+            - img "next" [ref=f4e14]
+        - generic [ref=f4e17]:
+          - generic "Latest available version is detected (16.4.0)." [ref=f4e20]: Next.js 16.4.0
+          - generic [ref=f4e21]: Turbopack
+      - dialog "Build Error" [ref=f4e23]:
+        - generic [ref=f4e26]:
+          - generic [ref=f4e28]:
+            - generic [ref=f4e29]:
+              - generic [ref=f4e30]: Build Error
+              - generic [ref=f4e32]:
+                - button "Copy Error Info" [ref=f4e33] [cursor=pointer]
+                - link "Go to related documentation" [ref=f4e36] [cursor=pointer]:
+                  - /url: https://nextjs.org/docs/messages/module-not-found
+                - button "Attach Node.js inspector" [ref=f4e39] [cursor=pointer]
+            - generic [ref=f4e48]: "Module not found: Can't resolve './queries'"
+          - generic [ref=f4e51]:
+            - generic [ref=f4e53]:
+              - generic [ref=f4e58]: ./app/dashboard/marketing/follow-ups/history/page.tsx (6:1)
+              - button "Open in editor" [ref=f4e59] [cursor=pointer]
+            - generic [ref=f4e64]:
+              - generic [ref=f4e65]: "Error: Module not found: Can't resolve './queries'"
+              - generic [ref=f4e66]: 4 |
+              - text: import
+              - generic [ref=f4e67]: "{"
+              - text: Main
+              - generic [ref=f4e68]: "}"
+              - text: from '@/components/layout/main'
+              - generic [ref=f4e69]: 5 |
+              - text: import
+              - generic [ref=f4e70]: "{"
+              - text: FollowUpHistoryClient
+              - generic [ref=f4e71]: "}"
+              - text: from './history-client' >
+              - generic [ref=f4e72]: 6 |
+              - text: import
+              - generic [ref=f4e73]: "{ getFollowUpHistory }"
+              - text: from './queries'
+              - generic [ref=f4e74]: "|"
+              - text: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              - generic [ref=f4e75]: 7 |
+              - generic [ref=f4e76]: 8 |
+              - text: export const
+              - generic [ref=f4e77]: instant =
+              - text: "false"
+              - generic [ref=f4e78]: 9 |
+              - link "https://nextjs.org/docs/messages/module-not-found" [ref=f4e80] [cursor=pointer]:
+                - /url: https://nextjs.org/docs/messages/module-not-found
+    - generic [ref=f4e85] [cursor=pointer]:
+      - button "Open Next.js Dev Tools" [ref=f4e86]
+      - button "Open issues overlay" [ref=f4e91]:
+        - generic [ref=f4e92]:
+          - generic [aria-hidden] [ref=f4e93]: "0"
+          - generic [ref=f4e94]: "1"
+        - generic [ref=f4e95]: Issue
+  - alert [ref=f4e96]

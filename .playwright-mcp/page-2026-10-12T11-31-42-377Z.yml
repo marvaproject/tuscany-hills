@@ -1,0 +1,29 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e3]:
+    - img "Tuscany Hills" [ref=f2e5]
+    - generic [ref=f2e6]:
+      - generic [ref=f2e7]:
+        - generic [ref=f2e8]: Sign in
+        - generic [ref=f2e9]: Enter your email and password below to log into your account.
+      - generic [ref=f2e11]:
+        - generic [ref=f2e12]:
+          - generic [ref=f2e13]: Email
+          - textbox "Email" [ref=f2e14]:
+            - /placeholder: name@example.com
+        - generic [ref=f2e15]:
+          - generic [ref=f2e16]: Password
+          - generic [ref=f2e17]:
+            - textbox "Password" [ref=f2e18]:
+              - /placeholder: "********"
+            - button "Show password" [ref=f2e19] [cursor=pointer]
+        - button "Sign in" [ref=f2e26] [cursor=pointer]
+      - paragraph [ref=f2e28]:
+        - text: By clicking sign in, you agree to our
+        - link "Terms of Service" [ref=f2e29] [cursor=pointer]:
+          - /url: /terms
+        - text: and
+        - link "Privacy Policy" [ref=f2e30] [cursor=pointer]:
+          - /url: /privacy
+        - text: .
+  - button "Open Next.js Dev Tools" [ref=f2e36] [cursor=pointer]
+  - alert [ref=f2e40]

@@ -1,0 +1,84 @@
+Table "booking" {
+  "id" serial [pk]
+  "booking_code" varchar(10) [unique, not null]
+  "customer_id" integer [not null]
+  "unit_id" integer [not null]
+  "tanggal_booking" date [not null]
+  "status_booking" varchar(20) [not null]
+  "tanggal_pembatalan" date
+  "alasan_pembatalan" text
+  "created_at" timestamp
+  "updated_at" timestamp
+}
+
+Table "customer" {
+  "id" serial [pk]
+  "customer_code" varchar(10) [unique, not null]
+  "nama_customer" varchar(100) [not null]
+  "nomor_telepon" varchar(20) [not null]
+  "email" varchar(100)
+  "alamat" varchar(255)
+  "sumber_lead" varchar(50)
+  "tanggal_lead_masuk" date [not null]
+  "status_customer" varchar(20) [not null]
+  "marketing_id" integer
+  "created_at" timestamp
+  "updated_at" timestamp
+}
+
+Table "follow_up" {
+  "id" serial [pk]
+  "follow_up_code" varchar(10) [unique, not null]
+  "customer_id" integer [not null]
+  "marketing_id" integer [not null]
+  "unit_id" integer
+  "tanggal_follow_up" date [not null]
+  "metode_follow_up" varchar(20) [not null]
+  "catatan_follow_up" text
+  "status_minat" varchar(20)
+  "created_at" timestamp
+  "updated_at" timestamp
+}
+
+Table "marketing" {
+  "id" serial [pk]
+  "marketing_code" varchar(10) [unique, not null]
+  "nama_marketing" varchar(100) [not null]
+  "nomor_telepon" varchar(20) [not null]
+  "email" varchar(100)
+  "assignment_order" integer
+  "created_at" timestamp
+  "updated_at" timestamp
+}
+
+Table "property_unit" {
+  "id" serial [pk]
+  "unit_code" varchar(10) [unique, not null]
+  "nomor_unit" varchar(20) [unique, not null]
+  "tipe_unit" varchar(50) [not null]
+  "alamat_unit" varchar(255)
+  "luas_tanah" "numeric(10,2)" [not null]
+  "luas_bangunan" "numeric(10,2)" [not null]
+  "harga_unit" "numeric(15,2)" [not null]
+  "status_unit" varchar(20) [not null]
+  "deskripsi" text
+  "created_at" timestamp
+  "updated_at" timestamp
+}
+
+Table "users" {
+  "id" serial [pk]
+  "email" varchar(255) [unique, not null]
+  "password_hash" varchar(255) [not null]
+  "role" varchar(20) [not null]
+  "marketing_id" integer
+  "created_at" timestamp
+}
+
+Ref: "booking"."customer_id" > "customer"."id"
+Ref: "booking"."unit_id" > "property_unit"."id"
+Ref: "customer"."marketing_id" > "marketing"."id"
+Ref: "follow_up"."customer_id" > "customer"."id"
+Ref: "follow_up"."marketing_id" > "marketing"."id"
+Ref: "follow_up"."unit_id" > "property_unit"."id"
+Ref: "users"."marketing_id" > "marketing"."id"

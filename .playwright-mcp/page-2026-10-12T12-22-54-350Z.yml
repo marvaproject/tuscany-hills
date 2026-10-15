@@ -1,0 +1,100 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - list [ref=e7]:
+        - listitem [ref=e8]:
+          - link "Tuscany Hills Tuscany Hills Admin Dashboard" [ref=e9] [cursor=pointer]:
+            - /url: /dashboard/admin
+            - img "Tuscany Hills" [ref=e11]
+            - generic [ref=e12]:
+              - generic [ref=e13]: Tuscany Hills
+              - generic [ref=e14]: Admin Dashboard
+      - generic [ref=e16]:
+        - generic [ref=e17]: Menu Utama
+        - list [ref=e18]:
+          - listitem [ref=e19]:
+            - link "Dashboard" [ref=e20] [cursor=pointer]:
+              - /url: /dashboard/admin
+          - listitem [ref=e27]:
+            - link "Customer" [ref=e28] [cursor=pointer]:
+              - /url: /dashboard/admin/customers
+          - listitem [ref=e35]:
+            - link "Marketing" [ref=e36] [cursor=pointer]:
+              - /url: /dashboard/admin/marketings
+          - listitem [ref=e42]:
+            - link "Unit Property" [ref=e43] [cursor=pointer]:
+              - /url: /dashboard/admin/units
+          - listitem [ref=e48]:
+            - link "Booking" [ref=e49] [cursor=pointer]:
+              - /url: /dashboard/admin/bookings
+      - list [ref=e55]:
+        - listitem [ref=e56]:
+          - button "M Marketing roby@tuscanyhills.id" [ref=e57] [cursor=pointer]:
+            - generic [ref=e58]: M
+            - generic [ref=e60]:
+              - generic [ref=e61]: Marketing
+              - generic [ref=e62]: roby@tuscanyhills.id
+      - button "Toggle Sidebar" [ref=e66]
+    - main [ref=e67]:
+      - generic [ref=e69]:
+        - button "Toggle Sidebar" [ref=e70] [cursor=pointer]
+        - separator [ref=e72]
+        - heading "Dashboard Marketing" [level=2] [ref=e73]
+      - main [ref=e74]:
+        - generic [ref=e75]:
+          - generic [ref=e76]:
+            - heading "Performa Saya" [level=1] [ref=e77]
+            - paragraph [ref=e78]: Ringkasan data dan aktivitas marketing milik Anda sendiri.
+          - generic [ref=e79]:
+            - generic [ref=e80]:
+              - generic [ref=e81]: Total Customer
+              - generic [ref=e83]:
+                - generic [ref=e84]: "2"
+                - paragraph [ref=e85]: Customer yang Anda tangani
+            - generic [ref=e86]:
+              - generic [ref=e87]: Leads Aktif
+              - generic [ref=e89]:
+                - generic [ref=e90]: "0"
+                - paragraph [ref=e91]: Belum Closing / Booking
+            - generic [ref=e92]:
+              - generic [ref=e93]: Booking Aktif
+              - generic [ref=e95]:
+                - generic [ref=e96]: "1"
+                - paragraph [ref=e97]: Booking belum selesai
+            - generic [ref=e98]:
+              - generic [ref=e99]: Pending Follow-up
+              - generic [ref=e101]:
+                - generic [ref=e102]: "0"
+                - paragraph [ref=e103]: Lebih dari 7 hari / belum ada
+            - generic [ref=e104]:
+              - generic [ref=e105]: Follow-up Tertunda
+              - table [ref=e108]:
+                - rowgroup [ref=e109]:
+                  - row [ref=e110]:
+                    - columnheader "Kode" [ref=e111]
+                    - columnheader "Nama Customer" [ref=e112]
+                    - columnheader "Status" [ref=e113]
+                    - columnheader "Terakhir Follow-up" [ref=e114]
+                    - columnheader "No. Telepon" [ref=e115]
+                - rowgroup [ref=e116]:
+                  - row [ref=e117]:
+                    - cell "Tidak ada follow-up tertunda" [ref=e118]
+            - generic [ref=e119]:
+              - generic [ref=e120]: 5 Follow-up Terbaru
+              - table [ref=e123]:
+                - rowgroup [ref=e124]:
+                  - row [ref=e125]:
+                    - columnheader "Customer" [ref=e126]
+                    - columnheader "Tanggal" [ref=e127]
+                    - columnheader "Catatan" [ref=e128]
+                - rowgroup [ref=e129]:
+                  - row [ref=e130]:
+                    - cell "Andi Wijaya" [ref=e131]
+                    - cell "12/9/2026" [ref=e132]
+                    - cell "Survei lokasi. Customer minta waktu pertimbangan 1 minggu." [ref=e133]
+                  - row [ref=e134]:
+                    - cell "Andi Wijaya" [ref=e135]
+                    - cell "5/9/2026" [ref=e136]
+                    - cell "Kirim brosur dan price list. Customer tertarik Type 69/98." [ref=e137]
+  - button "Open Next.js Dev Tools" [ref=e143] [cursor=pointer]
+  - alert [ref=e147]
