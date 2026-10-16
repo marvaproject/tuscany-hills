@@ -39,7 +39,7 @@ export function BookingCompleteDialog({
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent className='sm:max-w-md'>
         <AlertDialogHeader className='text-start'>
-          <AlertDialogTitle>Konfirmasi Closing / Akad Selesai</AlertDialogTitle>
+          <AlertDialogTitle>Selesaikan Booking Unit</AlertDialogTitle>
           <AlertDialogDescription>
             Selesaikan transaksi booking{' '}
             <span className='font-semibold text-foreground'>
@@ -58,7 +58,7 @@ export function BookingCompleteDialog({
             disabled={isPending}
             onClick={handleComplete}
           >
-            {isPending ? 'Memproses...' : 'Selesaikan Transaksi (Closing)'}
+            {isPending ? 'Memproses...' : 'Ya, Selesaikan Booking'}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

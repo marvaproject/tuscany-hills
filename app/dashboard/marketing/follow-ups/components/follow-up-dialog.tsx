@@ -37,7 +37,11 @@ interface FollowUpDialogProps {
   defaultCustomerId?: number | null
 }
 
-const metodeOptions = ['WhatsApp', 'Telepon', 'Email', 'Kunjungan Langsung']
+const metodeOptions = [
+  { value: 'WhatsApp', label: 'WhatsApp' },
+  { value: 'Phone', label: 'Telepon' },
+  { value: 'Meeting', label: 'Kunjungan Langsung' },
+]
 const statusMinatOptions = ['Interested', 'Considering', 'Not Interested']
 
 export function FollowUpDialog({
@@ -109,8 +113,8 @@ export function FollowUpDialog({
                 </SelectTrigger>
                 <SelectContent>
                   {metodeOptions.map((m) => (
-                    <SelectItem key={m} value={m}>
-                      {m}
+                    <SelectItem key={m.value} value={m.value}>
+                      {m.label}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -151,6 +155,7 @@ export function FollowUpDialog({
                 name='catatan_follow_up'
                 placeholder='Catatan hasil follow-up (opsional)'
                 rows={3}
+                className='max-h-32 resize-none overflow-y-auto'
               />
             </div>
           </div>

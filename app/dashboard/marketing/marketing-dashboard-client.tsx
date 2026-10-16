@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { cn } from 'cn';
-import { Users, Target, Activity, Percent } from 'lucide-react';
+import { Users, Target, Activity, Percent, ArrowRight } from 'lucide-react';
 import { Pie, PieChart, Cell } from 'recharts';
 import {
   Tooltip,
@@ -40,10 +40,10 @@ export interface MarketingStats {
   totalAktif: number;
   akadPercent: number;
   topMarketing: Array<{ marketingId: number; nama: string; leads: number; total: number }>;
-  byStatus: Array<{ status_customer: string; total: number }>; // milik sendiri
-  pendingFollowUp: Array<{ id: number; customer_code: string; nama_customer: string; nomor_telepon: string; status_customer: string; last_follow_up: string | null }>; // milik sendiri
-  recentFollowUp: Array<{ id: number; customer_id: number; tanggal_follow_up: string; metode_follow_up: string; status_minat: string | null; nama_customer: string }>; // milik sendiri
-  activeBooking: Array<{ booking_code: string; customer_id: number; tanggal_booking: string; nomor_unit: string; status_booking: string; nama_customer: string }>; // milik sendiri
+  byStatus: Array<{ status_customer: string; total: number }>;
+  pendingFollowUp: Array<{ id: number; customer_code: string; nama_customer: string; nomor_telepon: string; status_customer: string; last_follow_up: string | null }>;
+  recentFollowUp: Array<{ id: number; customer_id: number; tanggal_follow_up: string; metode_follow_up: string; status_minat: string | null; nama_customer: string }>;
+  activeBooking: Array<{ booking_code: string; customer_id: number; tanggal_booking: string; nomor_unit: string; status_booking: string; nama_customer: string }>;
 }
 
 interface MarketingDashboardClientProps {
@@ -117,7 +117,7 @@ export function MarketingDashboardClient({ stats }: MarketingDashboardClientProp
                 <NumberCounter value={stats.totalLeads} duration={500} />
               </div>
               <p className='text-xs text-muted-foreground mt-1.5 truncate'>
-                Prospek milik sendiri
+                Total prospek yang masuk
               </p>
             </div>
           </div>
@@ -159,16 +159,16 @@ export function MarketingDashboardClient({ stats }: MarketingDashboardClientProp
           </div>
         </div>
 
-        {/* Customer Status Distribution - Ratio 4:8 (differentiated from admin's 5:7) */}
+        {/* Customer Status Distribution + Ranking - 12-Col System (mirrors admin's chart+table row) */}
         <div className='grid gap-4 lg:grid-cols-12'>
-          {/* Donut Chart (4 cols) */}
-          <div className='rounded-xl border bg-card p-4 shadow-xs lg:col-span-4 flex flex-col justify-between animate-bento-card animate-bento-card-row-2'>
+          {/* Donut Chart (5 cols) */}
+          <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-5 flex flex-col justify-between animate-bento-card animate-bento-card-row-2'>
             <div>
               <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>
                 Distribusi Customer per Status
               </h3>
               <p className='text-xs text-muted-foreground mt-1.5'>
-                Status customer milik sendiri. Hover donut untuk detail per status
+                Distribusi status customer. Hover donut untuk detail per status
               </p>
             </div>
             {stats.byStatus.length === 0 ? (
@@ -212,29 +212,66 @@ export function MarketingDashboardClient({ stats }: MarketingDashboardClientProp
             )}
           </div>
 
-          {/* Customer Status Cards (8 cols) */}
-          <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-8 flex flex-col justify-start animate-bento-card animate-bento-card-row-2'>
+          {/* Ranking Table (7 cols) */}
+          <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-7 flex flex-col justify-between animate-bento-card animate-bento-card-row-2'>
             <div>
-              <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>Customer per Status</h3>
-              <p className='text-xs text-muted-foreground mt-1.5'>Ringkasan status customer milik sendiri</p>
+              <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>
+                Ranking Sales Marketing
+              </h3>
+              <p className='text-xs text-muted-foreground mt-1.5'>
+                Posisi kamu dibanding seluruh tim sales berdasarkan jumlah closing
+              </p>
             </div>
-            <div className='pt-3 grid grid-cols-2 sm:grid-cols-3 gap-3'>
-              {stats.byStatus.length === 0 ? (
-                <p className='col-span-full text-sm text-muted-foreground'>Belum ada data customer.</p>
-              ) : (
-                stats.byStatus.map((item) => {
-                  const cls = getCustomerBadgeClasses(item.status_customer) || 'bg-muted text-muted-foreground';
-                  return (
-                    <div
-                      key={item.status_customer}
-                      className='p-4 rounded-xl border bg-card shadow-sm transition-colors hover:bg-muted/50 flex flex-col gap-1'
-                    >
-                      <Badge variant='secondary' className={cls}>{item.status_customer}</Badge>
-                      <p className='text-2xl font-bold'>{item.total}</p>
-                    </div>
-                  );
-                })
-              )}
+            <div className='pt-2 my-auto'>
+              <div className='relative'>
+                <div className='max-h-[260px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-muted-foreground/20 hover:scrollbar-thumb-muted-foreground/40'>
+                  {stats.topMarketing.length > 0 ? (
+                    <table className='w-full text-xs'>
+                      <thead className='sticky top-0 z-10'>
+                        <tr className='text-left text-muted-foreground border-b'>
+                          <th className='py-2 pr-2 font-medium w-8 bg-card'>No.</th>
+                          <th className='py-2 pr-2 font-medium bg-card'>Nama</th>
+                          <th className='py-2 pr-2 font-medium text-center bg-card'>Leads</th>
+                          <th className='py-2 pr-2 font-medium text-center bg-card'>Closings</th>
+                          <th className='py-2 pr-2 font-medium text-center bg-card'>Akad %</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {stats.topMarketing.map((item, index) => {
+                          const akadPercent = item.leads > 0 ? Math.round((item.total / item.leads) * 10000) / 100 : 0;
+                          return (
+                            <tr
+                              key={item.nama + index}
+                              className='border-b last:border-0 transition-colors duration-200 ease-in-out hover:bg-muted/50'
+                            >
+                              <td className='py-2 pr-2 text-center font-medium text-muted-foreground'>{index + 1}</td>
+                              <td className='py-2 pr-2 font-medium'>{item.nama}</td>
+                              <td className='py-2 pr-2 text-center'>{item.leads}</td>
+                              <td className='py-2 pr-2 text-center'>{item.total}</td>
+                              <td className='py-2 pr-2 text-center'>
+                                <Tooltip>
+                                  <TooltipTrigger>
+                                    <span className='cursor-help underline decoration-dotted underline-offset-2'>{akadPercent.toFixed(2)}%</span>
+                                  </TooltipTrigger>
+                                  <TooltipContent side='top' className='max-w-xs text-xs leading-relaxed'>
+                                    <p><strong>Rumus Akad %:</strong></p>
+                                    <p>Akad % = (Closings / Leads) × 100</p>
+                                    <p className='mt-1'>Untuk marketing ini: ({item.total} / {item.leads}) × 100</p>
+                                  </TooltipContent>
+                                </Tooltip>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  ) : (
+                    <p className='text-center text-sm text-muted-foreground py-8'>
+                      Belum ada data ranking marketing.
+                    </p>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -247,10 +284,11 @@ export function MarketingDashboardClient({ stats }: MarketingDashboardClientProp
               <p className='text-xs text-muted-foreground mt-1.5'>Customer tanpa follow-up 7 hari terakhir</p>
             </div>
             <Link
-              href='/marketing/customers'
+              href='/dashboard/marketing/customers'
               className='inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors'
             >
               Lihat Semua
+              <ArrowRight className='size-3.5' />
             </Link>
           </div>
           <div className='pt-3 overflow-x-auto max-h-[40vh] overflow-y-auto relative'>
@@ -273,7 +311,7 @@ export function MarketingDashboardClient({ stats }: MarketingDashboardClientProp
                   stats.pendingFollowUp.map((item) => (
                     <TableRow key={item.id} className='transition-colors duration-200 ease-in-out hover:bg-muted/50'>
                       <TableCell className='font-mono text-xs font-semibold text-muted-foreground'>{item.customer_code}</TableCell>
-                      <TableCell className='text-sm font-medium text-foreground'>{item.nama_customer}</TableCell>
+                      <TableCell className='text-sm font-medium text-foreground max-w-[160px] truncate' title={item.nama_customer}>{item.nama_customer}</TableCell>
                       <TableCell className='text-sm text-muted-foreground'>{item.nomor_telepon}</TableCell>
                       <TableCell>
                         <div className='flex justify-start'>
@@ -295,7 +333,7 @@ export function MarketingDashboardClient({ stats }: MarketingDashboardClientProp
         <div className='rounded-xl border bg-card p-5 shadow-xs flex flex-col justify-start animate-bento-card'>
           <div>
             <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>5 Follow-up Terakhir</h3>
-            <p className='text-xs text-muted-foreground mt-1.5'>Riwayat follow-up milik sendiri</p>
+            <p className='text-xs text-muted-foreground mt-1.5'>Riwayat follow-up terbaru</p>
           </div>
           <div className='pt-3 overflow-x-auto max-h-[40vh] overflow-y-auto relative'>
             <Table className='min-w-full text-sm'>
@@ -316,7 +354,7 @@ export function MarketingDashboardClient({ stats }: MarketingDashboardClientProp
                   stats.recentFollowUp.map((item) => (
                     <TableRow key={item.id} className='transition-colors duration-200 ease-in-out hover:bg-muted/50'>
                       <TableCell className='text-sm text-muted-foreground'>{new Date(item.tanggal_follow_up).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</TableCell>
-                      <TableCell className='text-sm font-medium text-foreground'>{item.nama_customer}</TableCell>
+                      <TableCell className='text-sm font-medium text-foreground max-w-[160px] truncate' title={item.nama_customer}>{item.nama_customer}</TableCell>
                       <TableCell className='text-sm text-muted-foreground'>{item.metode_follow_up}</TableCell>
                       <TableCell>
                         <div className='flex justify-start'>
@@ -341,14 +379,15 @@ export function MarketingDashboardClient({ stats }: MarketingDashboardClientProp
         <div className='rounded-xl border bg-card p-5 shadow-xs flex flex-col justify-start animate-bento-card'>
           <div className='flex items-center justify-between'>
             <div>
-              <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>Active Booking Milik Sendiri</h3>
+              <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>Booking Aktif</h3>
               <p className='text-xs text-muted-foreground mt-1.5'>Booking aktif saat ini</p>
             </div>
             <Link
-              href='/marketing/bookings'
+              href='/dashboard/marketing/bookings'
               className='inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors'
             >
               Lihat Semua
+              <ArrowRight className='size-3.5' />
             </Link>
           </div>
           <div className='pt-3 overflow-x-auto max-h-[40vh] overflow-y-auto relative'>
@@ -371,7 +410,7 @@ export function MarketingDashboardClient({ stats }: MarketingDashboardClientProp
                   stats.activeBooking.map((item) => (
                     <TableRow key={item.booking_code} className='transition-colors duration-200 ease-in-out hover:bg-muted/50'>
                       <TableCell className='font-mono text-xs font-semibold text-muted-foreground'>{item.booking_code}</TableCell>
-                      <TableCell className='text-sm font-medium text-foreground'>{item.nama_customer}</TableCell>
+                      <TableCell className='text-sm font-medium text-foreground max-w-[160px] truncate' title={item.nama_customer}>{item.nama_customer}</TableCell>
                       <TableCell className='text-sm text-muted-foreground'>{item.nomor_unit}</TableCell>
                       <TableCell className='text-sm text-muted-foreground'>{new Date(item.tanggal_booking).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</TableCell>
                       <TableCell>
@@ -381,59 +420,6 @@ export function MarketingDashboardClient({ stats }: MarketingDashboardClientProp
                       </TableCell>
                     </TableRow>
                   ))
-                )}
-              </TableBody>
-            </Table>
-          </div>
-        </div>
-
-        {/* Ranking Table */}
-        <div className='rounded-xl border overflow-hidden shadow-sm bg-card'>
-          <div className='overflow-x-auto max-h-[60vh] overflow-y-auto relative'>
-            <Table className='min-w-full text-sm'>
-              <TableHeader>
-                <TableRow className='sticky top-0 z-10 bg-card hover:bg-card'>
-                  <TableHead className={cn(DATA_TABLE_HEADER_TEXT_CLASS, 'w-16 text-center')}>No.</TableHead>
-                  <TableHead className={DATA_TABLE_HEADER_TEXT_CLASS}>Nama</TableHead>
-                  <TableHead className={cn(DATA_TABLE_HEADER_TEXT_CLASS, 'text-center')}>Leads</TableHead>
-                  <TableHead className={cn(DATA_TABLE_HEADER_TEXT_CLASS, 'text-center')}>Closings</TableHead>
-                  <TableHead className={cn(DATA_TABLE_HEADER_TEXT_CLASS, 'text-center')}>Akad %</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {stats.topMarketing.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={5} className='text-center text-sm text-muted-foreground py-8'>
-                      Belum ada data ranking marketing.
-                    </TableCell>
-                  </TableRow>
-                ) : (
-                  stats.topMarketing.map((item, index) => {
-                    const akadPercent = item.leads > 0 ? Math.round((item.total / item.leads) * 10000) / 100 : 0;
-                    return (
-                      <TableRow
-                        key={item.nama + index}
-                        className='transition-colors duration-200 ease-in-out hover:bg-muted/50'
-                      >
-                        <TableCell className='text-center font-medium text-muted-foreground'>{index + 1}</TableCell>
-                        <TableCell className='font-medium'>{item.nama}</TableCell>
-                        <TableCell className='text-center'>{item.leads}</TableCell>
-                        <TableCell className='text-center'>{item.total}</TableCell>
-                        <TableCell className='text-center relative inline-block mx-auto w-fit'>
-                          <Tooltip>
-                            <TooltipTrigger>
-                              <span className='cursor-help underline decoration-dotted underline-offset-2'>{akadPercent.toFixed(2)}%</span>
-                            </TooltipTrigger>
-                            <TooltipContent side='top' className='max-w-xs text-xs leading-relaxed'>
-                              <p><strong>Rumus Akad %:</strong></p>
-                              <p>Akad % = (Closings / Leads) × 100</p>
-                              <p className='mt-1'>Untuk marketing ini: ({item.total} / {item.leads}) × 100</p>
-                            </TooltipContent>
-                          </Tooltip>
-                        </TableCell>
-                      </TableRow>
-                    );
-                  })
                 )}
               </TableBody>
             </Table>

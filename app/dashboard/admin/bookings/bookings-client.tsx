@@ -165,7 +165,7 @@ export function BookingsClient({
       {
         accessorKey: 'nomor_unit',
         header: () => (
-          <span className={DATA_TABLE_HEADER_TEXT_CLASS}>Unit Property</span>
+          <span className={DATA_TABLE_HEADER_TEXT_CLASS}>Unit</span>
         ),
         cell: ({ row }) => {
           const b = row.original
@@ -185,7 +185,7 @@ export function BookingsClient({
       {
         accessorKey: 'tanggal_booking',
         header: ({ column }) => (
-          <DataTableColumnHeader column={column} title='Tgl Booking' />
+          <DataTableColumnHeader column={column} title='Tanggal' />
         ),
         cell: ({ row }) => (
           <div className='flex items-center gap-1 text-xs text-muted-foreground'>
@@ -197,7 +197,7 @@ export function BookingsClient({
       {
         accessorKey: 'nama_marketing',
         header: () => (
-          <span className={DATA_TABLE_HEADER_TEXT_CLASS}>Sales PIC</span>
+          <span className={DATA_TABLE_HEADER_TEXT_CLASS}>Marketing PIC</span>
         ),
         cell: ({ row }) => (
           <span className='text-sm text-foreground'>

@@ -45,7 +45,7 @@ export function MarketingDeleteDialog({
             <span className='font-semibold text-foreground'>
               {marketing?.nama_marketing}
             </span>
-            ? Lead yang sebelumnya ditugaskan ke marketing ini akan diubah status PIC-nya menjadi belum ditugaskan.
+            ? Customer yang sebelumnya ditangani marketing ini akan jadi belum ditugaskan.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

@@ -84,7 +84,7 @@ export function BookingsClient({
       {
         accessorKey: 'booking_code',
         header: ({ column }) => (
-          <DataTableColumnHeader column={column} title='Kode Booking' />
+          <DataTableColumnHeader column={column} title='Kode' />
         ),
         cell: ({ row }) => (
           <span className='font-mono text-xs font-semibold text-muted-foreground'>
@@ -124,7 +124,7 @@ export function BookingsClient({
       {
         accessorKey: 'tanggal_booking',
         header: ({ column }) => (
-          <DataTableColumnHeader column={column} title='Tanggal Booking' />
+          <DataTableColumnHeader column={column} title='Tanggal' />
         ),
         cell: ({ row }) => (
           <span className='flex items-center gap-1.5 text-sm text-muted-foreground'>

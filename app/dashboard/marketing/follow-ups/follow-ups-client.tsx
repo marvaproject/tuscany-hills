@@ -113,7 +113,10 @@ export function FollowUpsClient({
           <span className={DATA_TABLE_HEADER_TEXT_CLASS}>Catatan</span>
         ),
         cell: ({ row }) => (
-          <span className='text-sm text-muted-foreground'>
+          <span
+            className='block max-w-[220px] truncate text-sm text-muted-foreground'
+            title={row.original.catatan_follow_up || undefined}
+          >
             {row.original.catatan_follow_up || '-'}
           </span>
         ),
