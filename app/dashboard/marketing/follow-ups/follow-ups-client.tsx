@@ -38,7 +38,6 @@ interface CustomerOption {
 
 interface FollowUpsClientProps {
   initialFollowUps: FollowUpRow[]
-  marketingId: number
   customers: CustomerOption[]
   defaultCustomerId?: number | null
 }
@@ -54,7 +53,6 @@ function formatDate(dateStr: string) {
 
 export function FollowUpsClient({
   initialFollowUps,
-  marketingId,
   customers,
   defaultCustomerId,
 }: FollowUpsClientProps) {
@@ -176,7 +174,6 @@ export function FollowUpsClient({
       <FollowUpDialog
         open={isFormOpen}
         onOpenChange={setIsFormOpen}
-        marketingId={marketingId}
         customers={customers}
         defaultCustomerId={defaultCustomerId}
       />

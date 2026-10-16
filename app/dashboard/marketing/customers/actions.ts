@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import sql from '@/lib/db'
+import { requireMarketingId } from '@/lib/auth-helpers'
 
 export interface MarketingCustomerFormData {
   nama_customer: string
@@ -13,9 +14,10 @@ export interface MarketingCustomerFormData {
 }
 
 export async function createMarketingCustomer(
-  marketingId: number,
   formData: MarketingCustomerFormData
 ) {
+  const marketingId = await requireMarketingId()
+
   const countRes = await sql`SELECT COUNT(*)::int AS cnt FROM customer;`
   const nextNum = (countRes[0]?.cnt || 0) + 1
   const customer_code = `CUS${String(nextNum).padStart(4, '0')}`
@@ -54,10 +56,11 @@ export async function createMarketingCustomer(
 
 export async function updateMarketingCustomer(
   id: number,
-  marketingId: number,
   formData: MarketingCustomerFormData
 ) {
-  await sql`
+  const marketingId = await requireMarketingId()
+
+  const result = await sql`
     UPDATE customer
     SET
       nama_customer = ${formData.nama_customer},
@@ -70,15 +73,25 @@ export async function updateMarketingCustomer(
     WHERE id = ${id} AND marketing_id = ${marketingId};
   `
 
+  if (result.count === 0) {
+    return { success: false, message: 'Customer tidak ditemukan atau bukan milik Anda' }
+  }
+
   revalidatePath('/marketing/customers')
   return { success: true }
 }
 
-export async function deleteMarketingCustomer(id: number, marketingId: number) {
-  await sql`
+export async function deleteMarketingCustomer(id: number) {
+  const marketingId = await requireMarketingId()
+
+  const result = await sql`
     DELETE FROM customer
     WHERE id = ${id} AND marketing_id = ${marketingId};
   `
+
+  if (result.count === 0) {
+    return { success: false, message: 'Customer tidak ditemukan atau bukan milik Anda' }
+  }
 
   revalidatePath('/marketing/customers')
   return { success: true }

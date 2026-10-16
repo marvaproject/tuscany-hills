@@ -32,7 +32,6 @@ interface CustomerOption {
 interface FollowUpDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  marketingId: number
   customers: CustomerOption[]
   defaultCustomerId?: number | null
 }
@@ -47,7 +46,6 @@ const statusMinatOptions = ['Interested', 'Considering', 'Not Interested']
 export function FollowUpDialog({
   open,
   onOpenChange,
-  marketingId,
   customers,
   defaultCustomerId,
 }: FollowUpDialogProps) {
@@ -61,7 +59,6 @@ export function FollowUpDialog({
 
     const payload = {
       customer_id: Number(form.get('customer_id')),
-      marketing_id: marketingId,
       metode_follow_up: form.get('metode_follow_up') as string,
       catatan_follow_up: (form.get('catatan_follow_up') as string) || undefined,
       status_minat: (form.get('status_minat') as string) || undefined,

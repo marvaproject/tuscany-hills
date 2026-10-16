@@ -57,7 +57,6 @@ export default async function MarketingFollowUpsPage({ searchParams }: Marketing
           </div>
           <FollowUpsClient
             initialFollowUps={followUps}
-            marketingId={marketingId}
             customers={customers}
             defaultCustomerId={defaultCustomerId}
           />

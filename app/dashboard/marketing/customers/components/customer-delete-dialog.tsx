@@ -18,21 +18,19 @@ interface CustomerDeleteDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   customer: CustomerRow | null
-  marketingId: number
 }
 
 export function CustomerDeleteDialog({
   open,
   onOpenChange,
   customer,
-  marketingId,
 }: CustomerDeleteDialogProps) {
   const [isPending, startTransition] = useTransition()
 
   const handleDelete = () => {
     if (!customer) return
     startTransition(async () => {
-      await deleteMarketingCustomer(customer.id, marketingId)
+      await deleteMarketingCustomer(customer.id)
       onOpenChange(false)
     })
   }
