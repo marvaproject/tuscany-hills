@@ -26,14 +26,12 @@ interface CustomerDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   customer?: CustomerRow | null
-  marketingId: number
 }
 
 export function CustomerDialog({
   open,
   onOpenChange,
   customer,
-  marketingId,
 }: CustomerDialogProps) {
   const [isPending, startTransition] = useTransition()
 
@@ -61,9 +59,9 @@ export function CustomerDialog({
 
     startTransition(async () => {
       if (isEdit && customer) {
-        await updateMarketingCustomer(customer.id, marketingId, payload)
+        await updateMarketingCustomer(customer.id, payload)
       } else {
-        await createMarketingCustomer(marketingId, payload)
+        await createMarketingCustomer(payload)
       }
       onOpenChange(false)
     })

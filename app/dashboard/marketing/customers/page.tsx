@@ -39,7 +39,7 @@ export default async function MarketingCustomersPage({
             <h1 className='text-2xl font-bold tracking-tight'>Daftar Customer</h1>
             <p className='text-sm text-muted-foreground'>Kelola data prospek marketing, status penanganan, dan follow-up.</p>
           </div>
-          <MarketingCustomersClient initialCustomers={customers} total={total} page={page} marketingId={marketingId} />
+          <MarketingCustomersClient initialCustomers={customers} total={total} page={page} />
         </div>
       </Main>
     </>

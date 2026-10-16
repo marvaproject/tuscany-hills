@@ -66,7 +66,6 @@ interface MarketingCustomersClientProps {
   initialCustomers: CustomerRow[]
   total?: number
   page?: number
-  marketingId: number
 }
 
 function formatDate(value: string | null) {
@@ -80,7 +79,6 @@ function formatDate(value: string | null) {
 
 export function MarketingCustomersClient({
   initialCustomers,
-  marketingId,
 }: MarketingCustomersClientProps) {
   const [globalFilter, setGlobalFilter] = useState('')
   const [statusFilter, setStatusFilter] = useState('ALL')
@@ -338,13 +336,11 @@ export function MarketingCustomersClient({
         open={isFormOpen}
         onOpenChange={setIsFormOpen}
         customer={activeCustomer}
-        marketingId={marketingId}
       />
       <CustomerDeleteDialog
         open={isDeleteOpen}
         onOpenChange={setIsDeleteOpen}
         customer={activeCustomer}
-        marketingId={marketingId}
       />
     </div>
   )

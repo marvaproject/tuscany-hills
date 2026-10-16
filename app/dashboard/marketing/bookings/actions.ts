@@ -1,18 +1,8 @@
 'use server';
 
-import { auth } from '@/lib/auth';
 import { revalidatePath } from 'next/cache';
 import sql from '@/lib/db';
-
-async function requireMarketingId(): Promise<number> {
-  const session = await auth();
-  if (!session || session.user.role !== 'marketing') {
-    throw new Error('Unauthorized');
-  }
-  const marketingId = session.user.marketingId;
-  if (!marketingId) throw new Error('Unauthorized');
-  return marketingId;
-}
+import { requireMarketingId } from '@/lib/auth-helpers';
 
 export async function createMarketingBooking(formData: {
   customer_id: number;
@@ -71,8 +61,9 @@ export async function createMarketingBooking(formData: {
 
     revalidatePath('/marketing/bookings');
     return { success: true, booking_code };
-  } catch (e: any) {
-    return { success: false, message: e?.message || 'Gagal membuat booking' };
+  } catch (e: unknown) {
+    const message = e instanceof Error ? e.message : 'Gagal membuat booking';
+    return { success: false, message };
   }
 }
 
@@ -112,7 +103,8 @@ export async function cancelMarketingBooking(id: number, alasan: string) {
     revalidatePath('/marketing/bookings');
     revalidatePath('/marketing/customers');
     return { success: true };
-  } catch (e: any) {
-    return { success: false, message: e?.message || 'Gagal membatalkan booking' };
+  } catch (e: unknown) {
+    const message = e instanceof Error ? e.message : 'Gagal membatalkan booking';
+    return { success: false, message };
   }
 }
