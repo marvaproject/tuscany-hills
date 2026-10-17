@@ -25,39 +25,41 @@ export async function createMarketingBooking(formData: {
     const nextNum = (countRes[0]?.cnt || 0) + 1;
     const booking_code = `BKG${String(nextNum).padStart(4, '0')}`;
 
-    await sql`
-      INSERT INTO booking (
-        booking_code,
-        customer_id,
-        unit_id,
-        tanggal_booking,
-        status_booking,
-        created_at,
-        updated_at
-      ) VALUES (
-        ${booking_code},
-        ${formData.customer_id},
-        ${formData.unit_id},
-        ${formData.tanggal_booking},
-        ${formData.status_booking || 'Active'},
-        NOW(),
-        NOW()
-      );
-    `;
+    await sql.begin(async (tx) => {
+      await tx`
+        INSERT INTO booking (
+          booking_code,
+          customer_id,
+          unit_id,
+          tanggal_booking,
+          status_booking,
+          created_at,
+          updated_at
+        ) VALUES (
+          ${booking_code},
+          ${formData.customer_id},
+          ${formData.unit_id},
+          ${formData.tanggal_booking},
+          ${formData.status_booking || 'Active'},
+          NOW(),
+          NOW()
+        );
+      `;
 
-    // Mark property unit as reserved
-    await sql`
-      UPDATE property_unit
-      SET status_unit = 'reserved', updated_at = NOW()
-      WHERE id = ${formData.unit_id};
-    `;
+      // Mark property unit as reserved
+      await tx`
+        UPDATE property_unit
+        SET status_unit = 'reserved', updated_at = NOW()
+        WHERE id = ${formData.unit_id};
+      `;
 
-    // Update customer status to Booking
-    await sql`
-      UPDATE customer
-      SET status_customer = 'Booking', updated_at = NOW()
-      WHERE id = ${formData.customer_id};
-    `;
+      // Update customer status to Booking
+      await tx`
+        UPDATE customer
+        SET status_customer = 'Booking', updated_at = NOW()
+        WHERE id = ${formData.customer_id};
+      `;
+    });
 
     revalidatePath('/marketing/bookings');
     return { success: true, booking_code };
@@ -83,22 +85,24 @@ export async function cancelMarketingBooking(id: number, alasan: string) {
     }
     const unitId = bookingRows[0].unit_id;
 
-    await sql`
-      UPDATE booking
-      SET
-        status_booking = 'Cancelled',
-        tanggal_pembatalan = CURRENT_DATE,
-        alasan_pembatalan = ${alasan},
-        updated_at = NOW()
-      WHERE id = ${id};
-    `;
+    await sql.begin(async (tx) => {
+      await tx`
+        UPDATE booking
+        SET
+          status_booking = 'Cancelled',
+          tanggal_pembatalan = CURRENT_DATE,
+          alasan_pembatalan = ${alasan},
+          updated_at = NOW()
+        WHERE id = ${id};
+      `;
 
-    // Return unit back to available
-    await sql`
-      UPDATE property_unit
-      SET status_unit = 'available', updated_at = NOW()
-      WHERE id = ${unitId};
-    `;
+      // Return unit back to available
+      await tx`
+        UPDATE property_unit
+        SET status_unit = 'available', updated_at = NOW()
+        WHERE id = ${unitId};
+      `;
+    });
 
     revalidatePath('/marketing/bookings');
     revalidatePath('/marketing/customers');
