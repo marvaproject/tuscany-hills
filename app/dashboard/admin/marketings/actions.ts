@@ -3,32 +3,41 @@
 import { revalidatePath } from 'next/cache'
 import sql from '@/lib/db'
 
+// Advisory lock serializing code generation for the marketing table
+const MARKETING_CODE_LOCK = 7000000003
+
 export async function createMarketing(formData: {
   nama_marketing: string
   nomor_telepon: string
   email: string
 }) {
-  const countRes = await sql`SELECT COUNT(*)::int AS cnt FROM marketing;`
-  const nextNum = (countRes[0]?.cnt || 0) + 1
-  const marketing_code = `MKT${String(nextNum).padStart(4, '0')}`
+  // ponytail: advisory lock serializes code-gen per table; if code collisions must be impossible even under manual DB edits, add a UNIQUE constraint on the code column instead.
+  await sql.begin(async (tx) => {
+    await tx`SELECT pg_advisory_xact_lock(${MARKETING_CODE_LOCK})`
+    const countRes = await tx`SELECT COUNT(*)::int AS cnt FROM marketing;`
+    const nextNum = (countRes[0]?.cnt || 0) + 1
+    const marketing_code = `MKT${String(nextNum).padStart(4, '0')}`
 
-  await sql`
-    INSERT INTO marketing (
-      marketing_code,
-      nama_marketing,
-      nomor_telepon,
-      email,
-      created_at,
-      updated_at
-    ) VALUES (
-      ${marketing_code},
-      ${formData.nama_marketing},
-      ${formData.nomor_telepon},
-      ${formData.email},
-      NOW(),
-      NOW()
-    );
-  `
+    await tx`
+      INSERT INTO marketing (
+        marketing_code,
+        nama_marketing,
+        nomor_telepon,
+        email,
+        created_at,
+        updated_at
+      ) VALUES (
+        ${marketing_code},
+        ${formData.nama_marketing},
+        ${formData.nomor_telepon},
+        ${formData.email},
+        NOW(),
+        NOW()
+      );
+    `
+
+    return { marketing_code }
+  })
 
   revalidatePath('/dashboard/admin/marketings')
   return { success: true }

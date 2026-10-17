@@ -3,6 +3,9 @@
 import { revalidatePath } from 'next/cache'
 import sql from '@/lib/db'
 
+// Advisory lock serializing code generation for the customer table
+const CUSTOMER_CODE_LOCK = 7000000001
+
 export async function createCustomer(formData: {
   nama_customer: string
   nomor_telepon: string
@@ -12,37 +15,43 @@ export async function createCustomer(formData: {
   status_customer?: string
   marketing_id?: number | null
 }) {
-  const countRes = await sql`SELECT COUNT(*)::int AS cnt FROM customer;`
-  const nextNum = (countRes[0]?.cnt || 0) + 1
-  const customer_code = `CUS${String(nextNum).padStart(4, '0')}`
+  // ponytail: advisory lock serializes code-gen per table; if code collisions must be impossible even under manual DB edits, add a UNIQUE constraint on the code column instead.
+  await sql.begin(async (tx) => {
+    await tx`SELECT pg_advisory_xact_lock(${CUSTOMER_CODE_LOCK})`
+    const countRes = await tx`SELECT COUNT(*)::int AS cnt FROM customer;`
+    const nextNum = (countRes[0]?.cnt || 0) + 1
+    const customer_code = `CUS${String(nextNum).padStart(4, '0')}`
 
-  await sql`
-    INSERT INTO customer (
-      customer_code,
-      nama_customer,
-      nomor_telepon,
-      email,
-      alamat,
-      sumber_lead,
-      tanggal_lead_masuk,
-      status_customer,
-      marketing_id,
-      created_at,
-      updated_at
-    ) VALUES (
-      ${customer_code},
-      ${formData.nama_customer},
-      ${formData.nomor_telepon},
-      ${formData.email || null},
-      ${formData.alamat || null},
-      ${formData.sumber_lead || 'WhatsApp'},
-      CURRENT_DATE,
-      ${formData.status_customer || 'New'},
-      ${formData.marketing_id || null},
-      NOW(),
-      NOW()
-    );
-  `
+    await tx`
+      INSERT INTO customer (
+        customer_code,
+        nama_customer,
+        nomor_telepon,
+        email,
+        alamat,
+        sumber_lead,
+        tanggal_lead_masuk,
+        status_customer,
+        marketing_id,
+        created_at,
+        updated_at
+      ) VALUES (
+        ${customer_code},
+        ${formData.nama_customer},
+        ${formData.nomor_telepon},
+        ${formData.email || null},
+        ${formData.alamat || null},
+        ${formData.sumber_lead || 'WhatsApp'},
+        CURRENT_DATE,
+        ${formData.status_customer || 'New'},
+        ${formData.marketing_id || null},
+        NOW(),
+        NOW()
+      );
+    `
+
+    return { customer_code }
+  })
 
   revalidatePath('/dashboard/admin/customers')
   return { success: true }

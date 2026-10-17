@@ -4,6 +4,9 @@ import { revalidatePath } from 'next/cache';
 import sql from '@/lib/db';
 import { requireMarketingId } from '@/lib/auth-helpers';
 
+// Advisory lock serializing code generation for the booking table
+const BOOKING_CODE_LOCK = 7000000004;
+
 export async function createMarketingBooking(formData: {
   customer_id: number;
   unit_id: number;
@@ -21,11 +24,13 @@ export async function createMarketingBooking(formData: {
       return { success: false, message: 'Customer tidak ditemukan atau bukan milik Anda' };
     }
 
-    const countRes = await sql`SELECT COUNT(*)::int AS cnt FROM booking;`;
-    const nextNum = (countRes[0]?.cnt || 0) + 1;
-    const booking_code = `BKG${String(nextNum).padStart(4, '0')}`;
+    // ponytail: advisory lock serializes code-gen per table; if code collisions must be impossible even under manual DB edits, add a UNIQUE constraint on the code column instead.
+    const { booking_code } = await sql.begin(async (tx) => {
+      await tx`SELECT pg_advisory_xact_lock(${BOOKING_CODE_LOCK})`;
+      const countRes = await tx`SELECT COUNT(*)::int AS cnt FROM booking;`;
+      const nextNum = (countRes[0]?.cnt || 0) + 1;
+      const booking_code = `BKG${String(nextNum).padStart(4, '0')}`;
 
-    await sql.begin(async (tx) => {
       await tx`
         INSERT INTO booking (
           booking_code,
@@ -59,6 +64,8 @@ export async function createMarketingBooking(formData: {
         SET status_customer = 'Booking', updated_at = NOW()
         WHERE id = ${formData.customer_id};
       `;
+
+      return { booking_code };
     });
 
     revalidatePath('/marketing/bookings');
