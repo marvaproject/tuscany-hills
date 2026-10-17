@@ -1,6 +1,6 @@
 'use client'
 
-import { useTransition } from 'react'
+import { useState, useTransition } from 'react'
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -26,11 +26,17 @@ export function CustomerDeleteDialog({
   customer,
 }: CustomerDeleteDialogProps) {
   const [isPending, startTransition] = useTransition()
+  const [formError, setFormError] = useState<string | null>(null)
 
   const handleDelete = () => {
     if (!customer) return
     startTransition(async () => {
-      await deleteCustomer(customer.id)
+      setFormError(null)
+      const res = (await deleteCustomer(customer.id)) as { success?: boolean; message?: string }
+      if (!res?.success) {
+        setFormError(res?.message ?? 'Terjadi kesalahan, coba lagi')
+        return
+      }
       onOpenChange(false)
     })
   }
@@ -48,6 +54,9 @@ export function CustomerDeleteDialog({
             ? Tindakan ini tidak dapat dibatalkan.
           </AlertDialogDescription>
         </AlertDialogHeader>
+        {formError && (
+          <p role='alert' className='text-sm text-destructive'>{formError}</p>
+        )}
         <AlertDialogFooter>
           <AlertDialogCancel disabled={isPending}>Batal</AlertDialogCancel>
           <Button

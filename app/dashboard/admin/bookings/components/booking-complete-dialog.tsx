@@ -1,6 +1,6 @@
 'use client'
 
-import { useTransition } from 'react'
+import { useState, useTransition } from 'react'
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -26,11 +26,17 @@ export function BookingCompleteDialog({
   booking,
 }: BookingCompleteDialogProps) {
   const [isPending, startTransition] = useTransition()
+  const [formError, setFormError] = useState<string | null>(null)
 
   const handleComplete = () => {
     if (!booking) return
     startTransition(async () => {
-      await completeBooking(booking.id, booking.unit_id, booking.customer_id)
+      setFormError(null)
+      const res = (await completeBooking(booking.id, booking.unit_id, booking.customer_id)) as { success?: boolean; message?: string }
+      if (!res?.success) {
+        setFormError(res?.message ?? 'Terjadi kesalahan, coba lagi')
+        return
+      }
       onOpenChange(false)
     })
   }
@@ -49,6 +55,10 @@ export function BookingCompleteDialog({
             <span className='font-semibold text-foreground'>Closed</span>.
           </AlertDialogDescription>
         </AlertDialogHeader>
+
+        {formError && (
+          <p role='alert' className='text-sm text-destructive'>{formError}</p>
+        )}
 
         <AlertDialogFooter>
           <AlertDialogCancel disabled={isPending}>Batal</AlertDialogCancel>

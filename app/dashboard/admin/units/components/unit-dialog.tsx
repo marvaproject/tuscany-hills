@@ -1,6 +1,6 @@
 'use client'
 
-import { useTransition } from 'react'
+import { useState, useTransition } from 'react'
 import {
   Dialog,
   DialogContent,
@@ -30,6 +30,7 @@ interface UnitDialogProps {
 
 export function UnitDialog({ open, onOpenChange, unit }: UnitDialogProps) {
   const [isPending, startTransition] = useTransition()
+  const [formError, setFormError] = useState<string | null>(null)
   const isEdit = !!unit
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -48,10 +49,13 @@ export function UnitDialog({ open, onOpenChange, unit }: UnitDialogProps) {
     }
 
     startTransition(async () => {
-      if (isEdit && unit) {
-        await updatePropertyUnit(unit.id, payload)
-      } else {
-        await createPropertyUnit(payload)
+      setFormError(null)
+      const res = (isEdit && unit
+        ? await updatePropertyUnit(unit.id, payload)
+        : await createPropertyUnit(payload)) as { success?: boolean; message?: string }
+      if (!res?.success) {
+        setFormError(res?.message ?? 'Terjadi kesalahan, coba lagi')
+        return
       }
       onOpenChange(false)
     })
@@ -174,6 +178,10 @@ export function UnitDialog({ open, onOpenChange, unit }: UnitDialogProps) {
               />
             </div>
           </div>
+
+          {formError && (
+            <p role='alert' className='text-sm text-destructive'>{formError}</p>
+          )}
 
           <DialogFooter>
             <Button

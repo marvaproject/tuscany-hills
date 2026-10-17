@@ -3,6 +3,12 @@
 import { revalidatePath } from 'next/cache';
 import sql from '@/lib/db';
 import { requireMarketingId } from '@/lib/auth-helpers';
+import {
+  cleanText,
+  isValidDate,
+  inList,
+  BOOKING_STATUSES,
+} from '@/lib/validation';
 
 // Advisory lock serializing code generation for the booking table
 const BOOKING_CODE_LOCK = 7000000004;
@@ -22,6 +28,15 @@ export async function createMarketingBooking(formData: {
     `;
     if (ownerRows.length === 0) {
       return { success: false, message: 'Customer tidak ditemukan atau bukan milik Anda' };
+    }
+
+    const tanggal_booking = cleanText(formData.tanggal_booking, 10);
+    const status_booking = formData.status_booking || 'Active';
+    if (!isValidDate(tanggal_booking)) {
+      return { success: false, message: 'Tanggal tidak valid' };
+    }
+    if (!inList(status_booking, BOOKING_STATUSES)) {
+      return { success: false, message: 'Status booking tidak dikenal' };
     }
 
     // ponytail: advisory lock serializes code-gen per table; if code collisions must be impossible even under manual DB edits, add a UNIQUE constraint on the code column instead.
@@ -44,8 +59,8 @@ export async function createMarketingBooking(formData: {
           ${booking_code},
           ${formData.customer_id},
           ${formData.unit_id},
-          ${formData.tanggal_booking},
-          ${formData.status_booking || 'Active'},
+          ${tanggal_booking},
+          ${status_booking},
           NOW(),
           NOW()
         );
@@ -91,6 +106,10 @@ export async function cancelMarketingBooking(id: number, alasan: string) {
       return { success: false, message: 'Booking tidak ditemukan atau bukan milik Anda' };
     }
     const unitId = bookingRows[0].unit_id;
+    const alasan_pembatalan = cleanText(alasan, 500);
+    if (!alasan_pembatalan) {
+      return { success: false, message: 'Alasan wajib diisi' };
+    }
 
     await sql.begin(async (tx) => {
       await tx`
@@ -98,7 +117,7 @@ export async function cancelMarketingBooking(id: number, alasan: string) {
         SET
           status_booking = 'Cancelled',
           tanggal_pembatalan = CURRENT_DATE,
-          alasan_pembatalan = ${alasan},
+          alasan_pembatalan = ${alasan_pembatalan},
           updated_at = NOW()
         WHERE id = ${id};
       `;

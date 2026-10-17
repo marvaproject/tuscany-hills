@@ -3,6 +3,13 @@
 import { revalidatePath } from 'next/cache'
 import sql from '@/lib/db'
 import { requireMarketingId } from '@/lib/auth-helpers'
+import {
+  cleanText,
+  isValidEmail,
+  inList,
+  CUSTOMER_STATUSES,
+  SOURCE_LEADS,
+} from '@/lib/validation'
 
 export interface MarketingCustomerFormData {
   nama_customer: string
@@ -17,6 +24,18 @@ export async function createMarketingCustomer(
   formData: MarketingCustomerFormData
 ) {
   const marketingId = await requireMarketingId()
+
+  const nama_customer = cleanText(formData.nama_customer, 255)
+  const nomor_telepon = cleanText(formData.nomor_telepon, 30)
+  const email = cleanText(formData.email, 255)
+  const alamat = cleanText(formData.alamat, 500)
+  const sumber_lead = formData.sumber_lead || 'WhatsApp'
+  const status_customer = formData.status_customer || 'New'
+  if (!nama_customer) return { success: false, message: 'Nama customer wajib diisi' }
+  if (!nomor_telepon) return { success: false, message: 'Nomor telepon wajib diisi' }
+  if (email && !isValidEmail(email)) return { success: false, message: 'Email tidak valid' }
+  if (!inList(sumber_lead, SOURCE_LEADS)) return { success: false, message: 'Sumber lead tidak dikenal' }
+  if (!inList(status_customer, CUSTOMER_STATUSES)) return { success: false, message: 'Status customer tidak dikenal' }
 
   const countRes = await sql`SELECT COUNT(*)::int AS cnt FROM customer;`
   const nextNum = (countRes[0]?.cnt || 0) + 1
@@ -39,8 +58,8 @@ export async function createMarketingCustomer(
       ${customer_code},
       ${formData.nama_customer},
       ${formData.nomor_telepon},
-      ${formData.email || null},
-      ${formData.alamat || null},
+      ${email || null},
+      ${alamat || null},
       ${formData.sumber_lead || 'WhatsApp'},
       CURRENT_DATE,
       ${formData.status_customer || 'New'},
@@ -60,13 +79,25 @@ export async function updateMarketingCustomer(
 ) {
   const marketingId = await requireMarketingId()
 
+  const nama_customer = cleanText(formData.nama_customer, 255)
+  const nomor_telepon = cleanText(formData.nomor_telepon, 30)
+  const email = cleanText(formData.email, 255)
+  const alamat = cleanText(formData.alamat, 500)
+  const sumber_lead = formData.sumber_lead || 'WhatsApp'
+  const status_customer = formData.status_customer || 'New'
+  if (!nama_customer) return { success: false, message: 'Nama customer wajib diisi' }
+  if (!nomor_telepon) return { success: false, message: 'Nomor telepon wajib diisi' }
+  if (email && !isValidEmail(email)) return { success: false, message: 'Email tidak valid' }
+  if (!inList(sumber_lead, SOURCE_LEADS)) return { success: false, message: 'Sumber lead tidak dikenal' }
+  if (!inList(status_customer, CUSTOMER_STATUSES)) return { success: false, message: 'Status customer tidak dikenal' }
+
   const result = await sql`
     UPDATE customer
     SET
       nama_customer = ${formData.nama_customer},
       nomor_telepon = ${formData.nomor_telepon},
-      email = ${formData.email || null},
-      alamat = ${formData.alamat || null},
+      email = ${email || null},
+      alamat = ${alamat || null},
       sumber_lead = ${formData.sumber_lead || 'WhatsApp'},
       status_customer = ${formData.status_customer || 'New'},
       updated_at = NOW()

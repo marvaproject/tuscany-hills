@@ -43,6 +43,7 @@ export function CustomerDialog({
   const [statusCustomer, setStatusCustomer] = useState<string>(
     customer?.status_customer || 'New'
   )
+  const [formError, setFormError] = useState<string | null>(null)
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -58,10 +59,13 @@ export function CustomerDialog({
     }
 
     startTransition(async () => {
-      if (isEdit && customer) {
-        await updateMarketingCustomer(customer.id, payload)
-      } else {
-        await createMarketingCustomer(payload)
+      setFormError(null)
+      const res = (isEdit && customer
+        ? await updateMarketingCustomer(customer.id, payload)
+        : await createMarketingCustomer(payload)) as { success?: boolean; message?: string }
+      if (!res?.success) {
+        setFormError(res?.message ?? 'Terjadi kesalahan, coba lagi')
+        return
       }
       onOpenChange(false)
     })
@@ -167,6 +171,10 @@ export function CustomerDialog({
               />
             </div>
           </div>
+
+          {formError && (
+            <p role='alert' className='text-sm text-destructive'>{formError}</p>
+          )}
 
           <DialogFooter>
             <Button

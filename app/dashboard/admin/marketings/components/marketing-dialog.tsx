@@ -1,6 +1,6 @@
 'use client'
 
-import { useTransition } from 'react'
+import { useState, useTransition } from 'react'
 import {
   Dialog,
   DialogContent,
@@ -27,6 +27,7 @@ export function MarketingDialog({
   marketing,
 }: MarketingDialogProps) {
   const [isPending, startTransition] = useTransition()
+  const [formError, setFormError] = useState<string | null>(null)
   const isEdit = !!marketing
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -40,10 +41,13 @@ export function MarketingDialog({
     }
 
     startTransition(async () => {
-      if (isEdit && marketing) {
-        await updateMarketing(marketing.id, payload)
-      } else {
-        await createMarketing(payload)
+      setFormError(null)
+      const res = (isEdit && marketing
+        ? await updateMarketing(marketing.id, payload)
+        : await createMarketing(payload)) as { success?: boolean; message?: string }
+      if (!res?.success) {
+        setFormError(res?.message ?? 'Terjadi kesalahan, coba lagi')
+        return
       }
       onOpenChange(false)
     })
@@ -109,6 +113,10 @@ export function MarketingDialog({
             </div>
 
           </div>
+
+          {formError && (
+            <p role='alert' className='text-sm text-destructive'>{formError}</p>
+          )}
 
           <DialogFooter>
             <Button

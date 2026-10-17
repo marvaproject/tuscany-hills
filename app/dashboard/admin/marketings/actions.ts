@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import sql from '@/lib/db'
+import { cleanText, isValidEmail } from '@/lib/validation'
 
 // Advisory lock serializing code generation for the marketing table
 const MARKETING_CODE_LOCK = 7000000003
@@ -11,6 +12,14 @@ export async function createMarketing(formData: {
   nomor_telepon: string
   email: string
 }) {
+  const nama_marketing = cleanText(formData.nama_marketing, 255)
+  const nomor_telepon = cleanText(formData.nomor_telepon, 30)
+  const email = cleanText(formData.email, 255)
+  if (!nama_marketing) return { success: false, message: 'Nama marketing wajib diisi' }
+  if (!nomor_telepon) return { success: false, message: 'Nomor telepon wajib diisi' }
+  if (!email) return { success: false, message: 'Email wajib diisi' }
+  if (!isValidEmail(email)) return { success: false, message: 'Email tidak valid' }
+
   // ponytail: advisory lock serializes code-gen per table; if code collisions must be impossible even under manual DB edits, add a UNIQUE constraint on the code column instead.
   await sql.begin(async (tx) => {
     await tx`SELECT pg_advisory_xact_lock(${MARKETING_CODE_LOCK})`
@@ -51,6 +60,14 @@ export async function updateMarketing(
     email: string
   }
 ) {
+  const nama_marketing = cleanText(formData.nama_marketing, 255)
+  const nomor_telepon = cleanText(formData.nomor_telepon, 30)
+  const email = cleanText(formData.email, 255)
+  if (!nama_marketing) return { success: false, message: 'Nama marketing wajib diisi' }
+  if (!nomor_telepon) return { success: false, message: 'Nomor telepon wajib diisi' }
+  if (!email) return { success: false, message: 'Email wajib diisi' }
+  if (!isValidEmail(email)) return { success: false, message: 'Email tidak valid' }
+
   await sql`
     UPDATE marketing
     SET

@@ -17,6 +17,10 @@ export async function changePassword(
     return { success: false, message: 'Password baru minimal 6 karakter' }
   }
 
+  if (newPassword.length > 72) {
+    return { success: false, message: 'Password maksimal 72 karakter' }
+  }
+
   const rows = await sql`
     SELECT password_hash FROM users WHERE id = ${session.user.id};
   `

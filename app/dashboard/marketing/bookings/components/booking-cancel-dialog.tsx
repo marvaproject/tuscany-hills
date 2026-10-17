@@ -29,11 +29,17 @@ export function BookingCancelDialog({
 }: BookingCancelDialogProps) {
   const [isPending, startTransition] = useTransition()
   const [alasan, setAlasan] = useState('')
+  const [formError, setFormError] = useState<string | null>(null)
 
   const handleCancel = () => {
     if (!booking) return
     startTransition(async () => {
-      await cancelMarketingBooking(booking.id, alasan || 'Pembatalan oleh customer')
+      setFormError(null)
+      const res = (await cancelMarketingBooking(booking.id, alasan || 'Pembatalan oleh customer')) as { success?: boolean; message?: string }
+      if (!res?.success) {
+        setFormError(res?.message ?? 'Terjadi kesalahan, coba lagi')
+        return
+      }
       onOpenChange(false)
     })
   }
@@ -61,6 +67,10 @@ export function BookingCancelDialog({
             placeholder='Contoh: Berkas KPR ditolak bank / batal sepihak'
           />
         </div>
+
+        {formError && (
+          <p role='alert' className='text-sm text-destructive'>{formError}</p>
+        )}
 
         <AlertDialogFooter>
           <AlertDialogCancel disabled={isPending}>Kembali</AlertDialogCancel>

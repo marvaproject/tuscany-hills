@@ -1,6 +1,6 @@
 'use client'
 
-import { useTransition } from 'react'
+import { useState, useTransition } from 'react'
 import {
   Dialog,
   DialogContent,
@@ -30,6 +30,7 @@ export function BookingDialog({
   units,
 }: BookingDialogProps) {
   const [isPending, startTransition] = useTransition()
+  const [formError, setFormError] = useState<string | null>(null)
 
   // Only available units (or keep all with note)
   const availableUnits = units.filter(
@@ -47,7 +48,12 @@ export function BookingDialog({
     }
 
     startTransition(async () => {
-      await createBooking(payload)
+      setFormError(null)
+      const res = (await createBooking(payload)) as { success?: boolean; message?: string }
+      if (!res?.success) {
+        setFormError(res?.message ?? 'Terjadi kesalahan, coba lagi')
+        return
+      }
       onOpenChange(false)
     })
   }
@@ -110,6 +116,10 @@ export function BookingDialog({
               />
             </div>
           </div>
+
+          {formError && (
+            <p role='alert' className='text-sm text-destructive'>{formError}</p>
+          )}
 
           <DialogFooter>
             <Button

@@ -2,6 +2,13 @@
 
 import { revalidatePath } from 'next/cache'
 import sql from '@/lib/db'
+import {
+  cleanText,
+  isValidEmail,
+  inList,
+  CUSTOMER_STATUSES,
+  SOURCE_LEADS,
+} from '@/lib/validation'
 
 // Advisory lock serializing code generation for the customer table
 const CUSTOMER_CODE_LOCK = 7000000001
@@ -15,6 +22,18 @@ export async function createCustomer(formData: {
   status_customer?: string
   marketing_id?: number | null
 }) {
+  const nama_customer = cleanText(formData.nama_customer, 255)
+  const nomor_telepon = cleanText(formData.nomor_telepon, 30)
+  const email = cleanText(formData.email, 255)
+  const alamat = cleanText(formData.alamat, 500)
+  const sumber_lead = formData.sumber_lead || 'WhatsApp'
+  const status_customer = formData.status_customer || 'New'
+  if (!nama_customer) return { success: false, message: 'Nama customer wajib diisi' }
+  if (!nomor_telepon) return { success: false, message: 'Nomor telepon wajib diisi' }
+  if (email && !isValidEmail(email)) return { success: false, message: 'Email tidak valid' }
+  if (!inList(sumber_lead, SOURCE_LEADS)) return { success: false, message: 'Sumber lead tidak dikenal' }
+  if (!inList(status_customer, CUSTOMER_STATUSES)) return { success: false, message: 'Status customer tidak dikenal' }
+
   // ponytail: advisory lock serializes code-gen per table; if code collisions must be impossible even under manual DB edits, add a UNIQUE constraint on the code column instead.
   await sql.begin(async (tx) => {
     await tx`SELECT pg_advisory_xact_lock(${CUSTOMER_CODE_LOCK})`
@@ -39,8 +58,8 @@ export async function createCustomer(formData: {
         ${customer_code},
         ${formData.nama_customer},
         ${formData.nomor_telepon},
-        ${formData.email || null},
-        ${formData.alamat || null},
+        ${email || null},
+        ${alamat || null},
         ${formData.sumber_lead || 'WhatsApp'},
         CURRENT_DATE,
         ${formData.status_customer || 'New'},
@@ -69,13 +88,25 @@ export async function updateCustomer(
     marketing_id?: number | null
   }
 ) {
+  const nama_customer = cleanText(formData.nama_customer, 255)
+  const nomor_telepon = cleanText(formData.nomor_telepon, 30)
+  const email = cleanText(formData.email, 255)
+  const alamat = cleanText(formData.alamat, 500)
+  const sumber_lead = formData.sumber_lead || 'WhatsApp'
+  const status_customer = formData.status_customer || 'New'
+  if (!nama_customer) return { success: false, message: 'Nama customer wajib diisi' }
+  if (!nomor_telepon) return { success: false, message: 'Nomor telepon wajib diisi' }
+  if (email && !isValidEmail(email)) return { success: false, message: 'Email tidak valid' }
+  if (!inList(sumber_lead, SOURCE_LEADS)) return { success: false, message: 'Sumber lead tidak dikenal' }
+  if (!inList(status_customer, CUSTOMER_STATUSES)) return { success: false, message: 'Status customer tidak dikenal' }
+
   await sql`
     UPDATE customer
     SET
       nama_customer = ${formData.nama_customer},
       nomor_telepon = ${formData.nomor_telepon},
-      email = ${formData.email || null},
-      alamat = ${formData.alamat || null},
+      email = ${email || null},
+      alamat = ${alamat || null},
       sumber_lead = ${formData.sumber_lead || 'WhatsApp'},
       status_customer = ${formData.status_customer || 'New'},
       marketing_id = ${formData.marketing_id || null},

@@ -1,6 +1,6 @@
 'use client'
 
-import { useTransition } from 'react'
+import { useState, useTransition } from 'react'
 import {
   Dialog,
   DialogContent,
@@ -50,6 +50,7 @@ export function FollowUpDialog({
   defaultCustomerId,
 }: FollowUpDialogProps) {
   const [isPending, startTransition] = useTransition()
+  const [formError, setFormError] = useState<string | null>(null)
 
   const todayStr = new Date().toISOString().split('T')[0]
 
@@ -66,7 +67,12 @@ export function FollowUpDialog({
     }
 
     startTransition(async () => {
-      await createFollowUp(payload)
+      setFormError(null)
+      const res = (await createFollowUp(payload)) as { success?: boolean; message?: string }
+      if (!res?.success) {
+        setFormError(res?.message ?? 'Terjadi kesalahan, coba lagi')
+        return
+      }
       onOpenChange(false)
     })
   }
@@ -156,6 +162,10 @@ export function FollowUpDialog({
               />
             </div>
           </div>
+
+          {formError && (
+            <p role='alert' className='text-sm text-destructive'>{formError}</p>
+          )}
 
           <DialogFooter>
             <Button

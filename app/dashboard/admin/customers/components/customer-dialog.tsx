@@ -37,6 +37,7 @@ export function CustomerDialog({
   marketings,
 }: CustomerDialogProps) {
   const [isPending, startTransition] = useTransition()
+  const [formError, setFormError] = useState<string | null>(null)
 
   const isEdit = !!customer
 
@@ -60,10 +61,13 @@ export function CustomerDialog({
     }
 
     startTransition(async () => {
-      if (isEdit && customer) {
-        await updateCustomer(customer.id, payload)
-      } else {
-        await createCustomer(payload)
+      setFormError(null)
+      const res = (isEdit && customer
+        ? await updateCustomer(customer.id, payload)
+        : await createCustomer(payload)) as { success?: boolean; message?: string }
+      if (!res?.success) {
+        setFormError(res?.message ?? 'Terjadi kesalahan, coba lagi')
+        return
       }
       onOpenChange(false)
     })
@@ -189,6 +193,10 @@ export function CustomerDialog({
               />
             </div>
           </div>
+
+          {formError && (
+            <p role='alert' className='text-sm text-destructive'>{formError}</p>
+          )}
 
           <DialogFooter>
             <Button
