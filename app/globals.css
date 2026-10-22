@@ -172,17 +172,6 @@
   }
 }
 
-@keyframes bookingItemSlideIn {
-  from {
-    opacity: 0;
-    transform: translateX(-16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
 @keyframes marketingTableRowSlideIn {
   from {
     opacity: 0;
@@ -202,26 +191,20 @@
   animation-delay: 500ms; /* Wait for row 1 KPI cards to finish */
 }
 
-.animate-bento-card-row-3 {
-  animation-delay: 1000ms; /* Wait for row 2 charts to finish */
-}
-
-.animate-booking-item {
-  animation: bookingItemSlideIn 400ms cubic-bezier(0.23, 1, 0.32, 1) both;
-  animation-delay: 1050ms; /* Start after row 3 card finishes and slight wait */
-}
-
 .marketing-table-row {
   animation: marketingTableRowSlideIn 300ms ease-out both;
   animation-delay: calc(1050ms + var(--row-index, 0) * 30ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-bento-card,
-  .animate-booking-item {
+  .animate-bento-card {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .animate-pulse {
+    animation: none !important;
   }
 }
 
@@ -251,5 +234,33 @@
   }
   to {
     height: 0;
+  }
+}
+
+/* ============================================================
+   Apple-style interaction polish
+   ============================================================ */
+
+/* Prevent layout shift on dialog open (scrollbar compensation) */
+html:has([data-slot="dialog-content"][data-open]),
+html:has([data-slot="alert-dialog-content"][data-open]) {
+  scrollbar-gutter: stable;
+}
+
+/* Reduced motion: opacity crossfade only, no scale/translate */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="dialog-content"],
+  [data-slot="alert-dialog-content"],
+  [data-slot="dialog-overlay"],
+  [data-slot="alert-dialog-overlay"],
+  [data-slot="dropdown-menu-content"],
+  [data-slot="select-popup"] {
+    animation-duration: 120ms !important;
+    --tw-enter-scale: 1 !important;
+    --tw-exit-scale: 1 !important;
+    --tw-enter-translate-x: 0 !important;
+    --tw-enter-translate-y: 0 !important;
+    --tw-exit-translate-x: 0 !important;
+    --tw-exit-translate-y: 0 !important;
   }
 }

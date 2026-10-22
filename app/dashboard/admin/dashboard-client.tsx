@@ -49,15 +49,12 @@ export function DashboardClient({ stats }: DashboardClientProps) {
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    // Trigger progress animation on mount
     const id = requestAnimationFrame(() => setMounted(true))
     return () => cancelAnimationFrame(id)
   }, [])
   return (
     <div className='space-y-4'>
-      {/* 4 KPI Summary Cards - Ratio 3:3:3:5 (14-Col System) */}
       <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-14 gap-4'>
-        {/* Metric 1 - Total Leads (col-span-3) */}
         <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-3 animate-bento-card'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Total Leads</span>
@@ -75,7 +72,6 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Metric 2 - Booking Aktif (col-span-3) */}
         <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-3 animate-bento-card'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Booking Aktif</span>
@@ -93,7 +89,6 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Metric 3 - Inventaris Unit (col-span-3) */}
         <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-3 animate-bento-card'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Inventaris Unit</span>
@@ -111,7 +106,6 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Metric 4 - Estimasi Nilai Properti (col-span-5) */}
         <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-5 sm:col-span-2 animate-bento-card'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Estimasi Nilai Properti</span>
@@ -134,7 +128,6 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Metric 5 - Revenue Terealisasi (col-span-14, full width) */}
         <div className='rounded-xl border bg-card p-4 shadow-xs flex flex-col justify-between gap-3 lg:col-span-14 animate-bento-card'>
           <div className='flex items-center justify-between text-xs text-muted-foreground'>
             <span className='font-medium'>Revenue Terealisasi</span>
@@ -158,10 +151,8 @@ export function DashboardClient({ stats }: DashboardClientProps) {
         </div>
       </div>
 
-      {/* 2 Charts Section - 12-Col System */}
       <div className='grid gap-4 lg:grid-cols-12'>
-        {/* Unit Status Donut Chart (5 cols) */}
-        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-5 flex flex-col justify-between animate-bento-card animate-bento-card-row-2'>
+        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-5 flex flex-col justify-between animate-bento-card'>
           <div>
             <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>
               Distribusi Ketersediaan Unit
@@ -215,8 +206,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Marketing Performance Ranking Table (7 cols) */}
-        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-7 flex flex-col justify-between animate-bento-card animate-bento-card-row-2'>
+        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-7 flex flex-col justify-between animate-bento-card'>
           <div>
             <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>
               Performa Sales Marketing
@@ -288,10 +278,8 @@ export function DashboardClient({ stats }: DashboardClientProps) {
         </div>
       </div>
 
-      {/* Bottom Grid: Funnel Status + Recent Bookings - 12-Col System */}
       <div className='grid gap-4 lg:grid-cols-12'>
-        {/* Status Pipeline Customer (5 cols) */}
-        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-5 flex flex-col justify-between animate-bento-card animate-bento-card-row-3'>
+        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-5 flex flex-col justify-between animate-bento-card'>
           <div>
             <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>
               Tahapan Funnel Leads
@@ -327,8 +315,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           </div>
         </div>
 
-        {/* Aktivitas Booking Terbaru (7 cols) */}
-        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-7 flex flex-col justify-start animate-bento-card animate-bento-card-row-3'>
+        <div className='rounded-xl border bg-card p-5 shadow-xs lg:col-span-7 flex flex-col justify-start animate-bento-card'>
           <div className='flex items-center justify-between'>
             <div>
               <h3 className='text-base font-semibold leading-none tracking-tight text-foreground'>
@@ -349,11 +336,10 @@ export function DashboardClient({ stats }: DashboardClientProps) {
           <div className='pt-3'>
             {stats.recentBookings.length > 0 ? (
               <div className='space-y-2.5'>
-                {stats.recentBookings.map((b, idx) => (
+                {stats.recentBookings.map((b) => (
                   <div
                     key={b.id}
-                    className='flex items-start justify-between rounded-lg border bg-muted/20 p-2.5 text-sm hover:bg-muted/40 transition-colors animate-booking-item'
-                    style={{ animationDelay: `${1050 + idx * 60}ms` }}
+                    className='flex items-start justify-between rounded-lg border bg-muted/20 p-2.5 text-sm hover:bg-muted/40 transition-colors animate-bento-card'
                   >
                     <div className='flex items-start gap-3'>
                       <div className='flex size-8 shrink-0 items-center justify-center rounded-md bg-muted font-mono font-bold text-xs mt-0.5'>

@@ -1,20 +1,26 @@
+import { Suspense } from 'react';
 import { auth } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { Header } from '@/components/layout/header';
 import { Main } from '@/components/layout/main';
+import { BentoContentSkeleton } from '@/components/layout/page-loading';
 import { MarketingDashboardClient } from './marketing-dashboard-client';
 import { getMarketingDashboardData } from './queries';
 
 export const instant = false;
 
-export default async function MarketingDashboardPage() {
+// Session + stats fetched in a child so the page shell (header/title) streams
+// immediately and only the content grid falls back to the bento skeleton.
+async function MarketingDashboardContent() {
   const session = await auth();
-  if (!session || session.user.role !== 'marketing') redirect('/login');
-
-  const marketingId = session.user.marketingId;
+  const marketingId = session?.user.marketingId;
   if (!marketingId) redirect('/login');
 
   const stats = await getMarketingDashboardData(marketingId);
+  return <MarketingDashboardClient stats={stats} />;
+}
+
+export default function MarketingDashboardPage() {
   return (
     <>
       <Header fixed>
@@ -24,7 +30,9 @@ export default async function MarketingDashboardPage() {
       </Header>
       <Main>
         <div className="space-y-4">
-          <MarketingDashboardClient stats={stats} />
+          <Suspense fallback={<BentoContentSkeleton variant="marketing" />}>
+            <MarketingDashboardContent />
+          </Suspense>
         </div>
       </Main>
     </>
