@@ -1,10 +1,12 @@
-import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
+import { describe, it, expect, vi, beforeAll, afterAll, beforeEach } from 'vitest'
 import postgres from 'postgres'
 
-// Mock the session so marketing actions get a real (fake) marketing identity.
+// Mock session with a mutable role: admin-action tests need 'admin', the
+// marketing-action test needs 'marketing' (requireAdmin/requireMarketingId).
+const mockRole = vi.hoisted(() => ({ value: 'admin' as 'admin' | 'marketing' }))
 vi.mock('@/lib/auth', () => ({
   auth: vi.fn(async () => ({
-    user: { id: 1, role: 'marketing', marketingId: 1 },
+    user: { id: 1, role: mockRole.value, marketingId: 1 },
   })),
 }))
 
@@ -26,6 +28,10 @@ afterAll(async () => {
 })
 
 describe('smoke: real server actions reject invalid input before touching the DB', () => {
+  beforeEach(() => {
+    mockRole.value = 'admin'
+  })
+
   it('admin createPropertyUnit rejects negative price and bad status', async () => {
     const before = (await sql`SELECT COUNT(*)::int AS n FROM property_unit`)[0].n
     const badPrice = await createPropertyUnit({
@@ -71,13 +77,14 @@ describe('smoke: real server actions reject invalid input before touching the DB
       tanggal_booking: '2024-02-30',
     })
     expect(badDate).toEqual({ success: false, message: 'Tanggal tidak valid' })
-    const noReason = await cancelBooking(1, 1, '   ')
+    const noReason = await cancelBooking(1, '   ')
     expect(noReason).toEqual({ success: false, message: 'Alasan wajib diisi' })
     const after = (await sql`SELECT COUNT(*)::int AS n FROM booking`)[0].n
     expect(after).toBe(before)
   })
 
   it('marketing createMarketingBooking: ownership guard and validation, no rows written', async () => {
+    mockRole.value = 'marketing'
     const owned = await sql`
       SELECT id FROM customer WHERE marketing_id = 1 ORDER BY id LIMIT 1
     `

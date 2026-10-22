@@ -32,7 +32,7 @@ export function BookingCompleteDialog({
     if (!booking) return
     startTransition(async () => {
       setFormError(null)
-      const res = (await completeBooking(booking.id, booking.unit_id, booking.customer_id)) as { success?: boolean; message?: string }
+      const res = (await completeBooking(booking.id)) as { success?: boolean; message?: string }
       if (!res?.success) {
         setFormError(res?.message ?? 'Terjadi kesalahan, coba lagi')
         return

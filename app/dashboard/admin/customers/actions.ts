@@ -6,9 +6,11 @@ import {
   cleanText,
   isValidEmail,
   inList,
+  isId,
   CUSTOMER_STATUSES,
   SOURCE_LEADS,
 } from '@/lib/validation'
+import { requireAdmin } from '@/lib/auth-helpers'
 
 // Advisory lock serializing code generation for the customer table
 const CUSTOMER_CODE_LOCK = 7000000001
@@ -22,12 +24,14 @@ export async function createCustomer(formData: {
   status_customer?: string
   marketing_id?: number | null
 }) {
-  const nama_customer = cleanText(formData.nama_customer, 255)
-  const nomor_telepon = cleanText(formData.nomor_telepon, 30)
-  const email = cleanText(formData.email, 255)
-  const alamat = cleanText(formData.alamat, 500)
+  await requireAdmin();
+  const nama_customer = cleanText(formData.nama_customer, 100)
+  const nomor_telepon = cleanText(formData.nomor_telepon, 20)
+  const email = cleanText(formData.email, 100)
+  const alamat = cleanText(formData.alamat, 255)
   const sumber_lead = formData.sumber_lead || 'WhatsApp'
   const status_customer = formData.status_customer || 'New'
+  const marketing_id = formData.marketing_id ?? null
   if (!nama_customer) return { success: false, message: 'Nama customer wajib diisi' }
   if (!nomor_telepon) return { success: false, message: 'Nomor telepon wajib diisi' }
   if (email && !isValidEmail(email)) return { success: false, message: 'Email tidak valid' }
@@ -56,14 +60,14 @@ export async function createCustomer(formData: {
         updated_at
       ) VALUES (
         ${customer_code},
-        ${formData.nama_customer},
-        ${formData.nomor_telepon},
+        ${nama_customer},
+        ${nomor_telepon},
         ${email || null},
         ${alamat || null},
-        ${formData.sumber_lead || 'WhatsApp'},
+        ${sumber_lead},
         CURRENT_DATE,
-        ${formData.status_customer || 'New'},
-        ${formData.marketing_id || null},
+        ${status_customer},
+        ${marketing_id || null},
         NOW(),
         NOW()
       );
@@ -88,12 +92,15 @@ export async function updateCustomer(
     marketing_id?: number | null
   }
 ) {
-  const nama_customer = cleanText(formData.nama_customer, 255)
-  const nomor_telepon = cleanText(formData.nomor_telepon, 30)
-  const email = cleanText(formData.email, 255)
-  const alamat = cleanText(formData.alamat, 500)
+  await requireAdmin();
+  if (!isId(id)) return { success: false, message: 'ID tidak valid' }
+  const nama_customer = cleanText(formData.nama_customer, 100)
+  const nomor_telepon = cleanText(formData.nomor_telepon, 20)
+  const email = cleanText(formData.email, 100)
+  const alamat = cleanText(formData.alamat, 255)
   const sumber_lead = formData.sumber_lead || 'WhatsApp'
   const status_customer = formData.status_customer || 'New'
+  const marketing_id = formData.marketing_id ?? null
   if (!nama_customer) return { success: false, message: 'Nama customer wajib diisi' }
   if (!nomor_telepon) return { success: false, message: 'Nomor telepon wajib diisi' }
   if (email && !isValidEmail(email)) return { success: false, message: 'Email tidak valid' }
@@ -103,13 +110,13 @@ export async function updateCustomer(
   await sql`
     UPDATE customer
     SET
-      nama_customer = ${formData.nama_customer},
-      nomor_telepon = ${formData.nomor_telepon},
+      nama_customer = ${nama_customer},
+      nomor_telepon = ${nomor_telepon},
       email = ${email || null},
       alamat = ${alamat || null},
-      sumber_lead = ${formData.sumber_lead || 'WhatsApp'},
-      status_customer = ${formData.status_customer || 'New'},
-      marketing_id = ${formData.marketing_id || null},
+      sumber_lead = ${sumber_lead},
+      status_customer = ${status_customer},
+      marketing_id = ${marketing_id || null},
       updated_at = NOW()
     WHERE id = ${id};
   `
@@ -119,12 +126,16 @@ export async function updateCustomer(
 }
 
 export async function deleteCustomer(id: number) {
+  await requireAdmin();
+  if (!isId(id)) return { success: false, message: 'ID tidak valid' }
   await sql`DELETE FROM customer WHERE id = ${id};`
   revalidatePath('/dashboard/admin/customers')
   return { success: true }
 }
 
 export async function assignMarketing(customerId: number, marketingId: number | null) {
+  await requireAdmin();
+  if (!isId(customerId) || (marketingId !== null && !isId(marketingId))) return { success: false, message: 'ID tidak valid' }
   await sql`
     UPDATE customer
     SET marketing_id = ${marketingId}, updated_at = NOW()

@@ -35,7 +35,7 @@ export function BookingCancelDialog({
     if (!booking) return
     startTransition(async () => {
       setFormError(null)
-      const res = (await cancelBooking(booking.id, booking.unit_id, alasan || 'Pembatalan oleh customer')) as { success?: boolean; message?: string }
+      const res = (await cancelBooking(booking.id, alasan || 'Pembatalan oleh customer')) as { success?: boolean; message?: string }
       if (!res?.success) {
         setFormError(res?.message ?? 'Terjadi kesalahan, coba lagi')
         return

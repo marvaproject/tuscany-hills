@@ -83,7 +83,7 @@ function SelectContent({
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-[var(--anchor-width)] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover/95 p-1 text-popover-foreground shadow-lg ring-1 ring-border/80 backdrop-blur-md transition-all duration-150 ease-out data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-1.5 data-[side=top]:slide-in-from-bottom-1.5 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-98 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98",
+            "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-[var(--anchor-width)] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover/95 p-1 text-popover-foreground shadow-lg ring-1 ring-border/80 backdrop-blur-md data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-1.5 data-[side=top]:slide-in-from-bottom-1.5 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-[0.96] data-open:[animation-duration:180ms] data-open:[animation-timing-function:cubic-bezier(0.23,1,0.32,1)] data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-[0.97] data-closed:[animation-duration:140ms] data-closed:[animation-timing-function:cubic-bezier(0.55,0,1,0.45)]",
             className
           )}
           {...props}

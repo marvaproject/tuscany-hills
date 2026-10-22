@@ -60,3 +60,7 @@ export function isNonNegativeNumber(value: unknown): boolean {
 export function isPositiveNumber(value: unknown): boolean {
   return typeof value === 'number' && Number.isFinite(value) && value > 0
 }
+
+export function isId(value: unknown): boolean {
+  return typeof value === 'number' && Number.isInteger(value) && value > 0;
+}

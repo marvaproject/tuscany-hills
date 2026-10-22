@@ -14,3 +14,10 @@ export async function requireMarketingId(): Promise<number> {
   if (!marketingId) throw new Error('Unauthorized');
   return marketingId;
 }
+
+export async function requireAdmin() {
+  const session = await auth();
+  if (!session || session.user.role !== 'admin') {
+    throw new Error('Unauthorized');
+  }
+}

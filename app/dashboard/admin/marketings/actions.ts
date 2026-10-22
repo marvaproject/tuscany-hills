@@ -2,7 +2,8 @@
 
 import { revalidatePath } from 'next/cache'
 import sql from '@/lib/db'
-import { cleanText, isValidEmail } from '@/lib/validation'
+import { cleanText, isValidEmail, isId } from '@/lib/validation'
+import { requireAdmin } from '@/lib/auth-helpers'
 
 // Advisory lock serializing code generation for the marketing table
 const MARKETING_CODE_LOCK = 7000000003
@@ -12,9 +13,10 @@ export async function createMarketing(formData: {
   nomor_telepon: string
   email: string
 }) {
-  const nama_marketing = cleanText(formData.nama_marketing, 255)
-  const nomor_telepon = cleanText(formData.nomor_telepon, 30)
-  const email = cleanText(formData.email, 255)
+  await requireAdmin();
+  const nama_marketing = cleanText(formData.nama_marketing, 100)
+  const nomor_telepon = cleanText(formData.nomor_telepon, 20)
+  const email = cleanText(formData.email, 100)
   if (!nama_marketing) return { success: false, message: 'Nama marketing wajib diisi' }
   if (!nomor_telepon) return { success: false, message: 'Nomor telepon wajib diisi' }
   if (!email) return { success: false, message: 'Email wajib diisi' }
@@ -37,9 +39,9 @@ export async function createMarketing(formData: {
         updated_at
       ) VALUES (
         ${marketing_code},
-        ${formData.nama_marketing},
-        ${formData.nomor_telepon},
-        ${formData.email},
+        ${nama_marketing},
+        ${nomor_telepon},
+        ${email},
         NOW(),
         NOW()
       );
@@ -60,9 +62,11 @@ export async function updateMarketing(
     email: string
   }
 ) {
-  const nama_marketing = cleanText(formData.nama_marketing, 255)
-  const nomor_telepon = cleanText(formData.nomor_telepon, 30)
-  const email = cleanText(formData.email, 255)
+  await requireAdmin();
+  if (!isId(id)) return { success: false, message: 'ID tidak valid' }
+  const nama_marketing = cleanText(formData.nama_marketing, 100)
+  const nomor_telepon = cleanText(formData.nomor_telepon, 20)
+  const email = cleanText(formData.email, 100)
   if (!nama_marketing) return { success: false, message: 'Nama marketing wajib diisi' }
   if (!nomor_telepon) return { success: false, message: 'Nomor telepon wajib diisi' }
   if (!email) return { success: false, message: 'Email wajib diisi' }
@@ -71,9 +75,9 @@ export async function updateMarketing(
   await sql`
     UPDATE marketing
     SET
-      nama_marketing = ${formData.nama_marketing},
-      nomor_telepon = ${formData.nomor_telepon},
-      email = ${formData.email},
+      nama_marketing = ${nama_marketing},
+      nomor_telepon = ${nomor_telepon},
+      email = ${email},
       updated_at = NOW()
     WHERE id = ${id};
   `
@@ -83,7 +87,9 @@ export async function updateMarketing(
 }
 
 export async function deleteMarketing(id: number) {
-  // Safe handling: check if marketing has customers assigned
+  await requireAdmin();
+  if (!isId(id)) return { success: false, message: 'ID tidak valid' }
+  // Lepas customer dari marketing sebelum hapus, supaya tidak ada customer yatim
   await sql`
     UPDATE customer
     SET marketing_id = NULL

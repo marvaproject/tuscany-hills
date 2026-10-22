@@ -66,14 +66,12 @@ export async function createMarketingBooking(formData: {
         );
       `;
 
-      // Mark property unit as reserved
       await tx`
         UPDATE property_unit
         SET status_unit = 'reserved', updated_at = NOW()
         WHERE id = ${formData.unit_id};
       `;
 
-      // Update customer status to Booking
       await tx`
         UPDATE customer
         SET status_customer = 'Booking', updated_at = NOW()
@@ -122,7 +120,6 @@ export async function cancelMarketingBooking(id: number, alasan: string) {
         WHERE id = ${id};
       `;
 
-      // Return unit back to available
       await tx`
         UPDATE property_unit
         SET status_unit = 'available', updated_at = NOW()

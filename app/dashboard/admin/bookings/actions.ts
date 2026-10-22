@@ -6,8 +6,10 @@ import {
   cleanText,
   isValidDate,
   inList,
+  isId,
   BOOKING_STATUSES,
 } from '@/lib/validation'
+import { requireAdmin } from '@/lib/auth-helpers'
 
 // Advisory lock serializing code generation for the booking table
 const BOOKING_CODE_LOCK = 7000000004
@@ -18,6 +20,7 @@ export async function createBooking(formData: {
   tanggal_booking: string
   status_booking?: string
 }) {
+  await requireAdmin();
   const tanggal_booking = cleanText(formData.tanggal_booking, 10)
   const status_booking = formData.status_booking || 'Active'
   if (!isValidDate(tanggal_booking)) return { success: false, message: 'Tanggal tidak valid' }
@@ -50,14 +53,12 @@ export async function createBooking(formData: {
       );
     `
 
-    // Mark property unit as reserved
     await tx`
       UPDATE property_unit
       SET status_unit = 'reserved', updated_at = NOW()
       WHERE id = ${formData.unit_id};
     `
 
-    // Update customer status to Booking
     await tx`
       UPDATE customer
       SET status_customer = 'Booking', updated_at = NOW()
@@ -71,9 +72,15 @@ export async function createBooking(formData: {
   return { success: true }
 }
 
-export async function cancelBooking(id: number, unitId: number, alasan: string) {
+export async function cancelBooking(id: number, alasan: string) {
+  await requireAdmin();
+  if (!isId(id)) return { success: false, message: 'ID tidak valid' }
   const alasan_pembatalan = cleanText(alasan, 500)
   if (!alasan_pembatalan) return { success: false, message: 'Alasan wajib diisi' }
+
+  const rows = await sql`SELECT unit_id FROM booking WHERE id = ${id} LIMIT 1`
+  const unitId = (rows[0] as { unit_id: number } | undefined)?.unit_id
+  if (unitId === undefined) return { success: false, message: 'Booking tidak ditemukan' }
 
   await sql.begin(async (tx) => {
     await tx`
@@ -85,8 +92,6 @@ export async function cancelBooking(id: number, unitId: number, alasan: string) 
         updated_at = NOW()
       WHERE id = ${id};
     `
-
-    // Return unit back to available
     await tx`
       UPDATE property_unit
       SET status_unit = 'available', updated_at = NOW()
@@ -99,7 +104,14 @@ export async function cancelBooking(id: number, unitId: number, alasan: string) 
   return { success: true }
 }
 
-export async function completeBooking(id: number, unitId: number, customerId: number) {
+export async function completeBooking(id: number) {
+  await requireAdmin();
+  if (!isId(id)) return { success: false, message: 'ID tidak valid' }
+
+  const rows = await sql`SELECT unit_id, customer_id FROM booking WHERE id = ${id} LIMIT 1`
+  const row = rows[0] as { unit_id: number; customer_id: number } | undefined
+  if (!row) return { success: false, message: 'Booking tidak ditemukan' }
+
   await sql.begin(async (tx) => {
     await tx`
       UPDATE booking
@@ -108,19 +120,15 @@ export async function completeBooking(id: number, unitId: number, customerId: nu
         updated_at = NOW()
       WHERE id = ${id};
     `
-
-    // Mark unit as sold
     await tx`
       UPDATE property_unit
       SET status_unit = 'sold', updated_at = NOW()
-      WHERE id = ${unitId};
+      WHERE id = ${row.unit_id};
     `
-
-    // Mark customer as Closed
     await tx`
       UPDATE customer
       SET status_customer = 'Closed', updated_at = NOW()
-      WHERE id = ${customerId};
+      WHERE id = ${row.customer_id};
     `
   })
 

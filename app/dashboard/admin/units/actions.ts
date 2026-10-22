@@ -7,8 +7,10 @@ import {
   inList,
   isNonNegativeNumber,
   isPositiveNumber,
+  isId,
   UNIT_STATUSES,
 } from '@/lib/validation'
+import { requireAdmin } from '@/lib/auth-helpers'
 
 // Advisory lock serializing code generation for the property_unit table
 const UNIT_CODE_LOCK = 7000000002
@@ -23,9 +25,10 @@ export async function createPropertyUnit(formData: {
   status_unit?: string
   deskripsi?: string
 }) {
-  const nomor_unit = cleanText(formData.nomor_unit, 50)
+  await requireAdmin();
+  const nomor_unit = cleanText(formData.nomor_unit, 20)
   const tipe_unit = cleanText(formData.tipe_unit, 50)
-  const alamat_unit = cleanText(formData.alamat_unit, 500)
+  const alamat_unit = cleanText(formData.alamat_unit, 255)
   const deskripsi = cleanText(formData.deskripsi, 500)
   const status_unit = formData.status_unit || 'available'
   if (!nomor_unit) return { success: false, message: 'Nomor unit wajib diisi' }
@@ -57,8 +60,8 @@ export async function createPropertyUnit(formData: {
         updated_at
       ) VALUES (
         ${unit_code},
-        ${formData.nomor_unit},
-        ${formData.tipe_unit},
+        ${nomor_unit},
+        ${tipe_unit},
         ${alamat_unit || 'Cimenyan, Bandung'},
         ${formData.luas_tanah},
         ${formData.luas_bangunan},
@@ -90,27 +93,30 @@ export async function updatePropertyUnit(
     deskripsi?: string
   }
 ) {
-  const nomor_unit = cleanText(formData.nomor_unit, 50)
+  await requireAdmin();
+  if (!isId(id)) return { success: false, message: 'ID tidak valid' }
+  const nomor_unit = cleanText(formData.nomor_unit, 20)
   const tipe_unit = cleanText(formData.tipe_unit, 50)
-  const alamat_unit = cleanText(formData.alamat_unit, 500)
+  const alamat_unit = cleanText(formData.alamat_unit, 255)
   const deskripsi = cleanText(formData.deskripsi, 500)
+  const status_unit = formData.status_unit
   if (!nomor_unit) return { success: false, message: 'Nomor unit wajib diisi' }
   if (!tipe_unit) return { success: false, message: 'Tipe unit wajib diisi' }
   if (!isNonNegativeNumber(formData.luas_tanah)) return { success: false, message: 'Luas tanah tidak valid' }
   if (!isNonNegativeNumber(formData.luas_bangunan)) return { success: false, message: 'Luas bangunan tidak valid' }
   if (!isPositiveNumber(formData.harga_unit)) return { success: false, message: 'Harga unit harus lebih dari 0' }
-  if (!inList(formData.status_unit, UNIT_STATUSES)) return { success: false, message: 'Status unit tidak dikenal' }
+  if (!inList(status_unit, UNIT_STATUSES)) return { success: false, message: 'Status unit tidak dikenal' }
 
   await sql`
     UPDATE property_unit
     SET
-      nomor_unit = ${formData.nomor_unit},
-      tipe_unit = ${formData.tipe_unit},
+      nomor_unit = ${nomor_unit},
+      tipe_unit = ${tipe_unit},
       alamat_unit = ${alamat_unit || 'Cimenyan, Bandung'},
       luas_tanah = ${formData.luas_tanah},
       luas_bangunan = ${formData.luas_bangunan},
       harga_unit = ${formData.harga_unit},
-      status_unit = ${formData.status_unit},
+      status_unit = ${status_unit},
       deskripsi = ${deskripsi || null},
       updated_at = NOW()
     WHERE id = ${id};
@@ -121,6 +127,8 @@ export async function updatePropertyUnit(
 }
 
 export async function deletePropertyUnit(id: number) {
+  await requireAdmin();
+  if (!isId(id)) return { success: false, message: 'ID tidak valid' }
   await sql`DELETE FROM property_unit WHERE id = ${id};`
   revalidatePath('/dashboard/admin/units')
   return { success: true }

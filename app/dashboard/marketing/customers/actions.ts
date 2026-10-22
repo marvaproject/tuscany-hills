@@ -25,10 +25,10 @@ export async function createMarketingCustomer(
 ) {
   const marketingId = await requireMarketingId()
 
-  const nama_customer = cleanText(formData.nama_customer, 255)
-  const nomor_telepon = cleanText(formData.nomor_telepon, 30)
-  const email = cleanText(formData.email, 255)
-  const alamat = cleanText(formData.alamat, 500)
+  const nama_customer = cleanText(formData.nama_customer, 100)
+  const nomor_telepon = cleanText(formData.nomor_telepon, 20)
+  const email = cleanText(formData.email, 100)
+  const alamat = cleanText(formData.alamat, 255)
   const sumber_lead = formData.sumber_lead || 'WhatsApp'
   const status_customer = formData.status_customer || 'New'
   if (!nama_customer) return { success: false, message: 'Nama customer wajib diisi' }
@@ -79,10 +79,10 @@ export async function updateMarketingCustomer(
 ) {
   const marketingId = await requireMarketingId()
 
-  const nama_customer = cleanText(formData.nama_customer, 255)
-  const nomor_telepon = cleanText(formData.nomor_telepon, 30)
-  const email = cleanText(formData.email, 255)
-  const alamat = cleanText(formData.alamat, 500)
+  const nama_customer = cleanText(formData.nama_customer, 100)
+  const nomor_telepon = cleanText(formData.nomor_telepon, 20)
+  const email = cleanText(formData.email, 100)
+  const alamat = cleanText(formData.alamat, 255)
   const sumber_lead = formData.sumber_lead || 'WhatsApp'
   const status_customer = formData.status_customer || 'New'
   if (!nama_customer) return { success: false, message: 'Nama customer wajib diisi' }
