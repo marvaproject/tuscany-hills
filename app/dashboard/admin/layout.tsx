@@ -5,8 +5,17 @@ import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { AppSidebar } from '@/components/layout/app-sidebar'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
+import type { Metadata } from 'next'
 
 export const instant = false
+
+export const metadata: Metadata = {
+  title: {
+    template: '%s | Tuscany Hills Admin',
+    default: 'Dashboard Admin',
+  },
+  description: 'Panel administrasi Tuscany Hills',
+}
 
 export default async function AdminDashboardLayout({
   children,

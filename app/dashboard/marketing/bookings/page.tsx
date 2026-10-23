@@ -5,6 +5,8 @@ import { Main } from '@/components/layout/main';
 import { BookingsClient } from './bookings-client';
 import { getMarketingBookings, getMarketingBookingFormOptions } from './queries';
 
+import type { Metadata } from "next"
+
 export const instant = false;
 
 interface MarketingBookingsPageProps {

@@ -3,7 +3,13 @@ import { Main } from '@/components/layout/main'
 import sql from '@/lib/db'
 import { HistoryClient, type HistoryRow } from './history-client'
 
+import type { Metadata } from "next"
+
 export const instant = false
+
+export const metadata: Metadata = {
+  title: "History",
+}
 
 export default async function AdminHistoryPage() {
   const [rows, marketings] = await Promise.all([

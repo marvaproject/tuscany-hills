@@ -3,7 +3,13 @@ import { Main } from '@/components/layout/main'
 import { getMarketingsWithStats } from './queries'
 import { MarketingsClient } from './marketings-client'
 
+import type { Metadata } from "next"
+
 export const instant = false
+
+export const metadata: Metadata = {
+  title: "Marketing",
+}
 
 export default async function MarketingsPage() {
   const marketings = await getMarketingsWithStats()

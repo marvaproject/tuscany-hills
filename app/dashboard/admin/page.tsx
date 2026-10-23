@@ -5,7 +5,13 @@ import { BentoContentSkeleton } from '@/components/layout/page-loading'
 import { getDashboardStats } from './queries'
 import { DashboardClient } from './dashboard-client'
 
+import type { Metadata } from "next"
+
 export const instant = false
+
+export const metadata: Metadata = {
+  title: "Dashboard Admin",
+}
 
 // Fetched in a child so the page title streams in immediately and only the
 // content grid falls back to the bento skeleton.

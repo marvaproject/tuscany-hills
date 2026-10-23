@@ -6,6 +6,8 @@ import { FollowUpsClient, FollowUpRow } from './follow-ups-client';
 import { getFollowUpHistory } from './queries';
 import sql from '@/lib/db';
 
+import type { Metadata } from "next"
+
 export const instant = false;
 
 interface MarketingFollowUpsPageProps {

@@ -3,7 +3,13 @@ import { Main } from '@/components/layout/main'
 import { getBookings, getBookingFormOptions } from './queries'
 import { BookingsClient } from './bookings-client'
 
+import type { Metadata } from "next"
+
 export const instant = false
+
+export const metadata: Metadata = {
+  title: "Booking",
+}
 
 export default async function BookingsPage() {
   const [bookings, { customers, units }] = await Promise.all([

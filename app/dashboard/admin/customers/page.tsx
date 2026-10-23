@@ -2,8 +2,13 @@ import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { getCustomers, getMarketings } from './queries'
 import { CustomersClient } from './customers-client'
+import type { Metadata } from 'next'
 
 export const instant = false
+
+export const metadata: Metadata = {
+  title: 'Daftar Customer',
+}
 
 export default async function CustomersPage() {
   const [customers, marketings] = await Promise.all([

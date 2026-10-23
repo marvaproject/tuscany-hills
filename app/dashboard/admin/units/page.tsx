@@ -3,7 +3,13 @@ import { Main } from '@/components/layout/main'
 import { getPropertyUnits } from './queries'
 import { UnitsClient } from './units-client'
 
+import type { Metadata } from "next"
+
 export const instant = false
+
+export const metadata: Metadata = {
+  title: "Unit Property",
+}
 
 export default async function UnitsPage() {
   const units = await getPropertyUnits()

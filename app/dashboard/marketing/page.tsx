@@ -7,6 +7,8 @@ import { BentoContentSkeleton } from '@/components/layout/page-loading';
 import { MarketingDashboardClient } from './marketing-dashboard-client';
 import { getMarketingDashboardData } from './queries';
 
+import type { Metadata } from "next"
+
 export const instant = false;
 
 // Session + stats fetched in a child so the page shell (header/title) streams

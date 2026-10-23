@@ -5,8 +5,17 @@ import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { AppSidebar } from '@/components/layout/app-sidebar'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
+import type { Metadata } from 'next'
 
 export const instant = false
+
+export const metadata: Metadata = {
+  title: {
+    template: '%s | Tuscany Hills Marketing',
+    default: 'Dashboard Marketing',
+  },
+  description: 'Panel marketing Tuscany Hills',
+}
 
 export default async function MarketingDashboardLayout({
   children,
