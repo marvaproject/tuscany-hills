@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useState, useTransition, useEffect } from 'react'
 import {
   Dialog,
   DialogContent,
@@ -44,6 +44,11 @@ export function CustomerDialog({
   const [selectedMarketingId, setSelectedMarketingId] = useState<string>(
     customer?.marketing_id ? String(customer?.marketing_id) : 'unassigned'
   )
+
+  // Sync when customer prop changes (dialog reuses same instance)
+  useEffect(() => {
+    setSelectedMarketingId(customer?.marketing_id ? String(customer?.marketing_id) : 'unassigned')
+  }, [customer?.marketing_id])
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
