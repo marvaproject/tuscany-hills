@@ -48,3 +48,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# playwright-mcp
+/.playwright-mcp/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
