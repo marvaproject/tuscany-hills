@@ -35,6 +35,7 @@ export function NavUser({ user }: NavUserProps) {
         <SidebarMenuItem>
           <DropdownMenu>
             <DropdownMenuTrigger
+              nativeButton={false}
               render={
                 <div className='flex items-center gap-3 px-2 py-1.5 w-full text-left rounded-md hover:bg-sidebar-accent data-[active]:bg-sidebar-accent transition-colors cursor-pointer'>
                   <div className='flex flex-col items-start'>
