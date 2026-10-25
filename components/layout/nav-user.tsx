@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { ChevronsUpDown, KeyRound, LogOut } from 'lucide-react'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,15 +30,6 @@ export function NavUser({ user }: NavUserProps) {
   const [openSignOut, setOpenSignOut] = useState(false)
   const [openChangePassword, setOpenChangePassword] = useState(false)
 
-  const initials = user.name
-    ? user.name
-        .split(' ')
-        .map((n) => n[0])
-        .slice(0, 2)
-        .join('')
-        .toUpperCase()
-    : 'U'
-
   return (
     <>
       <SidebarMenu>
@@ -49,70 +39,52 @@ export function NavUser({ user }: NavUserProps) {
               render={
                 <SidebarMenuButton
                   size='lg'
-                  className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
+                  className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground justify-start gap-3 px-2'
                 >
-                  <Avatar className='h-8 w-8 rounded-lg'>
-                    <AvatarImage src={user.avatar} alt={user.name} />
-                    <AvatarFallback className='rounded-lg font-medium'>
-                      {initials}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className='grid flex-1 text-start text-sm leading-tight'>
-                    <span className='truncate font-semibold'>{user.name}</span>
-                    <span className='truncate text-xs text-muted-foreground'>
-                      {user.email}
-                    </span>
+                  <div className='flex flex-col items-start'>
+                    <span className='font-medium text-foreground truncate'>{user.name}</span>
+                    <span className='text-xs text-muted-foreground truncate'>{user.email}</span>
                   </div>
-                  <ChevronsUpDown className='ms-auto size-4 text-muted-foreground' />
+                  <ChevronsUpDown className='size-4 ml-auto' />
                 </SidebarMenuButton>
               }
             />
-            <DropdownMenuContent
-              className='w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg'
-              side={isMobile ? 'bottom' : 'right'}
-              align='end'
-              sideOffset={4}
-            >
-              <DropdownMenuGroup>
-                <DropdownMenuLabel className='p-0 font-normal'>
-                <div className='flex items-center gap-2 px-1 py-1.5 text-start text-sm'>
-                  <Avatar className='h-8 w-8 rounded-lg'>
-                    <AvatarImage src={user.avatar} alt={user.name} />
-                    <AvatarFallback className='rounded-lg font-medium'>
-                      {initials}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className='grid flex-1 text-start text-sm leading-tight'>
-                    <span className='truncate font-semibold'>{user.name}</span>
-                    <span className='truncate text-xs text-muted-foreground'>
-                      {user.email}
-                    </span>
-                  </div>
-                </div>
+            <DropdownMenuContent align='end' sideOffset={4} className='w-56'>
+              <DropdownMenuLabel className='px-2 py-1 font-medium'>
+                {user.name}
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => setOpenChangePassword(true)}>
-                <KeyRound />
-                Ganti Password
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                variant='destructive'
-                onClick={() => setOpenSignOut(true)}
-              >
-                <LogOut />
-                Sign out
-              </DropdownMenuItem>
+              <DropdownMenuGroup>
+                <DropdownMenuItem
+                  onClick={() => {
+                    setOpenChangePassword(true)
+                    setOpenSignOut(false)
+                  }}
+                >
+                  <KeyRound className='size-4 mr-2' />
+                  Ganti Password
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <DropdownMenuItem
+                  variant='destructive'
+                  className='text-destructive focus:text-destructive'
+                  onClick={() => {
+                    setOpenSignOut(true)
+                    setOpenChangePassword(false)
+                  }}
+                >
+                  <LogOut className='size-4 mr-2' />
+                  Keluar
+                </DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
         </SidebarMenuItem>
       </SidebarMenu>
-
       <SignOutDialog open={openSignOut} onOpenChange={setOpenSignOut} />
-      <ChangePasswordDialog
-        open={openChangePassword}
-        onOpenChange={setOpenChangePassword}
-      />
+      <ChangePasswordDialog open={openChangePassword} onOpenChange={setOpenChangePassword} />
     </>
   )
 }
