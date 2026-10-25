@@ -326,7 +326,7 @@ export function DashboardClient({ stats }: DashboardClientProps) {
               </p>
             </div>
             <Link
-              href='/dashboard/admin/bookings'
+              href='/admin/bookings'
               className='inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors'
             >
               Lihat Semua

@@ -8,8 +8,8 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
 function dashboardByRole(role?: string | null) {
-  if (role === 'admin') return '/dashboard/admin'
-  return '/dashboard/marketing'
+  if (role === 'admin') return '/admin'
+  return '/marketing'
 }
 
 export default function LoginForm() {

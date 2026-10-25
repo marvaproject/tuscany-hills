@@ -284,7 +284,7 @@ export function MarketingDashboardClient({ stats }: MarketingDashboardClientProp
               <p className='text-xs text-muted-foreground mt-1.5'>Customer tanpa follow-up 7 hari terakhir</p>
             </div>
             <Link
-              href='/dashboard/marketing/customers'
+              href='/marketing/customers'
               className='inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors'
             >
               Lihat Semua
@@ -383,7 +383,7 @@ export function MarketingDashboardClient({ stats }: MarketingDashboardClientProp
               <p className='text-xs text-muted-foreground mt-1.5'>Booking aktif saat ini</p>
             </div>
             <Link
-              href='/dashboard/marketing/bookings'
+              href='/marketing/bookings'
               className='inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors'
             >
               Lihat Semua
