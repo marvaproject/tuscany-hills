@@ -7,7 +7,6 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
@@ -47,9 +46,9 @@ export function NavUser({ user }: NavUserProps) {
               }
             />
             <DropdownMenuContent align='end' sideOffset={4} className='w-56'>
-              <DropdownMenuLabel className='px-2 py-1 font-medium'>
+              <div className='px-2 py-1.5 font-medium text-foreground'>
                 {user.name}
-              </DropdownMenuLabel>
+              </div>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
                 <DropdownMenuItem
