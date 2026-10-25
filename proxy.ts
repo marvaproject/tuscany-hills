@@ -9,9 +9,9 @@ export default auth((req) => {
     if (!session) return NextResponse.redirect(new URL('/login', req.url));
     const role = session.user.role;
     if (role === 'admin')
-      return NextResponse.redirect(new URL('/dashboard/admin', req.url));
+      return NextResponse.redirect(new URL('/admin', req.url));
     if (role === 'marketing')
-      return NextResponse.redirect(new URL('/dashboard/marketing', req.url));
+      return NextResponse.redirect(new URL('/marketing', req.url));
     return NextResponse.redirect(new URL('/login', req.url));
   }
 
@@ -23,18 +23,18 @@ export default auth((req) => {
   if (pathname === '/login') {
     const role = session.user.role;
     if (role === 'admin')
-      return NextResponse.redirect(new URL('/dashboard/admin', req.url));
+      return NextResponse.redirect(new URL('/admin', req.url));
     if (role === 'marketing')
-      return NextResponse.redirect(new URL('/dashboard/marketing', req.url));
+      return NextResponse.redirect(new URL('/marketing', req.url));
     return NextResponse.redirect(new URL('/', req.url));
   }
 
-  if (pathname.startsWith('/dashboard/admin') && session.user.role !== 'admin') {
+  if (pathname.startsWith('/admin') && session.user.role !== 'admin') {
     return NextResponse.redirect(new URL('/', req.url));
   }
 
   if (
-    pathname.startsWith('/dashboard/marketing') &&
+    pathname.startsWith('/marketing') &&
     session.user.role !== 'marketing'
   ) {
     return NextResponse.redirect(new URL('/', req.url));
@@ -44,5 +44,5 @@ export default auth((req) => {
 });
 
 export const config = {
-  matcher: ['/', '/dashboard/:path*', '/login'],
+  matcher: ['/', '/admin/:path*', '/marketing/:path*', '/login'],
 };
