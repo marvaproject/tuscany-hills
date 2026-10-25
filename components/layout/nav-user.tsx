@@ -13,7 +13,6 @@ import {
 } from '@/components/ui/dropdown-menu'
 import {
   SidebarMenu,
-  SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar'
@@ -37,16 +36,13 @@ export function NavUser({ user }: NavUserProps) {
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
-                <SidebarMenuButton
-                  size='lg'
-                  className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground justify-start gap-3 px-2'
-                >
+                <div className='flex items-center gap-3 px-2 py-1.5 w-full text-left rounded-md hover:bg-sidebar-accent data-[active]:bg-sidebar-accent transition-colors cursor-pointer'>
                   <div className='flex flex-col items-start'>
                     <span className='font-medium text-foreground truncate'>{user.name}</span>
                     <span className='text-xs text-muted-foreground truncate'>{user.email}</span>
                   </div>
-                  <ChevronsUpDown className='size-4 ml-auto' />
-                </SidebarMenuButton>
+                  <ChevronsUpDown className='size-4 ml-auto text-muted-foreground' />
+                </div>
               }
             />
             <DropdownMenuContent align='end' sideOffset={4} className='w-56'>
