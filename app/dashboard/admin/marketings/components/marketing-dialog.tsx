@@ -77,6 +77,14 @@ export function MarketingDialog({
                 defaultValue={marketing?.nama_marketing || ''}
                 required
                 placeholder='Contoh: Roby Kusuma'
+                onInput={(e: React.FormEvent<HTMLInputElement>) => {
+                  const target = e.target as HTMLInputElement;
+                  const pos = target.selectionStart ?? target.value.length;
+                  target.value = target.value
+                    .toLowerCase()
+                    .replace(/\b\p{L}/gu, (c) => c.toUpperCase());
+                  target.setSelectionRange(pos, pos);
+                }}
               />
             </div>
 

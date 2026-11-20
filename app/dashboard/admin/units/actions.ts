@@ -12,9 +12,6 @@ import {
 } from '@/lib/validation'
 import { requireAdmin } from '@/lib/auth-helpers'
 
-// Advisory lock serializing code generation for the property_unit table
-const UNIT_CODE_LOCK = 7000000002
-
 export async function createPropertyUnit(formData: {
   nomor_unit: string
   tipe_unit: string
@@ -38,43 +35,36 @@ export async function createPropertyUnit(formData: {
   if (!isPositiveNumber(formData.harga_unit)) return { success: false, message: 'Harga unit harus lebih dari 0' }
   if (!inList(status_unit, UNIT_STATUSES)) return { success: false, message: 'Status unit tidak dikenal' }
 
-  // ponytail: advisory lock serializes code-gen per table; if code collisions must be impossible even under manual DB edits, add a UNIQUE constraint on the code column instead.
-  await sql.begin(async (tx) => {
-    await tx`SELECT pg_advisory_xact_lock(${UNIT_CODE_LOCK})`
-    const countRes = await tx`SELECT COUNT(*)::int AS cnt FROM property_unit;`
-    const nextNum = (countRes[0]?.cnt || 0) + 1
-    const unit_code = `UNT${String(nextNum).padStart(4, '0')}`
+  const seqRes = await sql`SELECT nextval('property_unit_code_seq') AS code_num`
+  const unit_code = `UNT${String(seqRes[0].code_num).padStart(4, '0')}`
 
-    await tx`
-      INSERT INTO property_unit (
-        unit_code,
-        nomor_unit,
-        tipe_unit,
-        alamat_unit,
-        luas_tanah,
-        luas_bangunan,
-        harga_unit,
-        status_unit,
-        deskripsi,
-        created_at,
-        updated_at
-      ) VALUES (
-        ${unit_code},
-        ${nomor_unit},
-        ${tipe_unit},
-        ${alamat_unit || 'Cimenyan, Bandung'},
-        ${formData.luas_tanah},
-        ${formData.luas_bangunan},
-        ${formData.harga_unit},
-        ${status_unit},
-        ${deskripsi || null},
-        NOW(),
-        NOW()
-      );
-    `
-
-    return { unit_code }
-  })
+  await sql`
+    INSERT INTO property_unit (
+      unit_code,
+      nomor_unit,
+      tipe_unit,
+      alamat_unit,
+      luas_tanah,
+      luas_bangunan,
+      harga_unit,
+      status_unit,
+      deskripsi,
+      created_at,
+      updated_at
+    ) VALUES (
+      ${unit_code},
+      ${nomor_unit},
+      ${tipe_unit},
+      ${alamat_unit || 'Cimenyan, Bandung'},
+      ${formData.luas_tanah},
+      ${formData.luas_bangunan},
+      ${formData.harga_unit},
+      ${status_unit},
+      ${deskripsi || null},
+      NOW(),
+      NOW()
+    );
+  `
 
   revalidatePath('/dashboard/admin/units')
   return { success: true }

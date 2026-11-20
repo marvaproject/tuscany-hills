@@ -37,9 +37,8 @@ export async function createMarketingCustomer(
   if (!inList(sumber_lead, SOURCE_LEADS)) return { success: false, message: 'Sumber lead tidak dikenal' }
   if (!inList(status_customer, CUSTOMER_STATUSES)) return { success: false, message: 'Status customer tidak dikenal' }
 
-  const countRes = await sql`SELECT COUNT(*)::int AS cnt FROM customer;`
-  const nextNum = (countRes[0]?.cnt || 0) + 1
-  const customer_code = `CUS${String(nextNum).padStart(4, '0')}`
+  const seqRes = await sql`SELECT nextval('customer_code_seq') AS code_num`
+  const customer_code = `CUS${String(seqRes[0].code_num).padStart(4, '0')}`
 
   await sql`
     INSERT INTO customer (

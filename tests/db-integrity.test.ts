@@ -1,8 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import postgres from 'postgres'
 
-const BOOKING_CODE_LOCK = 7000000004
-
 // Every test rolls back. Nothing in this file ever COMMITs the live dev DB.
 let sql: postgres.Sql
 let clientA: postgres.Sql
@@ -24,55 +22,32 @@ afterAll(async () => {
 })
 
 async function runCodeGen(c: postgres.Sql): Promise<string> {
-  // ponytail: BEGIN/advisory-lock/count/ROLLBACK mirrors
-  // app/dashboard/admin/bookings/actions.ts; raw BEGIN/ROLLBACK (never COMMIT)
-  // keeps the test read-only. Under Postgres MVCC, a rolled-back tx cannot see
-  // another uncommitted tx, so identical read-only snapshots return identical
-  // codes — that is the repro of the pre-fix race.
-  await c.unsafe('BEGIN')
-  try {
-    await c.unsafe('SELECT pg_advisory_xact_lock(7000000004)')
-    const res = await c.unsafe('SELECT COUNT(*)::int AS cnt FROM booking')
-    const nextNum = (res[0]?.cnt || 0) + 1
-    return `BKG${String(nextNum).padStart(4, '0')}`
-  } finally {
-    await c.unsafe('ROLLBACK')
-  }
+  // Uses nextval() directly — atomic under concurrency, no lock needed.
+  const res = await c.unsafe("SELECT nextval('booking_code_seq') AS code_num")
+  return `BKG${String(res[0].code_num).padStart(4, '0')}`
 }
 
 describe('live DB integrity (all mutations rolled back)', () => {
-  it('booking code generation: unserialized generation collides, advisory lock serializes', async () => {
-    // 1) Race repro: two concurrent unserialized readers read the same
-    //    committed snapshot and would generate the SAME code.
+  it('booking code generation: sequence returns unique codes under concurrency', async () => {
+    // 1) Concurrency: two concurrent nextval() calls return DIFFERENT codes.
     const [codeA, codeB] = await Promise.all([
       runCodeGen(clientA),
       runCodeGen(clientB),
     ])
     expect(codeA).toMatch(/^BKG\d{4}$/)
-    expect(codeB).toBe(codeA) // both read the same committed count -> collision
+    expect(codeB).toMatch(/^BKG\d{4}$/)
+    expect(codeA).not.toBe(codeB) // sequence is atomic, no collisions
 
-    // 2) Advisory-lock mutual exclusion: while one session holds the xact
-    //    lock, a second session's lock call blocks until the first releases.
-    const start = Date.now()
-    const holdAndRelease = (async () => {
-      await clientA.unsafe('BEGIN')
-      await clientA.unsafe(`SELECT pg_advisory_xact_lock(${BOOKING_CODE_LOCK})`)
-      const heldAt = Date.now() - start
-      await new Promise((r) => setTimeout(r, 500))
-      await clientA.unsafe('ROLLBACK')
-      return heldAt
-    })()
-    const wait = (async () => {
-      await new Promise((r) => setTimeout(r, 100)) // let A acquire the lock first
-      await clientB.unsafe('BEGIN')
-      await clientB.unsafe(`SELECT pg_advisory_xact_lock(${BOOKING_CODE_LOCK})`)
-      const acquiredAt = Date.now() - start
-      await clientB.unsafe('ROLLBACK')
-      return acquiredAt
-    })()
-    const [aHeldAt, bAcquiredAt] = await Promise.all([holdAndRelease, wait])
-    // Session B could not acquire the lock while A held it.
-    expect(bAcquiredAt).toBeGreaterThanOrEqual(aHeldAt + 300)
+    // 2) Gap-proof invariant: nextval() is always strictly ahead of the
+    //    highest existing code, so deleted rows never cause collisions.
+    const [seqVal] = await sql`SELECT nextval('booking_code_seq') AS code_num`
+    const [maxCode] = await sql`
+      SELECT MAX(SUBSTRING(booking_code FROM 4)::int) AS max_num
+      FROM booking
+    `
+    const nextSequence = Number(seqVal.code_num)
+    const maxExisting = maxCode.max_num ? Number(maxCode.max_num) : 0
+    expect(nextSequence).toBeGreaterThan(maxExisting)
   })
 
   it('multi-write booking transaction rolls back atomically on failure', async () => {

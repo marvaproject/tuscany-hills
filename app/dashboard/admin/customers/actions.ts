@@ -12,9 +12,6 @@ import {
 } from '@/lib/validation'
 import { requireAdmin } from '@/lib/auth-helpers'
 
-// Advisory lock serializing code generation for the customer table
-const CUSTOMER_CODE_LOCK = 7000000001
-
 export async function createCustomer(formData: {
   nama_customer: string
   nomor_telepon: string
@@ -38,43 +35,36 @@ export async function createCustomer(formData: {
   if (!inList(sumber_lead, SOURCE_LEADS)) return { success: false, message: 'Sumber lead tidak dikenal' }
   if (!inList(status_customer, CUSTOMER_STATUSES)) return { success: false, message: 'Status customer tidak dikenal' }
 
-  // ponytail: advisory lock serializes code-gen per table; if code collisions must be impossible even under manual DB edits, add a UNIQUE constraint on the code column instead.
-  await sql.begin(async (tx) => {
-    await tx`SELECT pg_advisory_xact_lock(${CUSTOMER_CODE_LOCK})`
-    const countRes = await tx`SELECT COUNT(*)::int AS cnt FROM customer;`
-    const nextNum = (countRes[0]?.cnt || 0) + 1
-    const customer_code = `CUS${String(nextNum).padStart(4, '0')}`
+  const seqRes = await sql`SELECT nextval('customer_code_seq') AS code_num`
+  const customer_code = `CUS${String(seqRes[0].code_num).padStart(4, '0')}`
 
-    await tx`
-      INSERT INTO customer (
-        customer_code,
-        nama_customer,
-        nomor_telepon,
-        email,
-        alamat,
-        sumber_lead,
-        tanggal_lead_masuk,
-        status_customer,
-        marketing_id,
-        created_at,
-        updated_at
-      ) VALUES (
-        ${customer_code},
-        ${nama_customer},
-        ${nomor_telepon},
-        ${email || null},
-        ${alamat || null},
-        ${sumber_lead},
-        CURRENT_DATE,
-        ${status_customer},
-        ${marketing_id || null},
-        NOW(),
-        NOW()
-      );
-    `
-
-    return { customer_code }
-  })
+  await sql`
+    INSERT INTO customer (
+      customer_code,
+      nama_customer,
+      nomor_telepon,
+      email,
+      alamat,
+      sumber_lead,
+      tanggal_lead_masuk,
+      status_customer,
+      marketing_id,
+      created_at,
+      updated_at
+    ) VALUES (
+      ${customer_code},
+      ${nama_customer},
+      ${nomor_telepon},
+      ${email || null},
+      ${alamat || null},
+      ${sumber_lead},
+      CURRENT_DATE,
+      ${status_customer},
+      ${marketing_id || null},
+      NOW(),
+      NOW()
+    );
+  `
 
   revalidatePath('/dashboard/admin/customers')
   return { success: true }
@@ -135,12 +125,15 @@ export async function deleteCustomer(id: number) {
 
 export async function assignMarketing(customerId: number, marketingId: number | null) {
   await requireAdmin();
-  if (!isId(customerId) || (marketingId !== null && !isId(marketingId))) return { success: false, message: 'ID tidak valid' }
+  if (!isId(customerId)) return { success: false, message: 'Customer ID tidak valid' }
+  if (marketingId !== null && !isId(marketingId)) return { success: false, message: 'Marketing ID tidak valid' }
+
   await sql`
     UPDATE customer
     SET marketing_id = ${marketingId}, updated_at = NOW()
     WHERE id = ${customerId};
   `
+
   revalidatePath('/dashboard/admin/customers')
   return { success: true }
 }

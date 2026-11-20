@@ -36,9 +36,8 @@ export async function createFollowUp(formData: {
   if (status_minat && !inList(status_minat, FOLLOW_UP_INTEREST)) return { success: false, message: 'Status minat tidak dikenal' }
   if (!isValidDate(tanggal_follow_up)) return { success: false, message: 'Tanggal tidak valid' }
 
-  const countRes = await sql`SELECT COUNT(*)::int AS cnt FROM follow_up;`
-  const nextNum = (countRes[0]?.cnt || 0) + 1
-  const follow_up_code = `FUP${String(nextNum).padStart(4, '0')}`
+  const seqRes = await sql`SELECT nextval('follow_up_code_seq') AS code_num`
+  const follow_up_code = `FUP${String(seqRes[0].code_num).padStart(4, '0')}`
 
   await sql`
     INSERT INTO follow_up (

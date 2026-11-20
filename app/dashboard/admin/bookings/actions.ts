@@ -11,9 +11,6 @@ import {
 } from '@/lib/validation'
 import { requireAdmin } from '@/lib/auth-helpers'
 
-// Advisory lock serializing code generation for the booking table
-const BOOKING_CODE_LOCK = 7000000004
-
 export async function createBooking(formData: {
   customer_id: number
   unit_id: number
@@ -26,13 +23,10 @@ export async function createBooking(formData: {
   if (!isValidDate(tanggal_booking)) return { success: false, message: 'Tanggal tidak valid' }
   if (!inList(status_booking, BOOKING_STATUSES)) return { success: false, message: 'Status booking tidak dikenal' }
 
-  // ponytail: advisory lock serializes code-gen per table; if code collisions must be impossible even under manual DB edits, add a UNIQUE constraint on the code column instead.
-  await sql.begin(async (tx) => {
-    await tx`SELECT pg_advisory_xact_lock(${BOOKING_CODE_LOCK})`
-    const countRes = await tx`SELECT COUNT(*)::int AS cnt FROM booking;`
-    const nextNum = (countRes[0]?.cnt || 0) + 1
-    const booking_code = `BKG${String(nextNum).padStart(4, '0')}`
+  const seqRes = await sql`SELECT nextval('booking_code_seq') AS code_num`
+  const booking_code = `BKG${String(seqRes[0].code_num).padStart(4, '0')}`
 
+  await sql.begin(async (tx) => {
     await tx`
       INSERT INTO booking (
         booking_code,
@@ -85,7 +79,7 @@ export async function cancelBooking(id: number, alasan: string) {
   await sql.begin(async (tx) => {
     await tx`
       UPDATE booking
-      SET 
+      SET
         status_booking = 'Cancelled',
         tanggal_pembatalan = CURRENT_DATE,
         alasan_pembatalan = ${alasan_pembatalan},
@@ -115,7 +109,7 @@ export async function completeBooking(id: number) {
   await sql.begin(async (tx) => {
     await tx`
       UPDATE booking
-      SET 
+      SET
         status_booking = 'Completed',
         updated_at = NOW()
       WHERE id = ${id};
