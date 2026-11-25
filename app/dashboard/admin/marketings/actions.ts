@@ -130,11 +130,34 @@ export async function deleteMarketing(id: number) {
   await requireAdmin();
   if (!isId(id)) return { success: false, message: 'ID tidak valid' }
 
-  await sql.begin(async (tx) => {
-    await tx`DELETE FROM users WHERE marketing_id = ${id};`
-    await tx`DELETE FROM marketing WHERE id = ${id};`
-  })
+  try {
+    await sql.begin(async (tx) => {
+      // 1. Lepas customer yang ditangani (jadikan Unassigned) agar data customer tetap utuh
+      await tx`UPDATE customer SET marketing_id = NULL, updated_at = NOW() WHERE marketing_id = ${id};`
 
-  revalidatePath('/dashboard/admin/marketings')
-  return { success: true, message: 'Marketing berhasil dihapus' }
+      // 2. Hapus follow_up milik marketing ini terlebih dahulu jika schema DB menetapkan foreign key restrict
+      // atau set marketing_id = NULL jika schema mengizinkan NULL
+      await tx`
+        DO $$
+        BEGIN
+          UPDATE follow_up SET marketing_id = NULL, updated_at = NOW() WHERE marketing_id = ${id};
+        EXCEPTION WHEN not_null_violation THEN
+          DELETE FROM follow_up WHERE marketing_id = ${id};
+        END $$;
+      `
+
+      // 3. Hapus akun login di tabel users
+      await tx`DELETE FROM users WHERE marketing_id = ${id};`
+
+      // 4. Hapus marketing
+      await tx`DELETE FROM marketing WHERE id = ${id};`
+    })
+
+    revalidatePath('/dashboard/admin/marketings')
+    revalidatePath('/dashboard/admin/customers')
+    return { success: true, message: 'Marketing berhasil dihapus' }
+  } catch (err: unknown) {
+    const errorMsg = err instanceof Error ? err.message : 'Terjadi kesalahan saat menghapus marketing'
+    return { success: false, message: errorMsg }
+  }
 }

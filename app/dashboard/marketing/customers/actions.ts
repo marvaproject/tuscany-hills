@@ -68,7 +68,7 @@ export async function createMarketingCustomer(
     );
   `
 
-  revalidatePath('/marketing/customers')
+  revalidatePath('/dashboard/marketing/customers')
   return { success: true }
 }
 
@@ -107,7 +107,7 @@ export async function updateMarketingCustomer(
     return { success: false, message: 'Customer tidak ditemukan atau bukan milik Anda' }
   }
 
-  revalidatePath('/marketing/customers')
+  revalidatePath('/dashboard/marketing/customers')
   return { success: true }
 }
 
@@ -123,6 +123,6 @@ export async function deleteMarketingCustomer(id: number) {
     return { success: false, message: 'Customer tidak ditemukan atau bukan milik Anda' }
   }
 
-  revalidatePath('/marketing/customers')
+  revalidatePath('/dashboard/marketing/customers')
   return { success: true }
 }

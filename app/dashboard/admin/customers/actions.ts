@@ -118,9 +118,32 @@ export async function updateCustomer(
 export async function deleteCustomer(id: number) {
   await requireAdmin();
   if (!isId(id)) return { success: false, message: 'ID tidak valid' }
-  await sql`DELETE FROM customer WHERE id = ${id};`
-  revalidatePath('/dashboard/admin/customers')
-  return { success: true }
+
+  try {
+    const activeBooking = await sql`
+      SELECT id FROM booking
+      WHERE customer_id = ${id} AND status_booking = 'Active'
+      LIMIT 1
+    `
+    if (activeBooking.length > 0) {
+      return { success: false, message: 'Tidak dapat menghapus customer yang memiliki booking aktif. Batalkan booking terlebih dahulu.' }
+    }
+
+    await sql.begin(async (tx) => {
+      // Hapus follow-up customer
+      await tx`DELETE FROM follow_up WHERE customer_id = ${id};`
+      // Hapus riwayat booking non-aktif
+      await tx`DELETE FROM booking WHERE customer_id = ${id};`
+      // Hapus customer
+      await tx`DELETE FROM customer WHERE id = ${id};`
+    })
+
+    revalidatePath('/dashboard/admin/customers')
+    return { success: true }
+  } catch (err: unknown) {
+    const errorMsg = err instanceof Error ? err.message : 'Gagal menghapus customer'
+    return { success: false, message: errorMsg }
+  }
 }
 
 export async function assignMarketing(customerId: number, marketingId: number | null) {

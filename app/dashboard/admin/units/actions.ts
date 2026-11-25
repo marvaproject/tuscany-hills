@@ -119,7 +119,30 @@ export async function updatePropertyUnit(
 export async function deletePropertyUnit(id: number) {
   await requireAdmin();
   if (!isId(id)) return { success: false, message: 'ID tidak valid' }
-  await sql`DELETE FROM property_unit WHERE id = ${id};`
-  revalidatePath('/dashboard/admin/units')
-  return { success: true }
+
+  try {
+    const activeBooking = await sql`
+      SELECT id FROM booking
+      WHERE unit_id = ${id} AND status_booking = 'Active'
+      LIMIT 1
+    `
+    if (activeBooking.length > 0) {
+      return { success: false, message: 'Tidak dapat menghapus unit yang sedang dalam status booking aktif' }
+    }
+
+    await sql.begin(async (tx) => {
+      // Lepas referensi di follow_up jika ada
+      await tx`UPDATE follow_up SET unit_id = NULL WHERE unit_id = ${id};`
+      // Hapus riwayat booking unit
+      await tx`DELETE FROM booking WHERE unit_id = ${id};`
+      // Hapus unit
+      await tx`DELETE FROM property_unit WHERE id = ${id};`
+    })
+
+    revalidatePath('/dashboard/admin/units')
+    return { success: true }
+  } catch (err: unknown) {
+    const errorMsg = err instanceof Error ? err.message : 'Gagal menghapus unit properti'
+    return { success: false, message: errorMsg }
+  }
 }
