@@ -12,6 +12,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { toast } from 'sonner'
 import { Marketing } from '../types'
 import { createMarketing, updateMarketing } from '../actions'
 
@@ -38,18 +39,33 @@ export function MarketingDialog({
       nama_marketing: form.get('nama_marketing') as string,
       nomor_telepon: form.get('nomor_telepon') as string,
       email: form.get('email') as string,
+      password: (form.get('password') as string) || undefined,
     }
 
     startTransition(async () => {
       setFormError(null)
       const res = (isEdit && marketing
         ? await updateMarketing(marketing.id, payload)
-        : await createMarketing(payload)) as { success?: boolean; message?: string }
+        : await createMarketing(payload)) as {
+          success?: boolean
+          message?: string
+          credentials?: { email: string; password?: string }
+        }
+
       if (!res?.success) {
         setFormError(res?.message ?? 'Terjadi kesalahan, coba lagi')
         return
       }
+
       onOpenChange(false)
+      if (isEdit) {
+        toast.success('Data marketing berhasil diperbarui')
+      } else {
+        toast.success('Akun marketing berhasil dibuat!', {
+          description: `Email: ${res.credentials?.email} | Password: ${res.credentials?.password}`,
+          duration: 8000,
+        })
+      }
     })
   }
 
@@ -115,15 +131,29 @@ export function MarketingDialog({
                   type='email'
                   defaultValue={marketing?.email || ''}
                   required
-                  placeholder='nama@tuscanyhills.id'
+                  placeholder='roby@example.com'
                 />
               </div>
             </div>
 
+            {!isEdit && (
+              <div className='grid gap-1.5'>
+                <Label htmlFor='password'>Password Akun</Label>
+                <Input
+                  id='password'
+                  name='password'
+                  type='password'
+                  placeholder='Default: password123'
+                />
+                <p className='text-xs text-muted-foreground'>
+                  Kosongkan jika ingin menggunakan password default (password123)
+                </p>
+              </div>
+            )}
           </div>
 
           {formError && (
-            <p role='alert' className='text-sm text-destructive'>{formError}</p>
+            <p role='alert' className='text-sm text-destructive mb-3'>{formError}</p>
           )}
 
           <DialogFooter>

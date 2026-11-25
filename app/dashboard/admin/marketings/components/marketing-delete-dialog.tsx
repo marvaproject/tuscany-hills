@@ -11,6 +11,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
+import { toast } from 'sonner'
 import { Marketing } from '../types'
 import { deleteMarketing } from '../actions'
 
@@ -38,6 +39,7 @@ export function MarketingDeleteDialog({
         return
       }
       onOpenChange(false)
+      toast.success('Marketing berhasil dihapus')
     })
   }
 
