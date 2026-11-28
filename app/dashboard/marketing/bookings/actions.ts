@@ -73,7 +73,7 @@ export async function createMarketingBooking(formData: {
       `;
     });
 
-    revalidatePath('/dashboard/marketing/bookings');
+    revalidatePath('/marketing/bookings');
     return { success: true, booking_code };
   } catch (e: unknown) {
     const message = e instanceof Error ? e.message : 'Gagal membuat booking';
@@ -119,8 +119,8 @@ export async function cancelMarketingBooking(id: number, alasan: string) {
       `;
     });
 
-    revalidatePath('/dashboard/marketing/bookings');
-    revalidatePath('/dashboard/marketing/customers');
+    revalidatePath('/marketing/bookings');
+    revalidatePath('/marketing/customers');
     return { success: true };
   } catch (e: unknown) {
     const message = e instanceof Error ? e.message : 'Gagal membatalkan booking';

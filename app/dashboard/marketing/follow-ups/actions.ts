@@ -63,6 +63,6 @@ export async function createFollowUp(formData: {
     );
   `
 
-  revalidatePath('/dashboard/marketing/follow-ups')
+  revalidatePath('/marketing/follow-ups')
   return { success: true }
 }
