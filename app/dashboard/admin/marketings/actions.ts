@@ -21,7 +21,7 @@ export async function createMarketing(formData: {
   if (!email) return { success: false, message: 'Email wajib diisi' }
   if (!isValidEmail(email)) return { success: false, message: 'Email tidak valid' }
 
-  const rawPassword = formData.password?.trim() ? formData.password.trim() : 'Tuscany123!'
+  const rawPassword = formData.password?.trim() ? formData.password.trim() : 'password123'
   if (rawPassword.length < 6) {
     return { success: false, message: 'Password minimal 6 karakter' }
   }

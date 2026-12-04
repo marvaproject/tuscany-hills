@@ -85,11 +85,11 @@ export function DataTable<TData, TValue>({
 
       <div
         className={cn(
-          'rounded-xl border bg-card shadow-xs overflow-hidden',
+          'flex flex-col rounded-xl border bg-card shadow-xs overflow-hidden',
           className
         )}
       >
-        <div ref={scrollRef} className='max-h-[32rem] overflow-auto'>
+        <div ref={scrollRef} className='min-h-0 flex-1 max-h-[calc(100svh-20rem)] overflow-auto'>
           <Table>
             <TableHeader className='sticky top-0 z-10'>
               {table.getHeaderGroups().map((headerGroup) => (
