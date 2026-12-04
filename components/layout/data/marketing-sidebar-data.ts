@@ -28,7 +28,7 @@ export const marketingSidebarData: SidebarData = {
         },
         {
           title: 'Follow-up',
-          url: '/marketing/follow-ups',
+          url: '/marketing/follow-up',
           icon: UserCheck,
         },
         {

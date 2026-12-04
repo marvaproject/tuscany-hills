@@ -231,7 +231,7 @@ export function MarketingCustomersClient({
                     <DropdownMenuItem
                       render={
                         <Link
-                          href={`/marketing/follow-ups?customer=${row.original.id}`}
+                          href={`/marketing/follow-up?customer=${row.original.id}`}
                         />
                       }
                     >

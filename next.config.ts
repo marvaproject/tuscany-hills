@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
       { source: '/admin/bookings', destination: '/dashboard/admin/bookings' },
       { source: '/marketing', destination: '/dashboard/marketing' },
       { source: '/marketing/customers', destination: '/dashboard/marketing/customers' },
-      { source: '/marketing/follow-ups', destination: '/dashboard/marketing/follow-ups' },
+      { source: '/marketing/follow-up', destination: '/dashboard/marketing/follow-ups' },
       { source: '/marketing/bookings', destination: '/dashboard/marketing/bookings' },
       { source: '/admin/history', destination: '/dashboard/admin/history' },
     ];
