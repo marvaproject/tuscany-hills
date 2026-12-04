@@ -79,8 +79,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (await isBlocked(email)) return null;
 
         const rows = await sql`
-          SELECT u.id, u.email, u.password_hash, u.role, u.marketing_id
+          SELECT u.id, u.email, u.password_hash, u.role, u.marketing_id, m.nama_marketing
           FROM users u
+          LEFT JOIN marketing m ON m.id = u.marketing_id
           WHERE u.email = ${email}
           LIMIT 1
         `;
@@ -91,6 +92,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
               password_hash: string;
               role: string;
               marketing_id: number | null;
+              nama_marketing: string | null;
             }
           | undefined;
         if (!row) {
@@ -109,6 +111,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         return {
           id: String(row.id),
           email: row.email,
+          name: row.nama_marketing,
           role: row.role,
           marketingId: row.marketing_id,
         };
@@ -119,6 +122,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async jwt({ token, user }) {
       if (user) {
         token.role = (user as unknown as { role: string }).role;
+        token.name = (user as unknown as { name?: string | null }).name ?? token.name;
         token.marketingId = (user as unknown as { marketingId: number | null })
           .marketingId;
       }
@@ -126,6 +130,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
     async session({ session, token }) {
       session.user.role = token.role as string;
+      session.user.name = token.name as string | null;
       session.user.marketingId = (token.marketingId ?? null) as number | null;
       return session;
     },

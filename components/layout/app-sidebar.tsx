@@ -56,7 +56,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
               <div className='grid flex-1 text-start text-sm leading-tight group-data-[collapsible=icon]:hidden'>
                 <span className='truncate font-semibold'>Tuscany Hills</span>
                 <span className='truncate text-xs text-muted-foreground'>
-                  Admin Dashboard
+                  {user?.role === 'marketing' ? 'Marketing Dashboard' : 'Admin Dashboard'}
                 </span>
               </div>
             </SidebarMenuButton>
